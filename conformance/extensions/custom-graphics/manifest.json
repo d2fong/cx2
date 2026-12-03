@@ -1,0 +1,248 @@
+{
+  "spec": "0.1.0-draft",
+  "extension": "custom-graphics",
+  "note": "Every case is valid core CX2. expect is the custom graphics result. none means the document has no custom graphics value.",
+  "cases": [
+    {
+      "file": "cases/valid-pie.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/valid-ring.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/valid-bar-every-key.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/valid-linear-gradient.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/valid-radial-gradient.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/valid-image.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/valid-image-no-tag.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/valid-svg-image.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/valid-unknown-key.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/valid-undeclared-column.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/valid-bypass-and-discrete.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/none-no-custom-graphics.cx2",
+      "expect": "none"
+    },
+    {
+      "file": "cases/none-passthrough-only.cx2",
+      "expect": "none"
+    },
+    {
+      "file": "cases/CG-1-unlisted-name.cx2",
+      "expect": "invalid",
+      "rules": [
+        "CG-1"
+      ]
+    },
+    {
+      "file": "cases/CG-1-java-class-name.cx2",
+      "expect": "invalid",
+      "rules": [
+        "CG-1"
+      ]
+    },
+    {
+      "file": "cases/CG-1-image-name-chart-type.cx2",
+      "expect": "invalid",
+      "rules": [
+        "CG-1"
+      ]
+    },
+    {
+      "file": "cases/CG-1-chart-name-image-type.cx2",
+      "expect": "invalid",
+      "rules": [
+        "CG-1"
+      ]
+    },
+    {
+      "file": "cases/CG-2-no-id.cx2",
+      "expect": "invalid",
+      "rules": [
+        "CG-2"
+      ]
+    },
+    {
+      "file": "cases/CG-2-id-string.cx2",
+      "expect": "invalid",
+      "rules": [
+        "CG-2"
+      ]
+    },
+    {
+      "file": "cases/CG-2-no-url.cx2",
+      "expect": "invalid",
+      "rules": [
+        "CG-2"
+      ]
+    },
+    {
+      "file": "cases/CG-2-tag-number.cx2",
+      "expect": "invalid",
+      "rules": [
+        "CG-2"
+      ]
+    },
+    {
+      "file": "cases/CG-3-columns-not-a-list.cx2",
+      "expect": "invalid",
+      "rules": [
+        "CG-3"
+      ]
+    },
+    {
+      "file": "cases/CG-3-colour-name.cx2",
+      "expect": "invalid",
+      "rules": [
+        "CG-3"
+      ]
+    },
+    {
+      "file": "cases/CG-3-orientation.cx2",
+      "expect": "invalid",
+      "rules": [
+        "CG-3"
+      ]
+    },
+    {
+      "file": "cases/CG-3-range-three-numbers.cx2",
+      "expect": "invalid",
+      "rules": [
+        "CG-3"
+      ]
+    },
+    {
+      "file": "cases/CG-3-font-size-fraction.cx2",
+      "expect": "invalid",
+      "rules": [
+        "CG-3"
+      ]
+    },
+    {
+      "file": "cases/CG-3-boolean-string.cx2",
+      "expect": "invalid",
+      "rules": [
+        "CG-3"
+      ]
+    },
+    {
+      "file": "cases/CG-3-in-bypass.cx2",
+      "expect": "invalid",
+      "rules": [
+        "CG-3"
+      ]
+    },
+    {
+      "file": "cases/CG-3-in-discrete-mapping.cx2",
+      "expect": "invalid",
+      "rules": [
+        "CG-3"
+      ]
+    },
+    {
+      "file": "cases/CG-4-pie-no-columns.cx2",
+      "expect": "invalid",
+      "rules": [
+        "CG-4"
+      ]
+    },
+    {
+      "file": "cases/CG-4-pie-empty-columns.cx2",
+      "expect": "invalid",
+      "rules": [
+        "CG-4"
+      ]
+    },
+    {
+      "file": "cases/CG-4-pie-empty-colours.cx2",
+      "expect": "invalid",
+      "rules": [
+        "CG-4"
+      ]
+    },
+    {
+      "file": "cases/CG-4-bar-no-colours.cx2",
+      "expect": "invalid",
+      "rules": [
+        "CG-4"
+      ]
+    },
+    {
+      "file": "cases/CG-4-values-only.cx2",
+      "expect": "invalid",
+      "rules": [
+        "CG-4"
+      ]
+    },
+    {
+      "file": "cases/CG-4-pie-no-colours.cx2",
+      "expect": "invalid",
+      "rules": [
+        "CG-4"
+      ]
+    },
+    {
+      "file": "cases/CG-4-ring-no-colours.cx2",
+      "expect": "invalid",
+      "rules": [
+        "CG-4"
+      ]
+    },
+    {
+      "file": "cases/CG-5-lengths-differ.cx2",
+      "expect": "invalid",
+      "rules": [
+        "CG-5"
+      ]
+    },
+    {
+      "file": "cases/CG-5-fractions-fall.cx2",
+      "expect": "invalid",
+      "rules": [
+        "CG-5"
+      ]
+    },
+    {
+      "file": "cases/CG-5-no-colours.cx2",
+      "expect": "invalid",
+      "rules": [
+        "CG-5"
+      ]
+    },
+    {
+      "file": "cases/CG-5-one-stop.cx2",
+      "expect": "invalid",
+      "rules": [
+        "CG-5"
+      ]
+    }
+  ]
+}

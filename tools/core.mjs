@@ -1,0 +1,220 @@
+// Checks a document against the core: the schema, then the rules the schema
+// cannot state (core.md, "What the schema does not check").
+// A test tool for the conformance cases. Not a reference implementation.
+// Not checked: a repeated key inside one JSON object (FL-6). JSON.parse hides it.
+
+import { readFileSync } from 'node:fs'
+import Ajv from 'ajv/dist/2020.js'
+
+const schemaUrl = new URL('../spec/core.schema.json', import.meta.url)
+const validateSchema = new Ajv({ allErrors: true, strict: false }).compile(
+  JSON.parse(readFileSync(schemaUrl, 'utf8')),
+)
+
+const I32_MAX = 2147483647
+const I32_MIN = -2147483648
+const isInt = (v) => typeof v === 'number' && Number.isInteger(v)
+const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v)
+
+/** Whether a value fits a declared type (NW-6). */
+function fits(type, v) {
+  if (type.startsWith('list_of_')) {
+    return Array.isArray(v) && v.every((x) => fits(type.slice(8), x))
+  }
+  switch (type) {
+    case 'string':
+      return typeof v === 'string'
+    case 'boolean':
+      return typeof v === 'boolean'
+    case 'double':
+      return typeof v === 'number' && Number.isFinite(v)
+    case 'integer':
+      return isInt(v) && v >= I32_MIN && v <= I32_MAX
+    case 'long':
+      return isInt(v) && Math.abs(v) <= Number.MAX_SAFE_INTEGER
+    default:
+      return false
+  }
+}
+
+/** Every element of each aspect, by aspect name. Reports FL-3. */
+function aspects(doc, say) {
+  const seen = new Set()
+  const out = {}
+  for (const entry of doc.slice(1)) {
+    if (!isObject(entry)) continue
+    for (const [name, value] of Object.entries(entry)) {
+      if (seen.has(name)) say('FL-3', `aspect ${name} appears twice`)
+      seen.add(name)
+      if (Array.isArray(value)) out[name] = (out[name] ?? []).concat(value)
+    }
+  }
+  return out
+}
+
+/** Key (column name or alias) to column, for one declaration section. Reports NW-9. */
+function columns(section, sectionName, say) {
+  const keys = new Map()
+  if (!isObject(section)) return keys
+  const declared = Object.entries(section).filter(([, c]) => isObject(c))
+  for (const [name, c] of declared) keys.set(name, { name, type: c.d, alias: typeof c.a === 'string' ? c.a : undefined })
+  for (const [name, c] of declared) {
+    if (typeof c.a !== 'string') continue
+    const prev = keys.get(c.a)
+    if (prev && prev.name !== name) {
+      say('NW-9', `${sectionName}: alias "${c.a}" of ${name} also names ${prev.name}`)
+    } else {
+      keys.set(c.a, { name, type: c.d, alias: c.a })
+    }
+  }
+  return keys
+}
+
+/** Checks one `v` object or network attribute object: NW-4, NW-6, NW-7, NW-10. */
+function checkValues(keys, values, where, say) {
+  if (!isObject(values)) return
+  const given = new Set()
+  for (const [key, value] of Object.entries(values)) {
+    const column = keys.get(key)
+    if (!column) {
+      say('NW-4', `${where}: "${key}" is not declared`)
+      continue
+    }
+    if (given.has(column.name)) say('NW-10', `${where}: column ${column.name} given twice`)
+    if (column.alias !== undefined && key !== column.alias) say('NW-10', `${where}: ${key} has the alias ${column.alias} and is given by name`)
+    given.add(column.name)
+    if (value === null) continue // NW-7: a null cell states no value
+    if (typeof column.type === 'string' && !fits(column.type, value)) {
+      say('NW-6', `${where}: ${key} is not ${column.type}`)
+    }
+  }
+}
+
+/** Checks the ranges of one continuous mapping (ST-8). */
+function checkRanges(prop, map, say) {
+  if (map.length < 2) {
+    say('ST-8', `${prop}: fewer than two ranges`)
+    return
+  }
+  map.forEach((range, i) => {
+    if (!isObject(range)) return
+    const hasMin = typeof range.min === 'number'
+    const hasMax = typeof range.max === 'number'
+    const last = map.length - 1
+    if (i === 0 && (hasMin || !hasMax)) say('ST-8', `${prop}: first range needs max and no min`)
+    if (i === last && (hasMax || !hasMin)) say('ST-8', `${prop}: last range needs min and no max`)
+    if (i > 0 && i < last && !(hasMin && hasMax)) say('ST-8', `${prop}: range ${i} needs min and max`)
+    if (hasMin && hasMax && range.min > range.max) say('ST-8', `${prop}: range ${i} has min above max`)
+    const next = map[i + 1]
+    if (!isObject(next) || !hasMax || typeof next.min !== 'number') return
+    if (range.max > next.min) {
+      say('ST-8', `${prop}: ranges ${i} and ${i + 1} overlap`)
+    } else if (range.max < next.min) {
+      say('ST-8', `${prop}: gap between ranges ${i} and ${i + 1}`)
+    } else if (range.includeMax !== true && next.includeMin !== true) {
+      say('ST-8', `${prop}: bound ${range.max} is included by neither range`)
+    } else if (
+      range.includeMax === true &&
+      next.includeMin === true &&
+      JSON.stringify(range.maxVPValue) !== JSON.stringify(next.minVPValue)
+    ) {
+      say('ST-8', `${prop}: bound ${range.max} is included twice with different values`)
+    }
+  })
+}
+
+/** The rules the schema cannot state. Returns "RULE: message" strings. */
+function checkRules(doc) {
+  const out = []
+  const say = (rule, message) => out.push(`${rule}: ${message}`)
+  const asp = aspects(doc, say)
+  const declarations = (asp.attributeDeclarations ?? [])[0]
+  const keys = {}
+  for (const section of ['nodes', 'edges', 'networkAttributes']) {
+    keys[section] = columns(isObject(declarations) ? declarations[section] : undefined, section, say)
+  }
+  const ids = { nodes: new Set(), edges: new Set() }
+  for (const section of ['nodes', 'edges']) {
+    for (const element of asp[section] ?? []) {
+      if (!isObject(element)) continue
+      if (ids[section].has(element.id)) {
+        say(section === 'nodes' ? 'NW-1' : 'NW-2', `${section} id ${element.id} appears twice`)
+      }
+      ids[section].add(element.id)
+      checkValues(keys[section], element.v, `${section} ${element.id}`, say)
+    }
+  }
+  for (const edge of asp.edges ?? []) {
+    if (!isObject(edge)) continue
+    for (const end of ['s', 't']) {
+      if (isInt(edge[end]) && !ids.nodes.has(edge[end])) {
+        say('NW-3', `edge ${edge.id}: ${end} ${edge[end]} is no node`)
+      }
+    }
+  }
+  for (const attributes of asp.networkAttributes ?? []) {
+    checkValues(keys.networkAttributes, attributes, 'networkAttributes', say)
+  }
+  for (const [aspect, section] of [['nodeBypasses', 'nodes'], ['edgeBypasses', 'edges']]) {
+    for (const bypass of asp[aspect] ?? []) {
+      if (isObject(bypass) && isInt(bypass.id) && !ids[section].has(bypass.id)) {
+        say('ST-10', `${aspect}: id ${bypass.id} names no element`)
+      }
+    }
+  }
+  for (const style of asp.visualProperties ?? []) {
+    if (!isObject(style)) continue
+    for (const group of ['nodeMapping', 'edgeMapping']) {
+      for (const [prop, mapping] of Object.entries(isObject(style[group]) ? style[group] : {})) {
+        const map = mapping?.definition?.map
+        if (!Array.isArray(map)) continue
+        if (mapping.type === 'DISCRETE') {
+          const seen = new Set()
+          for (const entry of map) {
+            if (!isObject(entry)) continue
+            const key = JSON.stringify(entry.v)
+            if (seen.has(key)) say('ST-7', `${prop}: key ${key} appears twice`)
+            seen.add(key)
+          }
+        }
+        if (mapping.type === 'CONTINUOUS') checkRanges(prop, map, say)
+      }
+    }
+  }
+  return out
+}
+
+/**
+ * Checks CX2 text against the core.
+ * Returns { valid, doc, problems }. doc is undefined when the text is not JSON.
+ */
+// input: the file's bytes, or text that is already decoded.
+export function checkCore(input) {
+  let text = input
+  let bom = false
+  if (typeof input !== 'string') {
+    bom = input[0] === 0xef && input[1] === 0xbb && input[2] === 0xbf
+    try {
+      text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(input)
+    } catch {
+      return { valid: false, doc: undefined, problems: ['FL-8: not UTF-8'] }
+    }
+    if (bom) text = text.slice(1)
+  }
+  let doc
+  try {
+    doc = JSON.parse(text)
+  } catch {
+    return { valid: false, doc: undefined, problems: ['FL-1: not JSON'] }
+  }
+  const problems = bom ? ['FL-8: starts with a byte order mark'] : []
+  if (!validateSchema(doc)) {
+    for (const e of validateSchema.errors) {
+      if (['oneOf', 'anyOf', 'allOf'].includes(e.keyword)) continue
+      problems.push(`schema: ${e.instancePath || '/'} ${e.message}`)
+    }
+    if (problems.length === 0) problems.push('schema: does not match')
+  }
+  if (Array.isArray(doc)) problems.push(...checkRules(doc))
+  return { valid: problems.length === 0, doc, problems: [...new Set(problems)] }
+}

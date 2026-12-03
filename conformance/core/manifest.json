@@ -1,0 +1,889 @@
+{
+  "spec": "0.1.0-draft",
+  "cases": [
+    {
+      "file": "cases/S1.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-1"
+      ]
+    },
+    {
+      "file": "cases/S2.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-1"
+      ]
+    },
+    {
+      "file": "cases/S3.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-1"
+      ]
+    },
+    {
+      "file": "cases/S3-VERSION.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-1"
+      ]
+    },
+    {
+      "file": "cases/X-DESCRIPTOR-ORDER.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/X-LEADING-TEXT.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/S4.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-2"
+      ]
+    },
+    {
+      "file": "cases/ER6.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-2"
+      ]
+    },
+    {
+      "file": "cases/OA1.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-2"
+      ]
+    },
+    {
+      "file": "cases/ER7.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-1"
+      ]
+    },
+    {
+      "file": "cases/S5.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/ER8.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-7"
+      ]
+    },
+    {
+      "file": "cases/S6.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/O2.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/S7.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-3"
+      ]
+    },
+    {
+      "file": "cases/O1.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/OA2.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/M1.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/M2.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/M2-ZERO.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/X-ELEMENT-COUNT.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/IM1.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-6"
+      ]
+    },
+    {
+      "file": "cases/IM1-NULL.cx2",
+      "expect": "invalid",
+      "rules": [
+        "NW-7"
+      ]
+    },
+    {
+      "file": "cases/A2.cx2",
+      "expect": "invalid",
+      "rules": [
+        "NW-5"
+      ]
+    },
+    {
+      "file": "cases/A2-FLOAT.cx2",
+      "expect": "invalid",
+      "rules": [
+        "NW-5"
+      ]
+    },
+    {
+      "file": "cases/CW1.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-6"
+      ]
+    },
+    {
+      "file": "cases/X-DECL-UNKNOWN-KEY.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-5"
+      ]
+    },
+    {
+      "file": "cases/X-DECL-COUNT.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-4"
+      ]
+    },
+    {
+      "file": "cases/X-DECL-COUNT-TWICE.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-4"
+      ]
+    },
+    {
+      "file": "cases/X-DECL-COUNT-UNUSED.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-4"
+      ]
+    },
+    {
+      "file": "cases/X-DECL-ABSENT.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/X-DECL-EMPTY.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/CW2.cx2",
+      "expect": "invalid",
+      "rules": [
+        "NW-12"
+      ]
+    },
+    {
+      "file": "cases/CW3.cx2",
+      "expect": "invalid",
+      "rules": [
+        "NW-12"
+      ]
+    },
+    {
+      "file": "cases/CW4.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/CW4-TYPE.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/IM2.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-6"
+      ]
+    },
+    {
+      "file": "cases/IM3.cx2",
+      "expect": "invalid",
+      "rules": [
+        "NW-9"
+      ]
+    },
+    {
+      "file": "cases/A1.cx2",
+      "expect": "invalid",
+      "rules": [
+        "NW-6"
+      ]
+    },
+    {
+      "file": "cases/A1-STRING.cx2",
+      "expect": "invalid",
+      "rules": [
+        "NW-6"
+      ]
+    },
+    {
+      "file": "cases/A1-DEFAULT.cx2",
+      "expect": "invalid",
+      "rules": [
+        "NW-11"
+      ]
+    },
+    {
+      "file": "cases/A1-RANGE.cx2",
+      "expect": "invalid",
+      "rules": [
+        "NW-6"
+      ]
+    },
+    {
+      "file": "cases/A6.cx2",
+      "expect": "invalid",
+      "rules": [
+        "NW-7"
+      ]
+    },
+    {
+      "file": "cases/X-DEFAULT-FALSY.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/AI6.cx2",
+      "expect": "invalid",
+      "rules": [
+        "NW-6"
+      ]
+    },
+    {
+      "file": "cases/A8.cx2",
+      "expect": "invalid",
+      "rules": [
+        "NW-4"
+      ]
+    },
+    {
+      "file": "cases/A9.cx2",
+      "expect": "invalid",
+      "rules": [
+        "NW-4"
+      ]
+    },
+    {
+      "file": "cases/IM4.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/IM4-NETWORK.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/X-NET-ATTR-COUNT.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-4"
+      ]
+    },
+    {
+      "file": "cases/X-NAME-NOT-STRING.cx2",
+      "expect": "invalid",
+      "rules": [
+        "NW-14"
+      ]
+    },
+    {
+      "file": "cases/X-NAME-NOT-STRING-NAME.cx2",
+      "expect": "invalid",
+      "rules": [
+        "NW-14"
+      ]
+    },
+    {
+      "file": "cases/IM5.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-6"
+      ]
+    },
+    {
+      "file": "cases/IM5-NODE.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-6"
+      ]
+    },
+    {
+      "file": "cases/X-ELEMENT-UNKNOWN-KEY.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-5"
+      ]
+    },
+    {
+      "file": "cases/N1.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-6"
+      ]
+    },
+    {
+      "file": "cases/N2.cx2",
+      "expect": "invalid",
+      "rules": [
+        "NW-1"
+      ]
+    },
+    {
+      "file": "cases/N3.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/N4.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/N5.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/IM6.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-6"
+      ]
+    },
+    {
+      "file": "cases/E1.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-6"
+      ]
+    },
+    {
+      "file": "cases/E2.cx2",
+      "expect": "invalid",
+      "rules": [
+        "NW-2"
+      ]
+    },
+    {
+      "file": "cases/E3.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-6"
+      ]
+    },
+    {
+      "file": "cases/E4.cx2",
+      "expect": "invalid",
+      "rules": [
+        "NW-3"
+      ]
+    },
+    {
+      "file": "cases/E5.cx2",
+      "expect": "invalid",
+      "rules": [
+        "NW-3"
+      ]
+    },
+    {
+      "file": "cases/E6.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/B1.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-6"
+      ]
+    },
+    {
+      "file": "cases/B2.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-6"
+      ]
+    },
+    {
+      "file": "cases/BV2.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-2"
+      ]
+    },
+    {
+      "file": "cases/BV5.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-2"
+      ]
+    },
+    {
+      "file": "cases/B3.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-10"
+      ]
+    },
+    {
+      "file": "cases/B4.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-10"
+      ]
+    },
+    {
+      "file": "cases/IM7.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-6"
+      ]
+    },
+    {
+      "file": "cases/IM7-MISSING.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-6"
+      ]
+    },
+    {
+      "file": "cases/B5.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-3"
+      ]
+    },
+    {
+      "file": "cases/IM8.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-6"
+      ]
+    },
+    {
+      "file": "cases/V1.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-4"
+      ]
+    },
+    {
+      "file": "cases/V3.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-5"
+      ]
+    },
+    {
+      "file": "cases/V10.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-6"
+      ]
+    },
+    {
+      "file": "cases/V4.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-1"
+      ]
+    },
+    {
+      "file": "cases/X-UNKNOWN-VP.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-1"
+      ]
+    },
+    {
+      "file": "cases/V6.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-4"
+      ]
+    },
+    {
+      "file": "cases/V7.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-6"
+      ]
+    },
+    {
+      "file": "cases/V8.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-6"
+      ]
+    },
+    {
+      "file": "cases/V9.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-6"
+      ]
+    },
+    {
+      "file": "cases/SR1.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-6"
+      ]
+    },
+    {
+      "file": "cases/SR2.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-6"
+      ]
+    },
+    {
+      "file": "cases/SR3.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-8"
+      ]
+    },
+    {
+      "file": "cases/SR4.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-8"
+      ]
+    },
+    {
+      "file": "cases/SR5.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-8"
+      ]
+    },
+    {
+      "file": "cases/SD3.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-2"
+      ]
+    },
+    {
+      "file": "cases/MC1.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-5"
+      ]
+    },
+    {
+      "file": "cases/MC3.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-2"
+      ]
+    },
+    {
+      "file": "cases/MP2.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-6"
+      ]
+    },
+    {
+      "file": "cases/MD2.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-7"
+      ]
+    },
+    {
+      "file": "cases/MN2.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-8"
+      ]
+    },
+    {
+      "file": "cases/MN3.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-8"
+      ]
+    },
+    {
+      "file": "cases/MN4.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/MI1.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/MI2.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/MI3.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/MI4.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/VP1.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-3"
+      ]
+    },
+    {
+      "file": "cases/VP2.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-3"
+      ]
+    },
+    {
+      "file": "cases/VP3.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-3"
+      ]
+    },
+    {
+      "file": "cases/VP4.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-3"
+      ]
+    },
+    {
+      "file": "cases/VP5.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-3"
+      ]
+    },
+    {
+      "file": "cases/VP6.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-3"
+      ]
+    },
+    {
+      "file": "cases/VP7.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-3"
+      ]
+    },
+    {
+      "file": "cases/X-IMAGE-SIZE.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-3"
+      ]
+    },
+    {
+      "file": "cases/VP9.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-3"
+      ]
+    },
+    {
+      "file": "cases/VP9-NAME.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-3"
+      ]
+    },
+    {
+      "file": "cases/VP9-NONE.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-3"
+      ]
+    },
+    {
+      "file": "cases/VP10.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-3"
+      ]
+    },
+    {
+      "file": "cases/VEP1.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-12"
+      ]
+    },
+    {
+      "file": "cases/X-VEP-COUNT.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-4"
+      ]
+    },
+    {
+      "file": "cases/CW5.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-8"
+      ]
+    },
+    {
+      "file": "cases/CW6.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-8"
+      ]
+    },
+    {
+      "file": "cases/CW6-MAX.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-8"
+      ]
+    },
+    {
+      "file": "cases/CD1.cx2",
+      "expect": "invalid",
+      "rules": [
+        "NW-14"
+      ]
+    },
+    {
+      "file": "cases/X-METADATA-COUNT.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-3"
+      ]
+    },
+    {
+      "file": "cases/X-METADATA-POST.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-3"
+      ]
+    },
+    {
+      "file": "cases/ALIAS-USED.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/NW-10-NAME.cx2",
+      "expect": "invalid",
+      "rules": [
+        "NW-10"
+      ]
+    },
+    {
+      "file": "cases/NW-10-BOTH.cx2",
+      "expect": "invalid",
+      "rules": [
+        "NW-10"
+      ]
+    },
+    {
+      "file": "cases/DECL-OTHER-ASPECT.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/DECL-OTHER-NOT-OBJECT.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-6"
+      ]
+    },
+    {
+      "file": "cases/UTF8-NON-ASCII.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/FL-8-BOM.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-8"
+      ]
+    },
+    {
+      "file": "cases/FL-8-UTF16.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-8"
+      ]
+    },
+    {
+      "file": "cases/FL-8-LATIN1.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-8"
+      ]
+    },
+    {
+      "file": "cases/NW-7-LIST-NULL.cx2",
+      "expect": "invalid",
+      "rules": [
+        "NW-7"
+      ]
+    },
+    {
+      "file": "cases/UA-1-SCALAR.cx2",
+      "expect": "invalid",
+      "rules": [
+        "UA-1"
+      ]
+    },
+    {
+      "file": "cases/UA-1-NULL.cx2",
+      "expect": "invalid",
+      "rules": [
+        "UA-1"
+      ]
+    },
+    {
+      "file": "cases/UA-1-ARRAY.cx2",
+      "expect": "invalid",
+      "rules": [
+        "UA-1"
+      ]
+    },
+    {
+      "file": "cases/UA-1-MIXED.cx2",
+      "expect": "invalid",
+      "rules": [
+        "UA-1"
+      ]
+    },
+    {
+      "file": "cases/UA-1-DIFFERENT-KEYS.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/UA-1-EMPTY.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/NW-11-NUMERIC-STRING.cx2",
+      "expect": "invalid",
+      "rules": [
+        "NW-11"
+      ]
+    }
+  ]
+}

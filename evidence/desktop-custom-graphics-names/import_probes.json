@@ -1,0 +1,42 @@
+{
+ "in_cg_model_svg": {
+  "load": "{ \"data\": { \"networks\":[ 3001 ], \"views\":[ 3069 ]}, \"errors\":[] }",
+  "default1": "org.cytoscape.cg.model.NullCustomGraphics,0,[ Remove Graphics ],",
+  "node": "org.cytoscape.cg.model.NullCustomGraphics,0,[ Remove Graphics ],"
+ },
+ "in_cg_model_bitmap": {
+  "load": "{ \"data\": { \"networks\":[ 3143 ], \"views\":[ 3211 ]}, \"errors\":[] }",
+  "default1": "org.cytoscape.cg.model.NullCustomGraphics,0,[ Remove Graphics ],",
+  "node": "org.cytoscape.cg.model.NullCustomGraphics,0,[ Remove Graphics ],"
+ },
+ "in_legacy_bitmap_new_url": {
+  "load": "{ \"data\": { \"networks\":[ 3285 ], \"views\":[ 3353 ]}, \"errors\":[] }",
+  "default1": "org.cytoscape.ding.customgraphics.bitmap.URLImageCustomGraphics,999,x.png,bitmap image",
+  "node": "org.cytoscape.ding.customgraphics.bitmap.URLImageCustomGraphics,999,x.png,bitmap image"
+ },
+ "in_oval_as_chart": {
+  "load": "{ \"data\": { \"networks\":[ 3427 ], \"views\":[ 3495 ]}, \"errors\":[] }",
+  "default1": "org.cytoscape.cg.model.NullCustomGraphics,0,[ Remove Graphics ],",
+  "node": "org.cytoscape.cg.model.NullCustomGraphics,0,[ Remove Graphics ],"
+ },
+ "in_unknown_chart": {
+  "load": "{ \"data\": { \"networks\":[ 3569 ], \"views\":[ 3637 ]}, \"errors\":[] }",
+  "default1": "org.cytoscape.cg.model.NullCustomGraphics,0,[ Remove Graphics ],",
+  "node": "org.cytoscape.cg.model.NullCustomGraphics,0,[ Remove Graphics ],"
+ },
+ "in_type_other": {
+  "load": "{ \"data\": { \"networks\":[ 3711 ], \"views\":[ 3778 ]}, \"errors\":[] }",
+  "default1": "org.cytoscape.PieChart:{\"cy_dataColumns\":[\"a\",\"b\"]}",
+  "node": "org.cytoscape.PieChart:{\"cy_dataColumns\":[\"a\",\"b\"]}"
+ },
+ "in_null_name": {
+  "load": "{ \"data\": { \"networks\":[ 3853 ], \"views\":[ 3921 ]}, \"errors\":[] }",
+  "default1": "org.cytoscape.cg.model.NullCustomGraphics,0,[ Remove Graphics ],",
+  "node": "org.cytoscape.cg.model.NullCustomGraphics,0,[ Remove Graphics ],"
+ },
+ "in_eg_class": {
+  "load": "{ \"data\": { \"networks\":[ 3995 ], \"views\":[ 4063 ]}, \"errors\":[] }",
+  "default1": "org.cytoscape.cg.model.NullCustomGraphics,0,[ Remove Graphics ],",
+  "node": "org.cytoscape.cg.model.NullCustomGraphics,0,[ Remove Graphics ],"
+ }
+}

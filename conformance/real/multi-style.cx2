@@ -1,0 +1,377 @@
+[
+  {
+    "CXVersion": "2.0",
+    "hasFragments": false
+  },
+  {
+    "metaData": [
+      {
+        "name": "attributeDeclarations",
+        "elementCount": 1
+      },
+      {
+        "name": "networkAttributes",
+        "elementCount": 1
+      },
+      {
+        "name": "nodes",
+        "elementCount": 2
+      },
+      {
+        "name": "edges",
+        "elementCount": 1
+      },
+      {
+        "name": "visualProperties",
+        "elementCount": 1
+      },
+      {
+        "name": "nodeBypasses",
+        "elementCount": 0
+      },
+      {
+        "name": "edgeBypasses",
+        "elementCount": 0
+      },
+      {
+        "name": "visualEditorProperties",
+        "elementCount": 1
+      },
+      {
+        "name": "cyWebVisualStyles",
+        "elementCount": 1
+      }
+    ]
+  },
+  {
+    "attributeDeclarations": [
+      {
+        "networkAttributes": {},
+        "nodes": {},
+        "edges": {}
+      }
+    ]
+  },
+  {
+    "networkAttributes": [
+      {}
+    ]
+  },
+  {
+    "nodes": [
+      {
+        "id": 1,
+        "x": 0,
+        "y": 0
+      },
+      {
+        "id": 2,
+        "x": 0,
+        "y": 0
+      }
+    ]
+  },
+  {
+    "edges": [
+      {
+        "id": 1,
+        "s": 1,
+        "t": 2
+      }
+    ]
+  },
+  {
+    "visualProperties": [
+      {
+        "default": {
+          "network": {
+            "NETWORK_BACKGROUND_COLOR": "#FFFFFF"
+          },
+          "edge": {
+            "EDGE_LABEL": "",
+            "EDGE_LABEL_COLOR": "#000000",
+            "EDGE_LABEL_FONT_FACE": {
+              "FONT_FAMILY": "sans-serif",
+              "FONT_STYLE": "normal",
+              "FONT_WEIGHT": "normal"
+            },
+            "EDGE_LABEL_FONT_SIZE": 10,
+            "EDGE_LABEL_OPACITY": 1,
+            "EDGE_LABEL_ROTATION": 0,
+            "EDGE_LABEL_MAX_WIDTH": 100,
+            "EDGE_LINE_STYLE": "solid",
+            "EDGE_OPACITY": 1,
+            "EDGE_SELECTED_PAINT": "red",
+            "EDGE_SOURCE_ARROW_COLOR": "#000000",
+            "EDGE_SOURCE_ARROW_SHAPE": "none",
+            "EDGE_LINE_COLOR": "#848484",
+            "EDGE_TARGET_ARROW_COLOR": "#000000",
+            "EDGE_TARGET_ARROW_SHAPE": "none",
+            "EDGE_VISIBILITY": "element",
+            "EDGE_WIDTH": 2,
+            "EDGE_Z_LOCATION": 0
+          },
+          "node": {
+            "NODE_BORDER_COLOR": "#CCCCCC",
+            "NODE_BORDER_STYLE": "solid",
+            "NODE_BORDER_OPACITY": 1,
+            "NODE_BORDER_WIDTH": 0,
+            "NODE_BACKGROUND_COLOR": "#89D0F5",
+            "NODE_HEIGHT": 35,
+            "NODE_LABEL": "",
+            "NODE_LABEL_COLOR": "#000000",
+            "NODE_LABEL_FONT_FACE": {
+              "FONT_FAMILY": "sans-serif",
+              "FONT_STYLE": "normal",
+              "FONT_WEIGHT": "normal"
+            },
+            "NODE_LABEL_FONT_SIZE": 12,
+            "NODE_LABEL_OPACITY": 1,
+            "NODE_LABEL_POSITION": {
+              "HORIZONTAL_ALIGN": "center",
+              "VERTICAL_ALIGN": "center",
+              "HORIZONTAL_ANCHOR": "center",
+              "VERTICAL_ANCHOR": "center",
+              "JUSTIFICATION": "center",
+              "MARGIN_X": 0,
+              "MARGIN_Y": 0
+            },
+            "NODE_LABEL_ROTATION": 360,
+            "NODE_LABEL_MAX_WIDTH": 100,
+            "NODE_BACKGROUND_OPACITY": 1,
+            "NODE_SELECTED_PAINT": "#FFFF00",
+            "NODE_SHAPE": "ellipse",
+            "NODE_VISIBILITY": "element",
+            "NODE_WIDTH": 75,
+            "NODE_Z_LOCATION": 0
+          }
+        },
+        "nodeMapping": {
+          "NODE_LABEL": {
+            "type": "PASSTHROUGH",
+            "definition": {
+              "attribute": "name"
+            }
+          }
+        },
+        "edgeMapping": {}
+      }
+    ]
+  },
+  {
+    "nodeBypasses": []
+  },
+  {
+    "edgeBypasses": []
+  },
+  {
+    "visualEditorProperties": [
+      {
+        "properties": {
+          "nodeSizeLocked": false,
+          "arrowColorMatchesEdge": false,
+          "tableDisplayConfiguration": {
+            "nodeTable": {
+              "columnConfiguration": []
+            },
+            "edgeTable": {
+              "columnConfiguration": []
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "cyWebVisualStyles": [
+      {
+        "version": "1.0",
+        "activeStyleId": "style-main",
+        "styles": [
+          {
+            "id": "style-main",
+            "name": "Main",
+            "visualProperties": {
+              "default": {
+                "network": {
+                  "NETWORK_BACKGROUND_COLOR": "#FFFFFF"
+                },
+                "edge": {
+                  "EDGE_LABEL": "",
+                  "EDGE_LABEL_COLOR": "#000000",
+                  "EDGE_LABEL_FONT_FACE": {
+                    "FONT_FAMILY": "sans-serif",
+                    "FONT_STYLE": "normal",
+                    "FONT_WEIGHT": "normal"
+                  },
+                  "EDGE_LABEL_FONT_SIZE": 10,
+                  "EDGE_LABEL_OPACITY": 1,
+                  "EDGE_LABEL_ROTATION": 0,
+                  "EDGE_LABEL_MAX_WIDTH": 100,
+                  "EDGE_LINE_STYLE": "solid",
+                  "EDGE_OPACITY": 1,
+                  "EDGE_SELECTED_PAINT": "red",
+                  "EDGE_SOURCE_ARROW_COLOR": "#000000",
+                  "EDGE_SOURCE_ARROW_SHAPE": "none",
+                  "EDGE_LINE_COLOR": "#848484",
+                  "EDGE_TARGET_ARROW_COLOR": "#000000",
+                  "EDGE_TARGET_ARROW_SHAPE": "none",
+                  "EDGE_VISIBILITY": "element",
+                  "EDGE_WIDTH": 2,
+                  "EDGE_Z_LOCATION": 0
+                },
+                "node": {
+                  "NODE_BORDER_COLOR": "#CCCCCC",
+                  "NODE_BORDER_STYLE": "solid",
+                  "NODE_BORDER_OPACITY": 1,
+                  "NODE_BORDER_WIDTH": 0,
+                  "NODE_BACKGROUND_COLOR": "#89D0F5",
+                  "NODE_HEIGHT": 35,
+                  "NODE_LABEL": "",
+                  "NODE_LABEL_COLOR": "#000000",
+                  "NODE_LABEL_FONT_FACE": {
+                    "FONT_FAMILY": "sans-serif",
+                    "FONT_STYLE": "normal",
+                    "FONT_WEIGHT": "normal"
+                  },
+                  "NODE_LABEL_FONT_SIZE": 12,
+                  "NODE_LABEL_OPACITY": 1,
+                  "NODE_LABEL_POSITION": {
+                    "HORIZONTAL_ALIGN": "center",
+                    "VERTICAL_ALIGN": "center",
+                    "HORIZONTAL_ANCHOR": "center",
+                    "VERTICAL_ANCHOR": "center",
+                    "JUSTIFICATION": "center",
+                    "MARGIN_X": 0,
+                    "MARGIN_Y": 0
+                  },
+                  "NODE_LABEL_ROTATION": 360,
+                  "NODE_LABEL_MAX_WIDTH": 100,
+                  "NODE_BACKGROUND_OPACITY": 1,
+                  "NODE_SELECTED_PAINT": "#FFFF00",
+                  "NODE_SHAPE": "ellipse",
+                  "NODE_VISIBILITY": "element",
+                  "NODE_WIDTH": 75,
+                  "NODE_Z_LOCATION": 0
+                }
+              },
+              "nodeMapping": {
+                "NODE_LABEL": {
+                  "type": "PASSTHROUGH",
+                  "definition": {
+                    "attribute": "name"
+                  }
+                }
+              },
+              "edgeMapping": {}
+            },
+            "nodeBypasses": [],
+            "edgeBypasses": []
+          },
+          {
+            "id": "style-pub",
+            "name": "Publication",
+            "visualProperties": {
+              "default": {
+                "network": {
+                  "NETWORK_BACKGROUND_COLOR": "#FFFFFF"
+                },
+                "edge": {
+                  "EDGE_LABEL": "",
+                  "EDGE_LABEL_COLOR": "#000000",
+                  "EDGE_LABEL_FONT_FACE": {
+                    "FONT_FAMILY": "sans-serif",
+                    "FONT_STYLE": "normal",
+                    "FONT_WEIGHT": "normal"
+                  },
+                  "EDGE_LABEL_FONT_SIZE": 10,
+                  "EDGE_LABEL_OPACITY": 1,
+                  "EDGE_LABEL_ROTATION": 0,
+                  "EDGE_LABEL_MAX_WIDTH": 100,
+                  "EDGE_LINE_STYLE": "solid",
+                  "EDGE_OPACITY": 1,
+                  "EDGE_SELECTED_PAINT": "red",
+                  "EDGE_SOURCE_ARROW_COLOR": "#000000",
+                  "EDGE_SOURCE_ARROW_SHAPE": "none",
+                  "EDGE_LINE_COLOR": "#848484",
+                  "EDGE_TARGET_ARROW_COLOR": "#000000",
+                  "EDGE_TARGET_ARROW_SHAPE": "none",
+                  "EDGE_VISIBILITY": "element",
+                  "EDGE_WIDTH": 2,
+                  "EDGE_Z_LOCATION": 0
+                },
+                "node": {
+                  "NODE_BORDER_COLOR": "#CCCCCC",
+                  "NODE_BORDER_STYLE": "solid",
+                  "NODE_BORDER_OPACITY": 1,
+                  "NODE_BORDER_WIDTH": 0,
+                  "NODE_BACKGROUND_COLOR": "#123456",
+                  "NODE_HEIGHT": 35,
+                  "NODE_LABEL": "",
+                  "NODE_LABEL_COLOR": "#000000",
+                  "NODE_LABEL_FONT_FACE": {
+                    "FONT_FAMILY": "sans-serif",
+                    "FONT_STYLE": "normal",
+                    "FONT_WEIGHT": "normal"
+                  },
+                  "NODE_LABEL_FONT_SIZE": 12,
+                  "NODE_LABEL_OPACITY": 1,
+                  "NODE_LABEL_POSITION": {
+                    "HORIZONTAL_ALIGN": "center",
+                    "VERTICAL_ALIGN": "center",
+                    "HORIZONTAL_ANCHOR": "center",
+                    "VERTICAL_ANCHOR": "center",
+                    "JUSTIFICATION": "center",
+                    "MARGIN_X": 0,
+                    "MARGIN_Y": 0
+                  },
+                  "NODE_LABEL_ROTATION": 360,
+                  "NODE_LABEL_MAX_WIDTH": 100,
+                  "NODE_BACKGROUND_OPACITY": 1,
+                  "NODE_SELECTED_PAINT": "#FFFF00",
+                  "NODE_SHAPE": "diamond",
+                  "NODE_VISIBILITY": "element",
+                  "NODE_WIDTH": 75,
+                  "NODE_Z_LOCATION": 0
+                }
+              },
+              "nodeMapping": {
+                "NODE_LABEL": {
+                  "type": "PASSTHROUGH",
+                  "definition": {
+                    "attribute": "name"
+                  }
+                }
+              },
+              "edgeMapping": {}
+            },
+            "nodeBypasses": [
+              {
+                "id": 1,
+                "v": {
+                  "NODE_BACKGROUND_COLOR": "#FF0000"
+                }
+              }
+            ],
+            "edgeBypasses": [
+              {
+                "id": 1,
+                "v": {
+                  "EDGE_WIDTH": 7
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "status": [
+      {
+        "error": "",
+        "success": true
+      }
+    ]
+  }
+]

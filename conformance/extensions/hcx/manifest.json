@@ -1,0 +1,129 @@
+{
+  "spec": "0.1.0-draft",
+  "extension": "hcx",
+  "note": "Every case is valid core CX2. expect is the HCX result. not-hcx means no HCX rule applies.",
+  "cases": [
+    {
+      "file": "cases/valid-minimal.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/valid-with-isRoot.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/valid-both-member-columns.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/valid-host-and-node-uuid.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/not-hcx-other-schema.cx2",
+      "expect": "not-hcx"
+    },
+    {
+      "file": "cases/not-hcx-no-schema.cx2",
+      "expect": "not-hcx"
+    },
+    {
+      "file": "cases/HCX-2-count-not-integer.cx2",
+      "expect": "invalid",
+      "rules": [
+        "HCX-2"
+      ]
+    },
+    {
+      "file": "cases/HCX-2-count-string.cx2",
+      "expect": "invalid",
+      "rules": [
+        "HCX-2"
+      ]
+    },
+    {
+      "file": "cases/HCX-2-count-one.cx2",
+      "expect": "invalid",
+      "rules": [
+        "HCX-2"
+      ]
+    },
+    {
+      "file": "cases/HCX-2-count-missing.cx2",
+      "expect": "invalid",
+      "rules": [
+        "HCX-2"
+      ]
+    },
+    {
+      "file": "cases/HCX-3-no-network-uuid.cx2",
+      "expect": "invalid",
+      "rules": [
+        "HCX-3"
+      ]
+    },
+    {
+      "file": "cases/HCX-4-two-roots.cx2",
+      "expect": "invalid",
+      "rules": [
+        "HCX-4"
+      ]
+    },
+    {
+      "file": "cases/HCX-4-no-root.cx2",
+      "expect": "invalid",
+      "rules": [
+        "HCX-4"
+      ]
+    },
+    {
+      "file": "cases/HCX-5-two-flagged.cx2",
+      "expect": "invalid",
+      "rules": [
+        "HCX-5"
+      ]
+    },
+    {
+      "file": "cases/HCX-5-root-false.cx2",
+      "expect": "invalid",
+      "rules": [
+        "HCX-5"
+      ]
+    },
+    {
+      "file": "cases/HCX-6-members-not-list.cx2",
+      "expect": "invalid",
+      "rules": [
+        "HCX-6"
+      ]
+    },
+    {
+      "file": "cases/HCX-7-no-member-column.cx2",
+      "expect": "invalid",
+      "rules": [
+        "HCX-7"
+      ]
+    },
+    {
+      "file": "cases/HCX-7-node-without-members.cx2",
+      "expect": "invalid",
+      "rules": [
+        "HCX-7"
+      ]
+    },
+    {
+      "file": "cases/HCX-8-members-repeat.cx2",
+      "expect": "invalid",
+      "rules": [
+        "HCX-8"
+      ]
+    },
+    {
+      "file": "cases/HCX-8-member-names-repeat.cx2",
+      "expect": "invalid",
+      "rules": [
+        "HCX-8"
+      ]
+    }
+  ]
+}

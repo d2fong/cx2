@@ -1,0 +1,282 @@
+{
+ "bar.cx2": {
+  "load": "{ \"data\": { \"networks\":[ 285 ], \"views\":[ 353 ]}, \"errors\":[] }",
+  "nets": [
+   285
+  ],
+  "views": [
+   353
+  ],
+  "style": "cg-probe-Style",
+  "default1": "org.cytoscape.BarChart:{\"cy_dataColumns\":[\"a\",\"b\"]}",
+  "mapping1": "{\"data\":{},\"errors\":[{\"status\":404,\"type\":\"urn:cytoscape:ci:cyrest-core:v1:styles:errors:2\",\"message\":\"Could not find visual mapping function for NODE_CUSTOMGRAPHICS_1\",\"link\":\"file:/home/user/CytoscapeConfiguration/3/framework-cytoscape.log\"}]}",
+  "nodeValues": {
+   "n2": "org.cytoscape.BarChart:{\"cy_dataColumns\":[\"a\",\"b\"]}",
+   "n1": "org.cytoscape.BarChart:{\"cy_dataColumns\":[\"a\",\"b\"]}"
+  }
+ },
+ "bitmap.cx2": {
+  "load": "{ \"data\": { \"networks\":[ 427 ], \"views\":[ 501 ]}, \"errors\":[] }",
+  "nets": [
+   427
+  ],
+  "views": [
+   501
+  ],
+  "style": "cg-probe-Style-1",
+  "default1": "org.cytoscape.ding.customgraphics.bitmap.URLImageCustomGraphics,7,file:/run/img/probe.png,bitmap image",
+  "mapping1": "{\"data\":{},\"errors\":[{\"status\":404,\"type\":\"urn:cytoscape:ci:cyrest-core:v1:styles:errors:2\",\"message\":\"Could not find visual mapping function for NODE_CUSTOMGRAPHICS_1\",\"link\":\"file:/home/user/CytoscapeConfiguration/3/framework-cytoscape.log\"}]}",
+  "nodeValues": {
+   "n2": "org.cytoscape.ding.customgraphics.bitmap.URLImageCustomGraphics,7,file:/run/img/probe.png,bitmap image",
+   "n1": "org.cytoscape.ding.customgraphics.bitmap.URLImageCustomGraphics,7,file:/run/img/probe.png,bitmap image"
+  }
+ },
+ "box.cx2": {
+  "load": "{ \"data\": { \"networks\":[ 577 ], \"views\":[ 645 ]}, \"errors\":[] }",
+  "nets": [
+   577
+  ],
+  "views": [
+   645
+  ],
+  "style": "cg-probe-Style-2",
+  "default1": "org.cytoscape.BoxChart:{\"cy_dataColumns\":[\"a\",\"b\"]}",
+  "mapping1": "{\"data\":{},\"errors\":[{\"status\":404,\"type\":\"urn:cytoscape:ci:cyrest-core:v1:styles:errors:2\",\"message\":\"Could not find visual mapping function for NODE_CUSTOMGRAPHICS_1\",\"link\":\"file:/home/user/CytoscapeConfiguration/3/framework-cytoscape.log\"}]}",
+  "nodeValues": {
+   "n2": "org.cytoscape.BoxChart:{\"cy_dataColumns\":[\"a\",\"b\"]}",
+   "n1": "org.cytoscape.BoxChart:{\"cy_dataColumns\":[\"a\",\"b\"]}"
+  }
+ },
+ "bypass_chart_on_null_default.cx2": {
+  "load": "{ \"data\": { \"networks\":[ 719 ], \"views\":[ 793 ]}, \"errors\":[] }",
+  "nets": [
+   719
+  ],
+  "views": [
+   793
+  ],
+  "style": "cg-probe-Style-3",
+  "default1": "org.cytoscape.cg.model.NullCustomGraphics,0,[ Remove Graphics ],",
+  "mapping1": "{\"data\":{},\"errors\":[{\"status\":404,\"type\":\"urn:cytoscape:ci:cyrest-core:v1:styles:errors:2\",\"message\":\"Could not find visual mapping function for NODE_CUSTOMGRAPHICS_1\",\"link\":\"file:/home/user/CytoscapeConfiguration/3/framework-cytoscape.log\"}]}",
+  "nodeValues": {
+   "n2": "org.cytoscape.cg.model.NullCustomGraphics,0,[ Remove Graphics ],",
+   "n1": "org.cytoscape.RingChart:{\"cy_dataColumns\":[\"a\",\"b\"]}"
+  }
+ },
+ "bypass_null_on_chart_default.cx2": {
+  "load": "{ \"data\": { \"networks\":[ 869 ], \"views\":[ 943 ]}, \"errors\":[] }",
+  "nets": [
+   869
+  ],
+  "views": [
+   943
+  ],
+  "style": "cg-probe-Style-4",
+  "default1": "org.cytoscape.PieChart:{\"cy_dataColumns\":[\"a\",\"b\"]}",
+  "mapping1": "{\"data\":{},\"errors\":[{\"status\":404,\"type\":\"urn:cytoscape:ci:cyrest-core:v1:styles:errors:2\",\"message\":\"Could not find visual mapping function for NODE_CUSTOMGRAPHICS_1\",\"link\":\"file:/home/user/CytoscapeConfiguration/3/framework-cytoscape.log\"}]}",
+  "nodeValues": {
+   "n2": "org.cytoscape.PieChart:{\"cy_dataColumns\":[\"a\",\"b\"]}",
+   "n1": "org.cytoscape.PieChart:{\"cy_dataColumns\":[\"a\",\"b\"]}"
+  }
+ },
+ "discrete_image_values.cx2": {
+  "load": "{ \"data\": { \"networks\":[ 1019 ], \"views\":[ 1093 ]}, \"errors\":[] }",
+  "nets": [
+   1019
+  ],
+  "views": [
+   1093
+  ],
+  "style": "cg-probe-Style-5",
+  "default1": "org.cytoscape.cg.model.NullCustomGraphics,0,[ Remove Graphics ],",
+  "mapping1": "{\n  \"mappingType\" : \"discrete\",\n  \"mappingColumn\" : \"kind\",\n  \"mappingColumnType\" : \"String\",\n  \"visualProperty\" : \"NODE_CUSTOMGRAPHICS_1\",\n  \"map\" : [ {\n    \"key\" : \"x\",\n    \"value\" : \"org.cytoscape.ding.customgraphics.bitmap.URLImageCustomGraphics,7,file:/run/img/probe.png,bitmap image\"\n  }, {\n    \"key\" : \"y\",\n    \"value\" : \"org.cytoscape.ding.customgraphics.image.SVGCustomGraphics,8,file:/run/img/probe.svg,vector image\"\n  } ]\n}",
+  "nodeValues": {
+   "n2": "org.cytoscape.ding.customgraphics.image.SVGCustomGraphics,8,file:/run/img/probe.svg,vector image",
+   "n1": "org.cytoscape.ding.customgraphics.bitmap.URLImageCustomGraphics,7,file:/run/img/probe.png,bitmap image"
+  }
+ },
+ "discrete_null_value.cx2": {
+  "load": "{ \"data\": { \"networks\":[ 1169 ], \"views\":[ 1243 ]}, \"errors\":[] }",
+  "nets": [
+   1169
+  ],
+  "views": [
+   1243
+  ],
+  "style": "cg-probe-Style-6",
+  "default1": "org.cytoscape.PieChart:{\"cy_dataColumns\":[\"a\",\"b\"]}",
+  "mapping1": "{\n  \"mappingType\" : \"discrete\",\n  \"mappingColumn\" : \"kind\",\n  \"mappingColumnType\" : \"String\",\n  \"visualProperty\" : \"NODE_CUSTOMGRAPHICS_1\",\n  \"map\" : [ {\n    \"key\" : \"x\",\n    \"value\" : \"org.cytoscape.BarChart:{\\\"cy_dataColumns\\\":[\\\"a\\\",\\\"b\\\"]}\"\n  } ]\n}",
+  "nodeValues": {
+   "n2": "org.cytoscape.PieChart:{\"cy_dataColumns\":[\"a\",\"b\"]}",
+   "n1": "org.cytoscape.BarChart:{\"cy_dataColumns\":[\"a\",\"b\"]}"
+  }
+ },
+ "gradient_oval.cx2": {
+  "load": "{ \"data\": {}, \"errors\":[{\"status\":500,\"type\":\"urn:cytoscape:ci:cyrest-core:v1:handle-json-command:errors:2\",\"message\":\"Error parsing element in CX stream: Expected the start of an array (\\u0027[\\u0027",
+  "nets": []
+ },
+ "gradient_roundrect.cx2": {
+  "load": "{ \"data\": {}, \"errors\":[{\"status\":500,\"type\":\"urn:cytoscape:ci:cyrest-core:v1:handle-json-command:errors:2\",\"message\":\"Error parsing element in CX stream: Expected the start of an array (\\u0027[\\u0027",
+  "nets": []
+ },
+ "heatmap.cx2": {
+  "load": "{ \"data\": { \"networks\":[ 1545 ], \"views\":[ 1613 ]}, \"errors\":[] }",
+  "nets": [
+   1545
+  ],
+  "views": [
+   1613
+  ],
+  "style": "cg-probe-Style-7",
+  "default1": "org.cytoscape.HeatMapChart:{\"cy_dataColumns\":[\"a\",\"b\"]}",
+  "mapping1": "{\"data\":{},\"errors\":[{\"status\":404,\"type\":\"urn:cytoscape:ci:cyrest-core:v1:styles:errors:2\",\"message\":\"Could not find visual mapping function for NODE_CUSTOMGRAPHICS_1\",\"link\":\"file:/home/user/CytoscapeConfiguration/3/framework-cytoscape.log\"}]}",
+  "nodeValues": {
+   "n2": "org.cytoscape.HeatMapChart:{\"cy_dataColumns\":[\"a\",\"b\"]}",
+   "n1": "org.cytoscape.HeatMapChart:{\"cy_dataColumns\":[\"a\",\"b\"]}"
+  }
+ },
+ "line.cx2": {
+  "load": "{ \"data\": { \"networks\":[ 1687 ], \"views\":[ 1755 ]}, \"errors\":[] }",
+  "nets": [
+   1687
+  ],
+  "views": [
+   1755
+  ],
+  "style": "cg-probe-Style-8",
+  "default1": "org.cytoscape.LineChart:{\"cy_dataColumns\":[\"a\",\"b\"]}",
+  "mapping1": "{\"data\":{},\"errors\":[{\"status\":404,\"type\":\"urn:cytoscape:ci:cyrest-core:v1:styles:errors:2\",\"message\":\"Could not find visual mapping function for NODE_CUSTOMGRAPHICS_1\",\"link\":\"file:/home/user/CytoscapeConfiguration/3/framework-cytoscape.log\"}]}",
+  "nodeValues": {
+   "n2": "org.cytoscape.LineChart:{\"cy_dataColumns\":[\"a\",\"b\"]}",
+   "n1": "org.cytoscape.LineChart:{\"cy_dataColumns\":[\"a\",\"b\"]}"
+  }
+ },
+ "lineargradient.cx2": {
+  "load": "{ \"data\": { \"networks\":[ 1829 ], \"views\":[ 1897 ]}, \"errors\":[] }",
+  "nets": [
+   1829
+  ],
+  "views": [
+   1897
+  ],
+  "style": "cg-probe-Style-9",
+  "default1": "org.cytoscape.LinearGradient:{\"cy_angle\":0.0,\"cy_gradientFractions\":[0.0,1.0],\"cy_gradientColors\":[\"#FF0000\",\"#0000FF\"]}",
+  "mapping1": "{\"data\":{},\"errors\":[{\"status\":404,\"type\":\"urn:cytoscape:ci:cyrest-core:v1:styles:errors:2\",\"message\":\"Could not find visual mapping function for NODE_CUSTOMGRAPHICS_1\",\"link\":\"file:/home/user/CytoscapeConfiguration/3/framework-cytoscape.log\"}]}",
+  "nodeValues": {
+   "n2": "org.cytoscape.LinearGradient:{\"cy_angle\":0.0,\"cy_gradientFractions\":[0.0,1.0],\"cy_gradientColors\":[\"#FF0000\",\"#0000FF\"]}",
+   "n1": "org.cytoscape.LinearGradient:{\"cy_angle\":0.0,\"cy_gradientFractions\":[0.0,1.0],\"cy_gradientColors\":[\"#FF0000\",\"#0000FF\"]}"
+  }
+ },
+ "null_default.cx2": {
+  "load": "{ \"data\": { \"networks\":[ 1971 ], \"views\":[ 2045 ]}, \"errors\":[] }",
+  "nets": [
+   1971
+  ],
+  "views": [
+   2045
+  ],
+  "style": "cg-probe-Style-10",
+  "default1": "org.cytoscape.cg.model.NullCustomGraphics,0,[ Remove Graphics ],",
+  "mapping1": "{\"data\":{},\"errors\":[{\"status\":404,\"type\":\"urn:cytoscape:ci:cyrest-core:v1:styles:errors:2\",\"message\":\"Could not find visual mapping function for NODE_CUSTOMGRAPHICS_1\",\"link\":\"file:/home/user/CytoscapeConfiguration/3/framework-cytoscape.log\"}]}",
+  "nodeValues": {
+   "n2": "org.cytoscape.cg.model.NullCustomGraphics,0,[ Remove Graphics ],",
+   "n1": "org.cytoscape.cg.model.NullCustomGraphics,0,[ Remove Graphics ],"
+  }
+ },
+ "passthrough_urls_reload.cx2": {
+  "load": "{ \"data\": { \"networks\":[ 2121 ], \"views\":[ 2195 ]}, \"errors\":[] }",
+  "nets": [
+   2121
+  ],
+  "views": [
+   2195
+  ],
+  "style": "cg-probe-Style-11",
+  "default1": "org.cytoscape.cg.model.NullCustomGraphics,0,[ Remove Graphics ],",
+  "mapping1": "{\n  \"mappingType\" : \"passthrough\",\n  \"mappingColumn\" : \"imgurl\",\n  \"mappingColumnType\" : \"String\",\n  \"visualProperty\" : \"NODE_CUSTOMGRAPHICS_1\"\n}",
+  "nodeValues": {
+   "n2": "org.cytoscape.ding.customgraphics.bitmap.URLImageCustomGraphics,7,file:/run/img/probe.png,bitmap image",
+   "n1": "org.cytoscape.ding.customgraphics.bitmap.URLImageCustomGraphics,7,file:/run/img/probe.png,bitmap image"
+  }
+ },
+ "passthrough_urls.cx2": {
+  "load": "{ \"data\": { \"networks\":[ 2271 ], \"views\":[ 2345 ]}, \"errors\":[] }",
+  "nets": [
+   2271
+  ],
+  "views": [
+   2345
+  ],
+  "style": "cg-probe-Style-12",
+  "default1": "org.cytoscape.cg.model.NullCustomGraphics,0,[ Remove Graphics ],",
+  "mapping1": "{\n  \"mappingType\" : \"passthrough\",\n  \"mappingColumn\" : \"imgurl\",\n  \"mappingColumnType\" : \"String\",\n  \"visualProperty\" : \"NODE_CUSTOMGRAPHICS_1\"\n}",
+  "nodeValues": {
+   "n2": "org.cytoscape.ding.customgraphics.bitmap.URLImageCustomGraphics,7,file:/run/img/probe.png,bitmap image",
+   "n1": "org.cytoscape.ding.customgraphics.bitmap.URLImageCustomGraphics,7,file:/run/img/probe.png,bitmap image"
+  }
+ },
+ "pie.cx2": {
+  "load": "{ \"data\": { \"networks\":[ 2421 ], \"views\":[ 2489 ]}, \"errors\":[] }",
+  "nets": [
+   2421
+  ],
+  "views": [
+   2489
+  ],
+  "style": "cg-probe-Style-13",
+  "default1": "org.cytoscape.PieChart:{\"cy_dataColumns\":[\"a\",\"b\"]}",
+  "mapping1": "{\"data\":{},\"errors\":[{\"status\":404,\"type\":\"urn:cytoscape:ci:cyrest-core:v1:styles:errors:2\",\"message\":\"Could not find visual mapping function for NODE_CUSTOMGRAPHICS_1\",\"link\":\"file:/home/user/CytoscapeConfiguration/3/framework-cytoscape.log\"}]}",
+  "nodeValues": {
+   "n2": "org.cytoscape.PieChart:{\"cy_dataColumns\":[\"a\",\"b\"]}",
+   "n1": "org.cytoscape.PieChart:{\"cy_dataColumns\":[\"a\",\"b\"]}"
+  }
+ },
+ "radialgradient.cx2": {
+  "load": "{ \"data\": { \"networks\":[ 2563 ], \"views\":[ 2631 ]}, \"errors\":[] }",
+  "nets": [
+   2563
+  ],
+  "views": [
+   2631
+  ],
+  "style": "cg-probe-Style-14",
+  "default1": "org.cytoscape.RadialGradient:{\"cy_radius\":0.5,\"cy_gradientFractions\":[0.0,1.0],\"cy_center\":{\"x\":0.5,\"y\":0.5},\"cy_gradientColors\":[\"#FF0000\",\"#0000FF\"]}",
+  "mapping1": "{\"data\":{},\"errors\":[{\"status\":404,\"type\":\"urn:cytoscape:ci:cyrest-core:v1:styles:errors:2\",\"message\":\"Could not find visual mapping function for NODE_CUSTOMGRAPHICS_1\",\"link\":\"file:/home/user/CytoscapeConfiguration/3/framework-cytoscape.log\"}]}",
+  "nodeValues": {
+   "n2": "org.cytoscape.RadialGradient:{\"cy_radius\":0.5,\"cy_gradientFractions\":[0.0,1.0],\"cy_center\":{\"x\":0.5,\"y\":0.5},\"cy_gradientColors\":[\"#FF0000\",\"#0000FF\"]}",
+   "n1": "org.cytoscape.RadialGradient:{\"cy_radius\":0.5,\"cy_gradientFractions\":[0.0,1.0],\"cy_center\":{\"x\":0.5,\"y\":0.5},\"cy_gradientColors\":[\"#FF0000\",\"#0000FF\"]}"
+  }
+ },
+ "ring.cx2": {
+  "load": "{ \"data\": { \"networks\":[ 2705 ], \"views\":[ 2773 ]}, \"errors\":[] }",
+  "nets": [
+   2705
+  ],
+  "views": [
+   2773
+  ],
+  "style": "cg-probe-Style-15",
+  "default1": "org.cytoscape.RingChart:{\"cy_dataColumns\":[\"a\",\"b\"]}",
+  "mapping1": "{\"data\":{},\"errors\":[{\"status\":404,\"type\":\"urn:cytoscape:ci:cyrest-core:v1:styles:errors:2\",\"message\":\"Could not find visual mapping function for NODE_CUSTOMGRAPHICS_1\",\"link\":\"file:/home/user/CytoscapeConfiguration/3/framework-cytoscape.log\"}]}",
+  "nodeValues": {
+   "n2": "org.cytoscape.RingChart:{\"cy_dataColumns\":[\"a\",\"b\"]}",
+   "n1": "org.cytoscape.RingChart:{\"cy_dataColumns\":[\"a\",\"b\"]}"
+  }
+ },
+ "svg.cx2": {
+  "load": "{ \"data\": { \"networks\":[ 2847 ], \"views\":[ 2921 ]}, \"errors\":[] }",
+  "nets": [
+   2847
+  ],
+  "views": [
+   2921
+  ],
+  "style": "cg-probe-Style-16",
+  "default1": "org.cytoscape.ding.customgraphics.image.SVGCustomGraphics,8,file:/run/img/probe.svg,vector image",
+  "mapping1": "{\"data\":{},\"errors\":[{\"status\":404,\"type\":\"urn:cytoscape:ci:cyrest-core:v1:styles:errors:2\",\"message\":\"Could not find visual mapping function for NODE_CUSTOMGRAPHICS_1\",\"link\":\"file:/home/user/CytoscapeConfiguration/3/framework-cytoscape.log\"}]}",
+  "nodeValues": {
+   "n2": "org.cytoscape.ding.customgraphics.image.SVGCustomGraphics,8,file:/run/img/probe.svg,vector image",
+   "n1": "org.cytoscape.ding.customgraphics.image.SVGCustomGraphics,8,file:/run/img/probe.svg,vector image"
+  }
+ }
+}

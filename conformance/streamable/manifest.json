@@ -1,0 +1,243 @@
+{
+  "spec": "0.1.0-draft",
+  "page": "streamable",
+  "note": "core is the core result of the file as written. expect is the streamable result. rules lists every SD rule the file breaks. A path that starts with ../core/cases is a core case.",
+  "cases": [
+    {
+      "file": "cases/valid-minimal.cx2",
+      "core": "valid",
+      "expect": "streamable"
+    },
+    {
+      "file": "cases/valid-no-counts.cx2",
+      "core": "valid",
+      "expect": "streamable"
+    },
+    {
+      "file": "cases/valid-extra-metadata-keys.cx2",
+      "core": "valid",
+      "expect": "streamable"
+    },
+    {
+      "file": "cases/valid-status-error-text.cx2",
+      "core": "valid",
+      "expect": "streamable"
+    },
+    {
+      "file": "cases/valid-post-metadata.cx2",
+      "core": "valid",
+      "expect": "streamable"
+    },
+    {
+      "file": "cases/valid-metadata-in-the-middle.cx2",
+      "core": "valid",
+      "expect": "streamable"
+    },
+    {
+      "file": "cases/valid-pre-and-post-metadata.cx2",
+      "core": "invalid",
+      "expect": "streamable"
+    },
+    {
+      "file": "cases/valid-edges-before-nodes.cx2",
+      "core": "valid",
+      "expect": "streamable"
+    },
+    {
+      "file": "cases/SD-1-status-two-elements.cx2",
+      "core": "valid",
+      "expect": "not-streamable",
+      "rules": [
+        "SD-1"
+      ]
+    },
+    {
+      "file": "cases/SD-1-status-empty.cx2",
+      "core": "valid",
+      "expect": "not-streamable",
+      "rules": [
+        "SD-1"
+      ]
+    },
+    {
+      "file": "cases/SD-2-data-after-second-metadata.cx2",
+      "core": "invalid",
+      "expect": "not-streamable",
+      "rules": [
+        "SD-2"
+      ]
+    },
+    {
+      "file": "cases/SD-3-count-negative.cx2",
+      "core": "valid",
+      "expect": "not-streamable",
+      "rules": [
+        "SD-3"
+      ]
+    },
+    {
+      "file": "cases/SD-3-count-string.cx2",
+      "core": "valid",
+      "expect": "not-streamable",
+      "rules": [
+        "SD-3"
+      ]
+    },
+    {
+      "file": "cases/SD-3-name-twice.cx2",
+      "core": "valid",
+      "expect": "not-streamable",
+      "rules": [
+        "SD-3"
+      ]
+    },
+    {
+      "file": "cases/SD-4-post-count-wrong.cx2",
+      "core": "invalid",
+      "expect": "not-streamable",
+      "rules": [
+        "SD-4"
+      ]
+    },
+    {
+      "file": "cases/SD-6-fragments.cx2",
+      "core": "invalid",
+      "expect": "not-streamable",
+      "rules": [
+        "SD-6"
+      ]
+    },
+    {
+      "file": "cases/SD-6-hasFragments-true.cx2",
+      "core": "valid",
+      "expect": "not-streamable",
+      "rules": [
+        "SD-6"
+      ]
+    },
+    {
+      "file": "cases/SD-6-fragments-not-announced.cx2",
+      "core": "invalid",
+      "expect": "not-streamable",
+      "rules": [
+        "SD-6"
+      ]
+    },
+    {
+      "file": "../core/cases/S5.cx2",
+      "core": "valid",
+      "expect": "not-streamable",
+      "rules": [
+        "SD-1"
+      ]
+    },
+    {
+      "file": "../core/cases/S6.cx2",
+      "core": "valid",
+      "expect": "not-streamable",
+      "rules": [
+        "SD-1"
+      ]
+    },
+    {
+      "file": "../core/cases/O2.cx2",
+      "core": "valid",
+      "expect": "not-streamable",
+      "rules": [
+        "SD-1"
+      ]
+    },
+    {
+      "file": "cases/X-STATUS-SIZE.cx2",
+      "core": "valid",
+      "expect": "not-streamable",
+      "rules": [
+        "SD-1"
+      ]
+    },
+    {
+      "file": "cases/X-STATUS-ERROR.cx2",
+      "core": "valid",
+      "expect": "streamable"
+    },
+    {
+      "file": "../core/cases/M1.cx2",
+      "core": "valid",
+      "expect": "not-streamable",
+      "rules": [
+        "SD-2"
+      ]
+    },
+    {
+      "file": "../core/cases/X-METADATA-COUNT.cx2",
+      "core": "invalid",
+      "expect": "not-streamable",
+      "rules": [
+        "SD-2",
+        "SD-6"
+      ]
+    },
+    {
+      "file": "../core/cases/X-METADATA-POST.cx2",
+      "core": "invalid",
+      "expect": "not-streamable",
+      "rules": [
+        "SD-2",
+        "SD-6"
+      ]
+    },
+    {
+      "file": "cases/M3.cx2",
+      "core": "valid",
+      "expect": "not-streamable",
+      "rules": [
+        "SD-3"
+      ]
+    },
+    {
+      "file": "../core/cases/M2.cx2",
+      "core": "valid",
+      "expect": "not-streamable",
+      "rules": [
+        "SD-4"
+      ]
+    },
+    {
+      "file": "../core/cases/M2-ZERO.cx2",
+      "core": "valid",
+      "expect": "streamable"
+    },
+    {
+      "file": "../core/cases/X-ELEMENT-COUNT.cx2",
+      "core": "valid",
+      "expect": "not-streamable",
+      "rules": [
+        "SD-4"
+      ]
+    },
+    {
+      "file": "../core/cases/O1.cx2",
+      "core": "valid",
+      "expect": "not-streamable",
+      "rules": [
+        "SD-5"
+      ]
+    },
+    {
+      "file": "../core/cases/S7.cx2",
+      "core": "invalid",
+      "expect": "not-streamable",
+      "rules": [
+        "SD-6"
+      ]
+    },
+    {
+      "file": "../core/cases/N4.cx2",
+      "core": "valid",
+      "expect": "not-streamable",
+      "rules": [
+        "SD-7"
+      ]
+    }
+  ]
+}

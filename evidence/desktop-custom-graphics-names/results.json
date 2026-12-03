@@ -1,0 +1,740 @@
+{
+ "pie": {
+  "label": "pie",
+  "how": [
+   [
+    "NODE_CUSTOMGRAPHICS_1",
+    "org.cytoscape.PieChart:{\"cy_dataColumns\":[\"a\",\"b\"]}"
+   ]
+  ],
+  "styleCreate": "{\"title\": \"cg_pie\"}",
+  "apply": "{\"message\":\"Visual Style applied.\"}",
+  "readDefault": "org.cytoscape.PieChart:{\"cy_dataColumns\":[\"a\",\"b\"]}",
+  "export": "{\n \"data\": {\"file\":\"/run/pie.cx2\"},\n \"errors\":[]\n}",
+  "err": null,
+  "cg": {
+   "defaults": {
+    "NODE_CUSTOMGRAPHICS_1": {
+     "type": "chart",
+     "name": "org.cytoscape.PieChart",
+     "properties": {
+      "cy_dataColumns": [
+       "a",
+       "b"
+      ]
+     }
+    }
+   },
+   "mappings": {},
+   "bypasses": [],
+   "editor": null
+  }
+ },
+ "ring": {
+  "label": "ring",
+  "how": [
+   [
+    "NODE_CUSTOMGRAPHICS_1",
+    "org.cytoscape.RingChart:{\"cy_dataColumns\":[\"a\",\"b\"]}"
+   ]
+  ],
+  "styleCreate": "{\"title\": \"cg_ring\"}",
+  "apply": "{\"message\":\"Visual Style applied.\"}",
+  "readDefault": "org.cytoscape.RingChart:{\"cy_dataColumns\":[\"a\",\"b\"]}",
+  "export": "{\n \"data\": {\"file\":\"/run/ring.cx2\"},\n \"errors\":[]\n}",
+  "err": null,
+  "cg": {
+   "defaults": {
+    "NODE_CUSTOMGRAPHICS_1": {
+     "type": "chart",
+     "name": "org.cytoscape.RingChart",
+     "properties": {
+      "cy_dataColumns": [
+       "a",
+       "b"
+      ]
+     }
+    }
+   },
+   "mappings": {},
+   "bypasses": [],
+   "editor": null
+  }
+ },
+ "bar": {
+  "label": "bar",
+  "how": [
+   [
+    "NODE_CUSTOMGRAPHICS_1",
+    "org.cytoscape.BarChart:{\"cy_dataColumns\":[\"a\",\"b\"]}"
+   ]
+  ],
+  "styleCreate": "{\"title\": \"cg_bar\"}",
+  "apply": "{\"message\":\"Visual Style applied.\"}",
+  "readDefault": "org.cytoscape.BarChart:{\"cy_dataColumns\":[\"a\",\"b\"]}",
+  "export": "{\n \"data\": {\"file\":\"/run/bar.cx2\"},\n \"errors\":[]\n}",
+  "err": null,
+  "cg": {
+   "defaults": {
+    "NODE_CUSTOMGRAPHICS_1": {
+     "type": "chart",
+     "name": "org.cytoscape.BarChart",
+     "properties": {
+      "cy_dataColumns": [
+       "a",
+       "b"
+      ]
+     }
+    }
+   },
+   "mappings": {},
+   "bypasses": [],
+   "editor": null
+  }
+ },
+ "box": {
+  "label": "box",
+  "how": [
+   [
+    "NODE_CUSTOMGRAPHICS_1",
+    "org.cytoscape.BoxChart:{\"cy_dataColumns\":[\"a\",\"b\"]}"
+   ]
+  ],
+  "styleCreate": "{\"title\": \"cg_box\"}",
+  "apply": "{\"message\":\"Visual Style applied.\"}",
+  "readDefault": "org.cytoscape.BoxChart:{\"cy_dataColumns\":[\"a\",\"b\"]}",
+  "export": "{\n \"data\": {\"file\":\"/run/box.cx2\"},\n \"errors\":[]\n}",
+  "err": null,
+  "cg": {
+   "defaults": {
+    "NODE_CUSTOMGRAPHICS_1": {
+     "type": "chart",
+     "name": "org.cytoscape.BoxChart",
+     "properties": {
+      "cy_dataColumns": [
+       "a",
+       "b"
+      ]
+     }
+    }
+   },
+   "mappings": {},
+   "bypasses": [],
+   "editor": null
+  }
+ },
+ "heatmap": {
+  "label": "heatmap",
+  "how": [
+   [
+    "NODE_CUSTOMGRAPHICS_1",
+    "org.cytoscape.HeatMapChart:{\"cy_dataColumns\":[\"a\",\"b\"]}"
+   ]
+  ],
+  "styleCreate": "{\"title\": \"cg_heatmap\"}",
+  "apply": "{\"message\":\"Visual Style applied.\"}",
+  "readDefault": "org.cytoscape.HeatMapChart:{\"cy_dataColumns\":[\"a\",\"b\"]}",
+  "export": "{\n \"data\": {\"file\":\"/run/heatmap.cx2\"},\n \"errors\":[]\n}",
+  "err": null,
+  "cg": {
+   "defaults": {
+    "NODE_CUSTOMGRAPHICS_1": {
+     "type": "chart",
+     "name": "org.cytoscape.HeatMapChart",
+     "properties": {
+      "cy_dataColumns": [
+       "a",
+       "b"
+      ]
+     }
+    }
+   },
+   "mappings": {},
+   "bypasses": [],
+   "editor": null
+  }
+ },
+ "line": {
+  "label": "line",
+  "how": [
+   [
+    "NODE_CUSTOMGRAPHICS_1",
+    "org.cytoscape.LineChart:{\"cy_dataColumns\":[\"a\",\"b\"]}"
+   ]
+  ],
+  "styleCreate": "{\"title\": \"cg_line\"}",
+  "apply": "{\"message\":\"Visual Style applied.\"}",
+  "readDefault": "org.cytoscape.LineChart:{\"cy_dataColumns\":[\"a\",\"b\"]}",
+  "export": "{\n \"data\": {\"file\":\"/run/line.cx2\"},\n \"errors\":[]\n}",
+  "err": null,
+  "cg": {
+   "defaults": {
+    "NODE_CUSTOMGRAPHICS_1": {
+     "type": "chart",
+     "name": "org.cytoscape.LineChart",
+     "properties": {
+      "cy_dataColumns": [
+       "a",
+       "b"
+      ]
+     }
+    }
+   },
+   "mappings": {},
+   "bypasses": [],
+   "editor": null
+  }
+ },
+ "lineargradient": {
+  "label": "lineargradient",
+  "how": [
+   [
+    "NODE_CUSTOMGRAPHICS_1",
+    "org.cytoscape.LinearGradient:{\"cy_angle\":0.0,\"cy_gradientColors\":[\"#FF0000\",\"#0000FF\"],\"cy_gradientFractions\":[0.0,1.0]}"
+   ]
+  ],
+  "styleCreate": "{\"title\": \"cg_lineargradient\"}",
+  "apply": "{\"message\":\"Visual Style applied.\"}",
+  "readDefault": "org.cytoscape.LinearGradient:{\"cy_angle\":0.0,\"cy_gradientFractions\":[0.0,1.0],\"cy_gradientColors\":[\"#FF0000\",\"#0000FF\"]}",
+  "export": "{\n \"data\": {\"file\":\"/run/lineargradient.cx2\"},\n \"errors\":[]\n}",
+  "err": null,
+  "cg": {
+   "defaults": {
+    "NODE_CUSTOMGRAPHICS_1": {
+     "type": "chart",
+     "name": "org.cytoscape.LinearGradient",
+     "properties": {
+      "cy_angle": 0,
+      "cy_gradientFractions": [
+       0,
+       1
+      ],
+      "cy_gradientColors": [
+       "#FF0000",
+       "#0000FF"
+      ]
+     }
+    }
+   },
+   "mappings": {},
+   "bypasses": [],
+   "editor": null
+  }
+ },
+ "radialgradient": {
+  "label": "radialgradient",
+  "how": [
+   [
+    "NODE_CUSTOMGRAPHICS_1",
+    "org.cytoscape.RadialGradient:{\"cy_center\":{\"x\":0.5,\"y\":0.5},\"cy_radius\":0.5,\"cy_gradientColors\":[\"#FF0000\",\"#0000FF\"],\"cy_gradientFractions\":[0.0,1.0]}"
+   ]
+  ],
+  "styleCreate": "{\"title\": \"cg_radialgradient\"}",
+  "apply": "{\"message\":\"Visual Style applied.\"}",
+  "readDefault": "org.cytoscape.RadialGradient:{\"cy_radius\":0.5,\"cy_gradientFractions\":[0.0,1.0],\"cy_center\":{\"x\":0.5,\"y\":0.5},\"cy_gradientColors\":[\"#FF0000\",\"#0000FF\"]}",
+  "export": "{\n \"data\": {\"file\":\"/run/radialgradient.cx2\"},\n \"errors\":[]\n}",
+  "err": null,
+  "cg": {
+   "defaults": {
+    "NODE_CUSTOMGRAPHICS_1": {
+     "type": "chart",
+     "name": "org.cytoscape.RadialGradient",
+     "properties": {
+      "cy_radius": 0.5,
+      "cy_gradientFractions": [
+       0,
+       1
+      ],
+      "cy_center": {
+       "x": 0.5,
+       "y": 0.5
+      },
+      "cy_gradientColors": [
+       "#FF0000",
+       "#0000FF"
+      ]
+     }
+    }
+   },
+   "mappings": {},
+   "bypasses": [],
+   "editor": null
+  }
+ },
+ "passthrough_urls": {
+  "label": "passthrough_urls",
+  "how": [],
+  "styleCreate": "{\"title\": \"cg_passthrough_urls\"}",
+  "apply": "{\"message\":\"Visual Style applied.\"}",
+  "readDefault": "org.cytoscape.cg.model.NullCustomGraphics,0,[ Remove Graphics ],",
+  "export": "{\n \"data\": {\"file\":\"/run/passthrough_urls.cx2\"},\n \"errors\":[]\n}",
+  "err": null,
+  "cg": {
+   "defaults": {},
+   "mappings": {
+    "NODE_CUSTOMGRAPHICS_2": {
+     "type": "PASSTHROUGH",
+     "definition": {
+      "attribute": "svgurl",
+      "type": "string"
+     }
+    },
+    "NODE_CUSTOMGRAPHICS_1": {
+     "type": "PASSTHROUGH",
+     "definition": {
+      "attribute": "imgurl",
+      "type": "string"
+     }
+    }
+   },
+   "bypasses": [],
+   "editor": null
+  }
+ },
+ "bitmap": {
+  "label": "bitmap",
+  "how": [
+   [
+    "NODE_CUSTOMGRAPHICS_1",
+    "org.cytoscape.ding.customgraphics.bitmap.URLImageCustomGraphics,0,file:/run/img/probe.png,"
+   ]
+  ],
+  "styleCreate": "{\"title\": \"cg_bitmap\"}",
+  "apply": "{\"message\":\"Visual Style applied.\"}",
+  "readDefault": "org.cytoscape.ding.customgraphics.bitmap.URLImageCustomGraphics,7,file:/run/img/probe.png,bitmap image",
+  "export": "{\n \"data\": {\"file\":\"/run/bitmap.cx2\"},\n \"errors\":[]\n}",
+  "err": null,
+  "cg": {
+   "defaults": {
+    "NODE_CUSTOMGRAPHICS_1": {
+     "type": "image",
+     "name": "org.cytoscape.ding.customgraphics.bitmap.URLImageCustomGraphics",
+     "properties": {
+      "url": "file:/run/img/probe.png",
+      "tag": "bitmap image",
+      "id": 7
+     }
+    }
+   },
+   "mappings": {},
+   "bypasses": [],
+   "editor": null
+  }
+ },
+ "svg": {
+  "label": "svg",
+  "how": [
+   [
+    "NODE_CUSTOMGRAPHICS_1",
+    "org.cytoscape.ding.customgraphics.image.SVGCustomGraphics,0,file:/run/img/probe.svg,"
+   ]
+  ],
+  "styleCreate": "{\"title\": \"cg_svg\"}",
+  "apply": "{\"message\":\"Visual Style applied.\"}",
+  "readDefault": "org.cytoscape.ding.customgraphics.image.SVGCustomGraphics,8,file:/run/img/probe.svg,vector image",
+  "export": "{\n \"data\": {\"file\":\"/run/svg.cx2\"},\n \"errors\":[]\n}",
+  "err": null,
+  "cg": {
+   "defaults": {
+    "NODE_CUSTOMGRAPHICS_1": {
+     "type": "image",
+     "name": "org.cytoscape.ding.customgraphics.image.SVGCustomGraphics",
+     "properties": {
+      "url": "file:/run/img/probe.svg",
+      "tag": "vector image",
+      "id": 8
+     }
+    }
+   },
+   "mappings": {},
+   "bypasses": [],
+   "editor": null
+  }
+ },
+ "null_default": {
+  "label": "null_default",
+  "how": [
+   [
+    "NODE_CUSTOMGRAPHICS_1",
+    "org.cytoscape.cg.model.NullCustomGraphics,0,[ Remove Graphics ],"
+   ]
+  ],
+  "styleCreate": "{\"title\": \"cg_null_default\"}",
+  "apply": "{\"message\":\"Visual Style applied.\"}",
+  "readDefault": "org.cytoscape.cg.model.NullCustomGraphics,0,[ Remove Graphics ],",
+  "export": "{\n \"data\": {\"file\":\"/run/null_default.cx2\"},\n \"errors\":[]\n}",
+  "err": null,
+  "cg": {
+   "defaults": {},
+   "mappings": {},
+   "bypasses": [],
+   "editor": null
+  }
+ },
+ "gradient_oval": {
+  "label": "gradient_oval",
+  "how": [
+   [
+    "NODE_CUSTOMGRAPHICS_1",
+    "org.cytoscape.cg.internal.vector.GradientOvalLayer,0,Oval Gradient,"
+   ]
+  ],
+  "styleCreate": "{\"title\": \"cg_gradient_oval\"}",
+  "apply": "{\"message\":\"Visual Style applied.\"}",
+  "readDefault": "org.cytoscape.cg.internal.vector.GradientOvalLayer,0,Oval Gradient,vector image, gradient",
+  "export": "{\n \"data\": {\"file\":\"/run/gradient_oval.cx2\"},\n \"errors\":[]\n}",
+  "err": null,
+  "cg": {
+   "defaults": {},
+   "mappings": {},
+   "bypasses": [],
+   "editor": null
+  }
+ },
+ "gradient_roundrect": {
+  "label": "gradient_roundrect",
+  "how": [
+   [
+    "NODE_CUSTOMGRAPHICS_1",
+    "org.cytoscape.cg.internal.vector.GradientRoundRectangleLayer,0,Round Rectangle Gradient,"
+   ]
+  ],
+  "styleCreate": "{\"title\": \"cg_gradient_roundrect\"}",
+  "apply": "{\"message\":\"Visual Style applied.\"}",
+  "readDefault": "org.cytoscape.cg.internal.vector.GradientRoundRectangleLayer,0,Round Rectangle Gradient,vector image, gradient",
+  "export": "{\n \"data\": {\"file\":\"/run/gradient_roundrect.cx2\"},\n \"errors\":[]\n}",
+  "err": null,
+  "cg": {
+   "defaults": {},
+   "mappings": {},
+   "bypasses": [],
+   "editor": null
+  }
+ },
+ "bypass_null_on_chart_default": {
+  "label": "bypass_null_on_chart_default",
+  "how": {
+   "defaults": [
+    [
+     "NODE_CUSTOMGRAPHICS_1",
+     "org.cytoscape.PieChart:{\"cy_dataColumns\":[\"a\",\"b\"]}"
+    ]
+   ]
+  },
+  "extra": {
+   "put": "",
+   "read": "{\n  \"visualProperty\" : \"NODE_CUSTOMGRAPHICS_1\",\n  \"value\" : \"org.cytoscape.cg.model.NullCustomGraphics,0,[ Remove Graphics ],\"\n}"
+  },
+  "readDefault": "org.cytoscape.PieChart:{\"cy_dataColumns\":[\"a\",\"b\"]}",
+  "export": "{\n \"data\": {\"file\":\"/run/bypass_null_on_chart_default.cx2\"},\n \"errors\":[]\n}",
+  "err": null,
+  "cg": {
+   "defaults": {
+    "NODE_CUSTOMGRAPHICS_1": {
+     "type": "chart",
+     "name": "org.cytoscape.PieChart",
+     "properties": {
+      "cy_dataColumns": [
+       "a",
+       "b"
+      ]
+     }
+    }
+   },
+   "mappings": {},
+   "bypasses": [],
+   "status": null
+  }
+ },
+ "bypass_chart_on_null_default": {
+  "label": "bypass_chart_on_null_default",
+  "how": {
+   "defaults": [
+    [
+     "NODE_CUSTOMGRAPHICS_1",
+     "org.cytoscape.cg.model.NullCustomGraphics,0,[ Remove Graphics ],"
+    ]
+   ]
+  },
+  "extra": {
+   "put": "",
+   "read": "{\n  \"visualProperty\" : \"NODE_CUSTOMGRAPHICS_1\",\n  \"value\" : \"org.cytoscape.RingChart:{\\\"cy_dataColumns\\\":[\\\"a\\\",\\\"b\\\"]}\"\n}"
+  },
+  "readDefault": "org.cytoscape.cg.model.NullCustomGraphics,0,[ Remove Graphics ],",
+  "export": "{\n \"data\": {\"file\":\"/run/bypass_chart_on_null_default.cx2\"},\n \"errors\":[]\n}",
+  "err": null,
+  "cg": {
+   "defaults": {},
+   "mappings": {},
+   "bypasses": [
+    {
+     "id": 156,
+     "v": {
+      "NODE_CUSTOMGRAPHICS_1": {
+       "type": "chart",
+       "name": "org.cytoscape.RingChart",
+       "properties": {
+        "cy_dataColumns": [
+         "a",
+         "b"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "status": null
+  }
+ },
+ "discrete_null_value": {
+  "label": "discrete_null_value",
+  "how": {
+   "defaults": [
+    [
+     "NODE_CUSTOMGRAPHICS_1",
+     "org.cytoscape.PieChart:{\"cy_dataColumns\":[\"a\",\"b\"]}"
+    ]
+   ],
+   "mappings": [
+    {
+     "mappingType": "discrete",
+     "mappingColumn": "kind",
+     "mappingColumnType": "String",
+     "visualProperty": "NODE_CUSTOMGRAPHICS_1",
+     "map": [
+      {
+       "key": "x",
+       "value": "org.cytoscape.BarChart:{\"cy_dataColumns\":[\"a\",\"b\"]}"
+      },
+      {
+       "key": "y",
+       "value": "org.cytoscape.cg.model.NullCustomGraphics,0,[ Remove Graphics ],"
+      }
+     ]
+    }
+   ]
+  },
+  "extra": null,
+  "readDefault": "org.cytoscape.PieChart:{\"cy_dataColumns\":[\"a\",\"b\"]}",
+  "export": "{\n \"data\": {\"file\":\"/run/discrete_null_value.cx2\"},\n \"errors\":[]\n}",
+  "err": null,
+  "cg": {
+   "defaults": {
+    "NODE_CUSTOMGRAPHICS_1": {
+     "type": "chart",
+     "name": "org.cytoscape.PieChart",
+     "properties": {
+      "cy_dataColumns": [
+       "a",
+       "b"
+      ]
+     }
+    }
+   },
+   "mappings": {
+    "NODE_CUSTOMGRAPHICS_1": {
+     "type": "DISCRETE",
+     "definition": {
+      "map": [
+       {
+        "v": "x",
+        "vp": {
+         "type": "chart",
+         "name": "org.cytoscape.BarChart",
+         "properties": {
+          "cy_dataColumns": [
+           "a",
+           "b"
+          ]
+         }
+        }
+       }
+      ],
+      "attribute": "kind",
+      "type": "string"
+     }
+    }
+   },
+   "bypasses": [],
+   "status": null
+  }
+ },
+ "discrete_image_value": {
+  "label": "discrete_image_value",
+  "how": [],
+  "styleCreate": "[curl exit 7] ",
+  "apply": "[curl exit 7] ",
+  "readDefault": "[curl exit 7] ",
+  "export": "[curl exit 7] ",
+  "err": "Error: /run/discrete_image_value.cx2: File does not exist. Note: your current working directory is /run/",
+  "cg": null
+ },
+ "passthrough_urls_reload": {
+  "label": "passthrough_urls_reload",
+  "how": {
+   "defaults": [],
+   "mappings": [
+    {
+     "mappingType": "passthrough",
+     "mappingColumn": "imgurl",
+     "mappingColumnType": "String",
+     "visualProperty": "NODE_CUSTOMGRAPHICS_1"
+    },
+    {
+     "mappingType": "passthrough",
+     "mappingColumn": "svgurl",
+     "mappingColumnType": "String",
+     "visualProperty": "NODE_CUSTOMGRAPHICS_2"
+    }
+   ]
+  },
+  "extra": null,
+  "readDefault": "org.cytoscape.cg.model.NullCustomGraphics,0,[ Remove Graphics ],",
+  "export": "{\n \"data\": {\"file\":\"/run/passthrough_urls_reload.cx2\"},\n \"errors\":[]\n}",
+  "err": null,
+  "cg": {
+   "defaults": {},
+   "mappings": {
+    "NODE_CUSTOMGRAPHICS_2": {
+     "type": "PASSTHROUGH",
+     "definition": {
+      "attribute": "svgurl",
+      "type": "string"
+     }
+    },
+    "NODE_CUSTOMGRAPHICS_1": {
+     "type": "PASSTHROUGH",
+     "definition": {
+      "attribute": "imgurl",
+      "type": "string"
+     }
+    }
+   },
+   "bypasses": [],
+   "status": null
+  }
+ },
+ "discrete_image_values": {
+  "label": "discrete_image_values",
+  "how": {
+   "defaults": [],
+   "mappings": [
+    {
+     "mappingType": "discrete",
+     "mappingColumn": "kind",
+     "mappingColumnType": "String",
+     "visualProperty": "NODE_CUSTOMGRAPHICS_1",
+     "map": [
+      {
+       "key": "x",
+       "value": "org.cytoscape.ding.customgraphics.bitmap.URLImageCustomGraphics,0,file:/run/img/probe.png,"
+      },
+      {
+       "key": "y",
+       "value": "org.cytoscape.ding.customgraphics.image.SVGCustomGraphics,0,file:/run/img/probe.svg,"
+      }
+     ]
+    }
+   ]
+  },
+  "extra": null,
+  "readDefault": "org.cytoscape.cg.model.NullCustomGraphics,0,[ Remove Graphics ],",
+  "export": "{\n \"data\": {\"file\":\"/run/discrete_image_values.cx2\"},\n \"errors\":[]\n}",
+  "err": null,
+  "cg": {
+   "defaults": {},
+   "mappings": {
+    "NODE_CUSTOMGRAPHICS_1": {
+     "type": "DISCRETE",
+     "definition": {
+      "map": [
+       {
+        "v": "x",
+        "vp": {
+         "type": "image",
+         "name": "org.cytoscape.ding.customgraphics.bitmap.URLImageCustomGraphics",
+         "properties": {
+          "id": 7,
+          "url": "file:/run/img/probe.png",
+          "tag": "bitmap image"
+         }
+        }
+       },
+       {
+        "v": "y",
+        "vp": {
+         "type": "image",
+         "name": "org.cytoscape.ding.customgraphics.image.SVGCustomGraphics",
+         "properties": {
+          "id": 8,
+          "url": "file:/run/img/probe.svg",
+          "tag": "vector image"
+         }
+        }
+       }
+      ],
+      "attribute": "kind",
+      "type": "string"
+     }
+    }
+   },
+   "bypasses": [],
+   "status": null
+  }
+ },
+ "eg_passthrough": {
+  "label": "eg_passthrough",
+  "how": {
+   "defaults": [],
+   "mappings": [
+    {
+     "mappingType": "passthrough",
+     "mappingColumn": "eg",
+     "mappingColumnType": "String",
+     "visualProperty": "NODE_CUSTOMGRAPHICS_1"
+    }
+   ]
+  },
+  "extra": {
+   "nodeValue": "{\n  \"visualProperty\" : \"NODE_CUSTOMGRAPHICS_1\",\n  \"value\" : \"org.cytoscape.ding.customgraphics.bitmap.URLImageCustomGraphics,7,file:/run/img/probe.png,bitmap image\"\n}"
+  },
+  "readDefault": "org.cytoscape.cg.model.NullCustomGraphics,0,[ Remove Graphics ],",
+  "export": "{\n \"data\": {\"file\":\"/run/eg_passthrough.cx2\"},\n \"errors\":[]\n}",
+  "err": null,
+  "cg": {
+   "defaults": {},
+   "mappings": {
+    "NODE_CUSTOMGRAPHICS_1": {
+     "type": "PASSTHROUGH",
+     "definition": {
+      "attribute": "eg",
+      "type": "string"
+     }
+    }
+   },
+   "bypasses": [],
+   "status": null
+  }
+ },
+ "eg_as_default": {
+  "label": "eg_as_default",
+  "how": {
+   "defaults": [
+    [
+     "NODE_CUSTOMGRAPHICS_1",
+     "piechart: attributelist=\"a,b\" colorlist=\"red,blue\""
+    ]
+   ]
+  },
+  "extra": null,
+  "readDefault": "org.cytoscape.cg.model.NullCustomGraphics,0,[ Remove Graphics ],",
+  "export": "{\n \"data\": {\"file\":\"/run/eg_as_default.cx2\"},\n \"errors\":[]\n}",
+  "err": null,
+  "cg": {
+   "defaults": {},
+   "mappings": {},
+   "bypasses": [],
+   "status": null
+  }
+ }
+}

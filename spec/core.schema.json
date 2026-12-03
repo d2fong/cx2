@@ -1,0 +1,3258 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "core.schema.json",
+  "title": "CX2 core document (draft)",
+  "description": "The JSON shape of a valid CX2 core document. Draft of 2026-12-03. Rules the schema cannot state are numbered in core.md: unique ids, references, values against declared types, aliases, one aspect per name, continuous range coverage, discrete keys.",
+  "type": "array",
+  "minItems": 1,
+  "prefixItems": [
+    {
+      "type": "object",
+      "required": [
+        "CXVersion"
+      ],
+      "properties": {
+        "CXVersion": {
+          "type": "string",
+          "pattern": "^2\\.[0-9]+$"
+        },
+        "hasFragments": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    }
+  ],
+  "items": {
+    "type": "object",
+    "minProperties": 1,
+    "maxProperties": 1,
+    "properties": {
+      "attributeDeclarations": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/declarations"
+        },
+        "maxItems": 1
+      },
+      "networkAttributes": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/attributes"
+        },
+        "maxItems": 1
+      },
+      "nodes": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/node"
+        }
+      },
+      "edges": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/edge"
+        }
+      },
+      "visualProperties": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/visualProperties"
+        },
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "nodeBypasses": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/nodeBypass"
+        }
+      },
+      "edgeBypasses": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/edgeBypass"
+        }
+      },
+      "visualEditorProperties": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/visualEditorProperties"
+        },
+        "maxItems": 1,
+        "minItems": 1
+      },
+      "status": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "success"
+          ],
+          "properties": {
+            "success": {
+              "const": true
+            }
+          }
+        }
+      }
+    },
+    "additionalProperties": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "$defs": {
+    "attributeType": {
+      "enum": [
+        "string",
+        "integer",
+        "long",
+        "double",
+        "boolean",
+        "list_of_string",
+        "list_of_integer",
+        "list_of_long",
+        "list_of_double",
+        "list_of_boolean"
+      ]
+    },
+    "scalar": {
+      "type": [
+        "string",
+        "number",
+        "boolean"
+      ]
+    },
+    "attributeValue": {
+      "description": "A scalar or a flat list of one scalar type. No null inside a list. The declared type is checked by rule NW-5, not here.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/scalar"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "boolean"
+          }
+        }
+      ]
+    },
+    "attributes": {
+      "type": "object",
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/attributeValue"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "declaration": {
+      "description": "A node or edge column: type d, optional alias a, optional default v. The default matches d.",
+      "type": "object",
+      "required": [
+        "d"
+      ],
+      "properties": {
+        "d": {
+          "$ref": "#/$defs/attributeType"
+        },
+        "a": {
+          "type": "string",
+          "minLength": 1
+        },
+        "v": true
+      },
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "d": {
+              "const": "string"
+            },
+            "v": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "d"
+          ]
+        },
+        {
+          "properties": {
+            "d": {
+              "const": "integer"
+            },
+            "v": {
+              "type": "integer",
+              "minimum": -2147483648,
+              "maximum": 2147483647
+            }
+          },
+          "required": [
+            "d"
+          ]
+        },
+        {
+          "properties": {
+            "d": {
+              "const": "long"
+            },
+            "v": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "d"
+          ]
+        },
+        {
+          "properties": {
+            "d": {
+              "const": "double"
+            },
+            "v": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "d"
+          ]
+        },
+        {
+          "properties": {
+            "d": {
+              "const": "boolean"
+            },
+            "v": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "d"
+          ]
+        },
+        {
+          "properties": {
+            "d": {
+              "const": "list_of_string"
+            },
+            "v": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "d"
+          ]
+        },
+        {
+          "properties": {
+            "d": {
+              "const": "list_of_integer"
+            },
+            "v": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": -2147483648,
+                "maximum": 2147483647
+              }
+            }
+          },
+          "required": [
+            "d"
+          ]
+        },
+        {
+          "properties": {
+            "d": {
+              "const": "list_of_long"
+            },
+            "v": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              }
+            }
+          },
+          "required": [
+            "d"
+          ]
+        },
+        {
+          "properties": {
+            "d": {
+              "const": "list_of_double"
+            },
+            "v": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          "required": [
+            "d"
+          ]
+        },
+        {
+          "properties": {
+            "d": {
+              "const": "list_of_boolean"
+            },
+            "v": {
+              "type": "array",
+              "items": {
+                "type": "boolean"
+              }
+            }
+          },
+          "required": [
+            "d"
+          ]
+        }
+      ]
+    },
+    "networkDeclaration": {
+      "type": "object",
+      "required": [
+        "d"
+      ],
+      "properties": {
+        "d": {
+          "$ref": "#/$defs/attributeType"
+        }
+      },
+      "additionalProperties": false
+    },
+    "declarations": {
+      "type": "object",
+      "properties": {
+        "nodes": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/declaration"
+          },
+          "properties": {
+            "name": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/declaration"
+                },
+                {
+                  "properties": {
+                    "d": {
+                      "const": "string"
+                    }
+                  }
+                }
+              ]
+            },
+            "shared name": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/declaration"
+                },
+                {
+                  "properties": {
+                    "d": {
+                      "const": "string"
+                    }
+                  }
+                }
+              ]
+            },
+            "selected": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/declaration"
+                },
+                {
+                  "properties": {
+                    "d": {
+                      "const": "boolean"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "edges": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/declaration"
+          },
+          "properties": {
+            "name": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/declaration"
+                },
+                {
+                  "properties": {
+                    "d": {
+                      "const": "string"
+                    }
+                  }
+                }
+              ]
+            },
+            "shared name": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/declaration"
+                },
+                {
+                  "properties": {
+                    "d": {
+                      "const": "string"
+                    }
+                  }
+                }
+              ]
+            },
+            "selected": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/declaration"
+                },
+                {
+                  "properties": {
+                    "d": {
+                      "const": "boolean"
+                    }
+                  }
+                }
+              ]
+            },
+            "interaction": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/declaration"
+                },
+                {
+                  "properties": {
+                    "d": {
+                      "const": "string"
+                    }
+                  }
+                }
+              ]
+            },
+            "shared interaction": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/declaration"
+                },
+                {
+                  "properties": {
+                    "d": {
+                      "const": "string"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "networkAttributes": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/networkDeclaration"
+          },
+          "properties": {
+            "name": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/networkDeclaration"
+                },
+                {
+                  "properties": {
+                    "d": {
+                      "const": "string"
+                    }
+                  }
+                }
+              ]
+            },
+            "description": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/networkDeclaration"
+                },
+                {
+                  "properties": {
+                    "d": {
+                      "const": "string"
+                    }
+                  }
+                }
+              ]
+            },
+            "version": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/networkDeclaration"
+                },
+                {
+                  "properties": {
+                    "d": {
+                      "const": "string"
+                    }
+                  }
+                }
+              ]
+            },
+            "shared name": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/networkDeclaration"
+                },
+                {
+                  "properties": {
+                    "d": {
+                      "const": "string"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "additionalProperties": {
+        "type": "object"
+      }
+    },
+    "node": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "v": {
+          "$ref": "#/$defs/attributes"
+        },
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false,
+      "dependentRequired": {
+        "x": [
+          "y"
+        ],
+        "y": [
+          "x"
+        ],
+        "z": [
+          "x",
+          "y"
+        ]
+      }
+    },
+    "edge": {
+      "type": "object",
+      "required": [
+        "id",
+        "s",
+        "t"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "s": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "t": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "v": {
+          "$ref": "#/$defs/attributes"
+        }
+      },
+      "additionalProperties": false
+    },
+    "value_color": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "value_number": {
+      "type": "number"
+    },
+    "value_positive": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "value_nonNegative": {
+      "type": "number",
+      "minimum": 0
+    },
+    "value_fontSize": {
+      "type": "integer",
+      "exclusiveMinimum": 0
+    },
+    "value_opacity": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "value_string": {
+      "type": "string"
+    },
+    "value_nodeShape": {
+      "enum": [
+        "rectangle",
+        "diamond",
+        "ellipse",
+        "hexagon",
+        "octagon",
+        "parallelogram",
+        "round-rectangle",
+        "triangle",
+        "vee"
+      ]
+    },
+    "value_lineStyle": {
+      "enum": [
+        "solid",
+        "dotted",
+        "dashed"
+      ]
+    },
+    "value_borderStyle": {
+      "enum": [
+        "solid",
+        "dotted",
+        "dashed",
+        "double"
+      ]
+    },
+    "value_arrowShape": {
+      "enum": [
+        "triangle",
+        "circle",
+        "diamond",
+        "square",
+        "tee",
+        "arrow",
+        "triangle-cross",
+        "open_circle",
+        "open_diamond",
+        "open_square",
+        "open_delta",
+        "cross_open_delta",
+        "none"
+      ]
+    },
+    "value_arrowFill": {
+      "enum": [
+        "filled",
+        "hollow"
+      ]
+    },
+    "value_curveStyle": {
+      "enum": [
+        "straight",
+        "segments",
+        "bezier",
+        "unbundled-bezier"
+      ]
+    },
+    "value_visibility": {
+      "enum": [
+        "element",
+        "none"
+      ]
+    },
+    "value_fontFace": {
+      "type": "object",
+      "required": [
+        "FONT_FAMILY",
+        "FONT_STYLE",
+        "FONT_WEIGHT"
+      ],
+      "properties": {
+        "FONT_FAMILY": {
+          "enum": [
+            "serif",
+            "sans-serif",
+            "monospace"
+          ]
+        },
+        "FONT_STYLE": {
+          "enum": [
+            "normal",
+            "italic"
+          ]
+        },
+        "FONT_WEIGHT": {
+          "enum": [
+            "normal",
+            "bold"
+          ]
+        },
+        "FONT_NAME": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "value_labelPosition": {
+      "type": "object",
+      "required": [
+        "HORIZONTAL_ALIGN",
+        "VERTICAL_ALIGN",
+        "HORIZONTAL_ANCHOR",
+        "VERTICAL_ANCHOR",
+        "JUSTIFICATION",
+        "MARGIN_X",
+        "MARGIN_Y"
+      ],
+      "properties": {
+        "HORIZONTAL_ALIGN": {
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ]
+        },
+        "VERTICAL_ALIGN": {
+          "enum": [
+            "top",
+            "center",
+            "bottom"
+          ]
+        },
+        "HORIZONTAL_ANCHOR": {
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ]
+        },
+        "VERTICAL_ANCHOR": {
+          "enum": [
+            "top",
+            "center",
+            "bottom"
+          ]
+        },
+        "JUSTIFICATION": {
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ]
+        },
+        "MARGIN_X": {
+          "type": "number"
+        },
+        "MARGIN_Y": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "value_customGraphics": {
+      "type": "object",
+      "required": [
+        "type",
+        "name",
+        "properties"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "chart",
+            "image"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "properties": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "value_customGraphicsPosition": {
+      "type": "object",
+      "required": [
+        "JUSTIFICATION",
+        "MARGIN_X",
+        "MARGIN_Y",
+        "ENTITY_ANCHOR",
+        "GRAPHICS_ANCHOR"
+      ],
+      "properties": {
+        "JUSTIFICATION": {
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ]
+        },
+        "MARGIN_X": {
+          "type": "number"
+        },
+        "MARGIN_Y": {
+          "type": "number"
+        },
+        "ENTITY_ANCHOR": {
+          "enum": [
+            "C",
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ]
+        },
+        "GRAPHICS_ANCHOR": {
+          "enum": [
+            "C",
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "value_unstated": {
+      "not": {
+        "type": "null"
+      }
+    },
+    "nodeValues": {
+      "type": "object",
+      "properties": {
+        "NODE_SHAPE": {
+          "$ref": "#/$defs/value_nodeShape"
+        },
+        "NODE_BACKGROUND_COLOR": {
+          "$ref": "#/$defs/value_color"
+        },
+        "NODE_BORDER_COLOR": {
+          "$ref": "#/$defs/value_color"
+        },
+        "NODE_LABEL_COLOR": {
+          "$ref": "#/$defs/value_color"
+        },
+        "NODE_LABEL_BACKGROUND_COLOR": {
+          "$ref": "#/$defs/value_color"
+        },
+        "NODE_WIDTH": {
+          "$ref": "#/$defs/value_positive"
+        },
+        "NODE_HEIGHT": {
+          "$ref": "#/$defs/value_positive"
+        },
+        "NODE_BACKGROUND_OPACITY": {
+          "$ref": "#/$defs/value_opacity"
+        },
+        "NODE_BORDER_OPACITY": {
+          "$ref": "#/$defs/value_opacity"
+        },
+        "NODE_LABEL_OPACITY": {
+          "$ref": "#/$defs/value_opacity"
+        },
+        "NODE_VISIBILITY": {
+          "$ref": "#/$defs/value_visibility"
+        },
+        "NODE_BORDER_STYLE": {
+          "$ref": "#/$defs/value_borderStyle"
+        },
+        "NODE_BORDER_WIDTH": {
+          "$ref": "#/$defs/value_nonNegative"
+        },
+        "NODE_LABEL": {
+          "$ref": "#/$defs/value_string"
+        },
+        "NODE_LABEL_FONT_SIZE": {
+          "$ref": "#/$defs/value_fontSize"
+        },
+        "NODE_LABEL_FONT_FACE": {
+          "$ref": "#/$defs/value_fontFace"
+        },
+        "NODE_LABEL_POSITION": {
+          "$ref": "#/$defs/value_labelPosition"
+        },
+        "NODE_LABEL_ROTATION": {
+          "$ref": "#/$defs/value_number"
+        },
+        "NODE_LABEL_MAX_WIDTH": {
+          "$ref": "#/$defs/value_positive"
+        },
+        "NODE_Z_LOCATION": {
+          "$ref": "#/$defs/value_unstated"
+        },
+        "NODE_SELECTED_PAINT": {
+          "$ref": "#/$defs/value_color"
+        },
+        "NODE_CUSTOMGRAPHICS_1": {
+          "$ref": "#/$defs/value_customGraphics"
+        },
+        "NODE_CUSTOMGRAPHICS_2": {
+          "$ref": "#/$defs/value_customGraphics"
+        },
+        "NODE_CUSTOMGRAPHICS_3": {
+          "$ref": "#/$defs/value_customGraphics"
+        },
+        "NODE_CUSTOMGRAPHICS_4": {
+          "$ref": "#/$defs/value_customGraphics"
+        },
+        "NODE_CUSTOMGRAPHICS_5": {
+          "$ref": "#/$defs/value_customGraphics"
+        },
+        "NODE_CUSTOMGRAPHICS_6": {
+          "$ref": "#/$defs/value_customGraphics"
+        },
+        "NODE_CUSTOMGRAPHICS_7": {
+          "$ref": "#/$defs/value_customGraphics"
+        },
+        "NODE_CUSTOMGRAPHICS_8": {
+          "$ref": "#/$defs/value_customGraphics"
+        },
+        "NODE_CUSTOMGRAPHICS_9": {
+          "$ref": "#/$defs/value_customGraphics"
+        },
+        "NODE_CUSTOMGRAPHICS_POSITION_1": {
+          "$ref": "#/$defs/value_customGraphicsPosition"
+        },
+        "NODE_CUSTOMGRAPHICS_POSITION_2": {
+          "$ref": "#/$defs/value_customGraphicsPosition"
+        },
+        "NODE_CUSTOMGRAPHICS_POSITION_3": {
+          "$ref": "#/$defs/value_customGraphicsPosition"
+        },
+        "NODE_CUSTOMGRAPHICS_POSITION_4": {
+          "$ref": "#/$defs/value_customGraphicsPosition"
+        },
+        "NODE_CUSTOMGRAPHICS_POSITION_5": {
+          "$ref": "#/$defs/value_customGraphicsPosition"
+        },
+        "NODE_CUSTOMGRAPHICS_POSITION_6": {
+          "$ref": "#/$defs/value_customGraphicsPosition"
+        },
+        "NODE_CUSTOMGRAPHICS_POSITION_7": {
+          "$ref": "#/$defs/value_customGraphicsPosition"
+        },
+        "NODE_CUSTOMGRAPHICS_POSITION_8": {
+          "$ref": "#/$defs/value_customGraphicsPosition"
+        },
+        "NODE_CUSTOMGRAPHICS_POSITION_9": {
+          "$ref": "#/$defs/value_customGraphicsPosition"
+        },
+        "NODE_CUSTOMGRAPHICS_SIZE_1": {
+          "$ref": "#/$defs/value_nonNegative"
+        },
+        "NODE_CUSTOMGRAPHICS_SIZE_2": {
+          "$ref": "#/$defs/value_nonNegative"
+        },
+        "NODE_CUSTOMGRAPHICS_SIZE_3": {
+          "$ref": "#/$defs/value_nonNegative"
+        },
+        "NODE_CUSTOMGRAPHICS_SIZE_4": {
+          "$ref": "#/$defs/value_nonNegative"
+        },
+        "NODE_CUSTOMGRAPHICS_SIZE_5": {
+          "$ref": "#/$defs/value_nonNegative"
+        },
+        "NODE_CUSTOMGRAPHICS_SIZE_6": {
+          "$ref": "#/$defs/value_nonNegative"
+        },
+        "NODE_CUSTOMGRAPHICS_SIZE_7": {
+          "$ref": "#/$defs/value_nonNegative"
+        },
+        "NODE_CUSTOMGRAPHICS_SIZE_8": {
+          "$ref": "#/$defs/value_nonNegative"
+        },
+        "NODE_CUSTOMGRAPHICS_SIZE_9": {
+          "$ref": "#/$defs/value_nonNegative"
+        },
+        "COMPOUND_NODE_PADDING": {
+          "$ref": "#/$defs/value_unstated"
+        },
+        "COMPOUND_NODE_SHAPE": {
+          "$ref": "#/$defs/value_compoundNodeShape"
+        },
+        "NODE_LABEL_BACKGROUND_OPACITY": {
+          "$ref": "#/$defs/value_opacity"
+        },
+        "NODE_LABEL_BACKGROUND_SHAPE": {
+          "$ref": "#/$defs/value_unstated"
+        },
+        "NODE_SELECTED": {
+          "$ref": "#/$defs/value_boolean"
+        },
+        "NODE_X_LOCATION": {
+          "$ref": "#/$defs/value_unstated"
+        },
+        "NODE_Y_LOCATION": {
+          "$ref": "#/$defs/value_unstated"
+        },
+        "NODE_IMAGE_1": {
+          "$ref": "#/$defs/value_string"
+        },
+        "NODE_IMAGE_2": {
+          "$ref": "#/$defs/value_string"
+        },
+        "NODE_IMAGE_3": {
+          "$ref": "#/$defs/value_string"
+        },
+        "NODE_IMAGE_4": {
+          "$ref": "#/$defs/value_string"
+        },
+        "NODE_IMAGE_5": {
+          "$ref": "#/$defs/value_string"
+        },
+        "NODE_IMAGE_6": {
+          "$ref": "#/$defs/value_string"
+        },
+        "NODE_IMAGE_7": {
+          "$ref": "#/$defs/value_string"
+        },
+        "NODE_IMAGE_8": {
+          "$ref": "#/$defs/value_string"
+        },
+        "NODE_IMAGE_9": {
+          "$ref": "#/$defs/value_string"
+        },
+        "NODE_IMAGE_1_POSITION": {
+          "$ref": "#/$defs/value_imagePosition"
+        },
+        "NODE_IMAGE_2_POSITION": {
+          "$ref": "#/$defs/value_imagePosition"
+        },
+        "NODE_IMAGE_3_POSITION": {
+          "$ref": "#/$defs/value_imagePosition"
+        },
+        "NODE_IMAGE_4_POSITION": {
+          "$ref": "#/$defs/value_imagePosition"
+        },
+        "NODE_IMAGE_5_POSITION": {
+          "$ref": "#/$defs/value_imagePosition"
+        },
+        "NODE_IMAGE_6_POSITION": {
+          "$ref": "#/$defs/value_imagePosition"
+        },
+        "NODE_IMAGE_7_POSITION": {
+          "$ref": "#/$defs/value_imagePosition"
+        },
+        "NODE_IMAGE_8_POSITION": {
+          "$ref": "#/$defs/value_imagePosition"
+        },
+        "NODE_IMAGE_9_POSITION": {
+          "$ref": "#/$defs/value_imagePosition"
+        },
+        "NODE_IMAGE_1_SIZE": {
+          "$ref": "#/$defs/value_imageSize"
+        },
+        "NODE_IMAGE_2_SIZE": {
+          "$ref": "#/$defs/value_imageSize"
+        },
+        "NODE_IMAGE_3_SIZE": {
+          "$ref": "#/$defs/value_imageSize"
+        },
+        "NODE_IMAGE_4_SIZE": {
+          "$ref": "#/$defs/value_imageSize"
+        },
+        "NODE_IMAGE_5_SIZE": {
+          "$ref": "#/$defs/value_imageSize"
+        },
+        "NODE_IMAGE_6_SIZE": {
+          "$ref": "#/$defs/value_imageSize"
+        },
+        "NODE_IMAGE_7_SIZE": {
+          "$ref": "#/$defs/value_imageSize"
+        },
+        "NODE_IMAGE_8_SIZE": {
+          "$ref": "#/$defs/value_imageSize"
+        },
+        "NODE_IMAGE_9_SIZE": {
+          "$ref": "#/$defs/value_imageSize"
+        }
+      },
+      "additionalProperties": false
+    },
+    "edgeValues": {
+      "type": "object",
+      "properties": {
+        "EDGE_WIDTH": {
+          "$ref": "#/$defs/value_positive"
+        },
+        "EDGE_LINE_COLOR": {
+          "$ref": "#/$defs/value_color"
+        },
+        "EDGE_SOURCE_ARROW_COLOR": {
+          "$ref": "#/$defs/value_color"
+        },
+        "EDGE_TARGET_ARROW_COLOR": {
+          "$ref": "#/$defs/value_color"
+        },
+        "EDGE_LABEL_COLOR": {
+          "$ref": "#/$defs/value_color"
+        },
+        "EDGE_LABEL_BACKGROUND_COLOR": {
+          "$ref": "#/$defs/value_color"
+        },
+        "EDGE_OPACITY": {
+          "$ref": "#/$defs/value_opacity"
+        },
+        "EDGE_LABEL_OPACITY": {
+          "$ref": "#/$defs/value_opacity"
+        },
+        "EDGE_CURVE_STYLE": {
+          "$ref": "#/$defs/value_curveStyle"
+        },
+        "EDGE_LINE_STYLE": {
+          "$ref": "#/$defs/value_lineStyle"
+        },
+        "EDGE_SOURCE_ARROW_SHAPE": {
+          "$ref": "#/$defs/value_arrowShape"
+        },
+        "EDGE_TARGET_ARROW_SHAPE": {
+          "$ref": "#/$defs/value_arrowShape"
+        },
+        "EDGE_SOURCE_ARROW_FILL": {
+          "$ref": "#/$defs/value_arrowFill"
+        },
+        "EDGE_TARGET_ARROW_FILL": {
+          "$ref": "#/$defs/value_arrowFill"
+        },
+        "EDGE_SOURCE_ARROW_SIZE": {
+          "$ref": "#/$defs/value_nonNegative"
+        },
+        "EDGE_TARGET_ARROW_SIZE": {
+          "$ref": "#/$defs/value_nonNegative"
+        },
+        "EDGE_VISIBILITY": {
+          "$ref": "#/$defs/value_visibility"
+        },
+        "EDGE_LABEL": {
+          "$ref": "#/$defs/value_string"
+        },
+        "EDGE_LABEL_FONT_SIZE": {
+          "$ref": "#/$defs/value_fontSize"
+        },
+        "EDGE_LABEL_FONT_FACE": {
+          "$ref": "#/$defs/value_fontFace"
+        },
+        "EDGE_LABEL_ROTATION": {
+          "$ref": "#/$defs/value_number"
+        },
+        "EDGE_LABEL_MAX_WIDTH": {
+          "$ref": "#/$defs/value_positive"
+        },
+        "EDGE_Z_LOCATION": {
+          "$ref": "#/$defs/value_number"
+        },
+        "EDGE_SELECTED_PAINT": {
+          "$ref": "#/$defs/value_unstated"
+        },
+        "EDGE_CONTROL_POINTS": {
+          "$ref": "#/$defs/value_controlPoints"
+        },
+        "EDGE_CURVED": {
+          "$ref": "#/$defs/value_boolean"
+        },
+        "EDGE_LABEL_AUTOROTATE": {
+          "$ref": "#/$defs/value_boolean"
+        },
+        "EDGE_LABEL_BACKGROUND_OPACITY": {
+          "$ref": "#/$defs/value_opacity"
+        },
+        "EDGE_LABEL_BACKGROUND_SHAPE": {
+          "$ref": "#/$defs/value_unstated"
+        },
+        "EDGE_LABEL_POSITION": {
+          "$ref": "#/$defs/value_edgeLabelPosition"
+        },
+        "EDGE_SELECTED": {
+          "$ref": "#/$defs/value_unstated"
+        },
+        "EDGE_SOURCE_ARROW_SELECTED_PAINT": {
+          "$ref": "#/$defs/value_color"
+        },
+        "EDGE_TARGET_ARROW_SELECTED_PAINT": {
+          "$ref": "#/$defs/value_color"
+        },
+        "EDGE_STACKING": {
+          "$ref": "#/$defs/value_edgeStacking"
+        },
+        "EDGE_STACKING_DENSITY": {
+          "$ref": "#/$defs/value_number"
+        },
+        "EDGE_STROKE_SELECTED_PAINT": {
+          "$ref": "#/$defs/value_color"
+        },
+        "EDGE_TOOLTIP": {
+          "$ref": "#/$defs/value_string"
+        },
+        "EDGE_Z_ORDER": {
+          "$ref": "#/$defs/value_number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "networkValues": {
+      "type": "object",
+      "properties": {
+        "NETWORK_BACKGROUND_COLOR": {
+          "$ref": "#/$defs/value_color"
+        }
+      },
+      "additionalProperties": false
+    },
+    "passthrough": {
+      "type": "object",
+      "required": [
+        "type",
+        "definition"
+      ],
+      "properties": {
+        "type": {
+          "const": "PASSTHROUGH"
+        },
+        "definition": {
+          "type": "object",
+          "required": [
+            "attribute"
+          ],
+          "properties": {
+            "attribute": {
+              "type": "string",
+              "minLength": 1
+            },
+            "type": {
+              "$ref": "#/$defs/attributeType"
+            },
+            "map": false
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "discrete": {
+      "type": "object",
+      "required": [
+        "type",
+        "definition"
+      ],
+      "properties": {
+        "type": {
+          "const": "DISCRETE"
+        },
+        "definition": {
+          "type": "object",
+          "required": [
+            "attribute",
+            "map"
+          ],
+          "properties": {
+            "attribute": {
+              "type": "string",
+              "minLength": 1
+            },
+            "type": {
+              "$ref": "#/$defs/attributeType"
+            },
+            "map": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "v",
+                  "vp"
+                ],
+                "properties": {
+                  "v": {
+                    "$ref": "#/$defs/scalar"
+                  },
+                  "vp": {
+                    "not": {
+                      "type": "null"
+                    }
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "continuous": {
+      "type": "object",
+      "required": [
+        "type",
+        "definition"
+      ],
+      "properties": {
+        "type": {
+          "const": "CONTINUOUS"
+        },
+        "definition": {
+          "type": "object",
+          "required": [
+            "attribute",
+            "map"
+          ],
+          "properties": {
+            "attribute": {
+              "type": "string",
+              "minLength": 1
+            },
+            "type": {
+              "$ref": "#/$defs/attributeType"
+            },
+            "map": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "$ref": "#/$defs/range"
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "range": {
+      "description": "One range of a continuous mapping. The first range has no min; the last has no max (rule ST-8).",
+      "type": "object",
+      "properties": {
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "includeMin": {
+          "type": "boolean"
+        },
+        "includeMax": {
+          "type": "boolean"
+        },
+        "minVPValue": {
+          "not": {
+            "type": "null"
+          }
+        },
+        "maxVPValue": {
+          "not": {
+            "type": "null"
+          }
+        }
+      },
+      "dependentRequired": {
+        "min": [
+          "minVPValue",
+          "includeMin"
+        ],
+        "max": [
+          "maxVPValue",
+          "includeMax"
+        ],
+        "minVPValue": [
+          "min"
+        ],
+        "maxVPValue": [
+          "max"
+        ]
+      },
+      "anyOf": [
+        {
+          "required": [
+            "min"
+          ]
+        },
+        {
+          "required": [
+            "max"
+          ]
+        }
+      ],
+      "additionalProperties": false
+    },
+    "mapping_color": {
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/passthrough"
+            },
+            {
+              "$ref": "#/$defs/discrete"
+            },
+            {
+              "$ref": "#/$defs/continuous"
+            }
+          ]
+        },
+        {
+          "properties": {
+            "definition": {
+              "properties": {
+                "map": {
+                  "items": {
+                    "properties": {
+                      "vp": {
+                        "$ref": "#/$defs/value_color"
+                      },
+                      "minVPValue": {
+                        "$ref": "#/$defs/value_color"
+                      },
+                      "maxVPValue": {
+                        "$ref": "#/$defs/value_color"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "mapping_number": {
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/passthrough"
+            },
+            {
+              "$ref": "#/$defs/discrete"
+            },
+            {
+              "$ref": "#/$defs/continuous"
+            }
+          ]
+        },
+        {
+          "properties": {
+            "definition": {
+              "properties": {
+                "map": {
+                  "items": {
+                    "properties": {
+                      "vp": {
+                        "$ref": "#/$defs/value_number"
+                      },
+                      "minVPValue": {
+                        "$ref": "#/$defs/value_number"
+                      },
+                      "maxVPValue": {
+                        "$ref": "#/$defs/value_number"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "mapping_positive": {
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/passthrough"
+            },
+            {
+              "$ref": "#/$defs/discrete"
+            },
+            {
+              "$ref": "#/$defs/continuous"
+            }
+          ]
+        },
+        {
+          "properties": {
+            "definition": {
+              "properties": {
+                "map": {
+                  "items": {
+                    "properties": {
+                      "vp": {
+                        "$ref": "#/$defs/value_positive"
+                      },
+                      "minVPValue": {
+                        "$ref": "#/$defs/value_positive"
+                      },
+                      "maxVPValue": {
+                        "$ref": "#/$defs/value_positive"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "mapping_nonNegative": {
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/passthrough"
+            },
+            {
+              "$ref": "#/$defs/discrete"
+            },
+            {
+              "$ref": "#/$defs/continuous"
+            }
+          ]
+        },
+        {
+          "properties": {
+            "definition": {
+              "properties": {
+                "map": {
+                  "items": {
+                    "properties": {
+                      "vp": {
+                        "$ref": "#/$defs/value_nonNegative"
+                      },
+                      "minVPValue": {
+                        "$ref": "#/$defs/value_nonNegative"
+                      },
+                      "maxVPValue": {
+                        "$ref": "#/$defs/value_nonNegative"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "mapping_fontSize": {
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/passthrough"
+            },
+            {
+              "$ref": "#/$defs/discrete"
+            },
+            {
+              "$ref": "#/$defs/continuous"
+            }
+          ]
+        },
+        {
+          "properties": {
+            "definition": {
+              "properties": {
+                "map": {
+                  "items": {
+                    "properties": {
+                      "vp": {
+                        "$ref": "#/$defs/value_fontSize"
+                      },
+                      "minVPValue": {
+                        "$ref": "#/$defs/value_fontSize"
+                      },
+                      "maxVPValue": {
+                        "$ref": "#/$defs/value_fontSize"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "mapping_opacity": {
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/passthrough"
+            },
+            {
+              "$ref": "#/$defs/discrete"
+            },
+            {
+              "$ref": "#/$defs/continuous"
+            }
+          ]
+        },
+        {
+          "properties": {
+            "definition": {
+              "properties": {
+                "map": {
+                  "items": {
+                    "properties": {
+                      "vp": {
+                        "$ref": "#/$defs/value_opacity"
+                      },
+                      "minVPValue": {
+                        "$ref": "#/$defs/value_opacity"
+                      },
+                      "maxVPValue": {
+                        "$ref": "#/$defs/value_opacity"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "mapping_string": {
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/passthrough"
+            },
+            {
+              "$ref": "#/$defs/discrete"
+            },
+            {
+              "$ref": "#/$defs/continuous"
+            }
+          ]
+        },
+        {
+          "properties": {
+            "definition": {
+              "properties": {
+                "map": {
+                  "items": {
+                    "properties": {
+                      "vp": {
+                        "$ref": "#/$defs/value_string"
+                      },
+                      "minVPValue": {
+                        "$ref": "#/$defs/value_string"
+                      },
+                      "maxVPValue": {
+                        "$ref": "#/$defs/value_string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "mapping_nodeShape": {
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/passthrough"
+            },
+            {
+              "$ref": "#/$defs/discrete"
+            },
+            {
+              "$ref": "#/$defs/continuous"
+            }
+          ]
+        },
+        {
+          "properties": {
+            "definition": {
+              "properties": {
+                "map": {
+                  "items": {
+                    "properties": {
+                      "vp": {
+                        "$ref": "#/$defs/value_nodeShape"
+                      },
+                      "minVPValue": {
+                        "$ref": "#/$defs/value_nodeShape"
+                      },
+                      "maxVPValue": {
+                        "$ref": "#/$defs/value_nodeShape"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "mapping_lineStyle": {
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/passthrough"
+            },
+            {
+              "$ref": "#/$defs/discrete"
+            },
+            {
+              "$ref": "#/$defs/continuous"
+            }
+          ]
+        },
+        {
+          "properties": {
+            "definition": {
+              "properties": {
+                "map": {
+                  "items": {
+                    "properties": {
+                      "vp": {
+                        "$ref": "#/$defs/value_lineStyle"
+                      },
+                      "minVPValue": {
+                        "$ref": "#/$defs/value_lineStyle"
+                      },
+                      "maxVPValue": {
+                        "$ref": "#/$defs/value_lineStyle"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "mapping_borderStyle": {
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/passthrough"
+            },
+            {
+              "$ref": "#/$defs/discrete"
+            },
+            {
+              "$ref": "#/$defs/continuous"
+            }
+          ]
+        },
+        {
+          "properties": {
+            "definition": {
+              "properties": {
+                "map": {
+                  "items": {
+                    "properties": {
+                      "vp": {
+                        "$ref": "#/$defs/value_borderStyle"
+                      },
+                      "minVPValue": {
+                        "$ref": "#/$defs/value_borderStyle"
+                      },
+                      "maxVPValue": {
+                        "$ref": "#/$defs/value_borderStyle"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "mapping_arrowShape": {
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/passthrough"
+            },
+            {
+              "$ref": "#/$defs/discrete"
+            },
+            {
+              "$ref": "#/$defs/continuous"
+            }
+          ]
+        },
+        {
+          "properties": {
+            "definition": {
+              "properties": {
+                "map": {
+                  "items": {
+                    "properties": {
+                      "vp": {
+                        "$ref": "#/$defs/value_arrowShape"
+                      },
+                      "minVPValue": {
+                        "$ref": "#/$defs/value_arrowShape"
+                      },
+                      "maxVPValue": {
+                        "$ref": "#/$defs/value_arrowShape"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "mapping_arrowFill": {
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/passthrough"
+            },
+            {
+              "$ref": "#/$defs/discrete"
+            },
+            {
+              "$ref": "#/$defs/continuous"
+            }
+          ]
+        },
+        {
+          "properties": {
+            "definition": {
+              "properties": {
+                "map": {
+                  "items": {
+                    "properties": {
+                      "vp": {
+                        "$ref": "#/$defs/value_arrowFill"
+                      },
+                      "minVPValue": {
+                        "$ref": "#/$defs/value_arrowFill"
+                      },
+                      "maxVPValue": {
+                        "$ref": "#/$defs/value_arrowFill"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "mapping_curveStyle": {
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/passthrough"
+            },
+            {
+              "$ref": "#/$defs/discrete"
+            },
+            {
+              "$ref": "#/$defs/continuous"
+            }
+          ]
+        },
+        {
+          "properties": {
+            "definition": {
+              "properties": {
+                "map": {
+                  "items": {
+                    "properties": {
+                      "vp": {
+                        "$ref": "#/$defs/value_curveStyle"
+                      },
+                      "minVPValue": {
+                        "$ref": "#/$defs/value_curveStyle"
+                      },
+                      "maxVPValue": {
+                        "$ref": "#/$defs/value_curveStyle"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "mapping_visibility": {
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/passthrough"
+            },
+            {
+              "$ref": "#/$defs/discrete"
+            },
+            {
+              "$ref": "#/$defs/continuous"
+            }
+          ]
+        },
+        {
+          "properties": {
+            "definition": {
+              "properties": {
+                "map": {
+                  "items": {
+                    "properties": {
+                      "vp": {
+                        "$ref": "#/$defs/value_visibility"
+                      },
+                      "minVPValue": {
+                        "$ref": "#/$defs/value_visibility"
+                      },
+                      "maxVPValue": {
+                        "$ref": "#/$defs/value_visibility"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "mapping_fontFace": {
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/passthrough"
+            },
+            {
+              "$ref": "#/$defs/discrete"
+            },
+            {
+              "$ref": "#/$defs/continuous"
+            }
+          ]
+        },
+        {
+          "properties": {
+            "definition": {
+              "properties": {
+                "map": {
+                  "items": {
+                    "properties": {
+                      "vp": {
+                        "$ref": "#/$defs/value_fontFace"
+                      },
+                      "minVPValue": {
+                        "$ref": "#/$defs/value_fontFace"
+                      },
+                      "maxVPValue": {
+                        "$ref": "#/$defs/value_fontFace"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "steplessMapping_fontFace": {
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/passthrough"
+            },
+            {
+              "$ref": "#/$defs/discrete"
+            }
+          ]
+        },
+        {
+          "properties": {
+            "definition": {
+              "properties": {
+                "map": {
+                  "items": {
+                    "properties": {
+                      "vp": {
+                        "$ref": "#/$defs/value_fontFace"
+                      },
+                      "minVPValue": {
+                        "$ref": "#/$defs/value_fontFace"
+                      },
+                      "maxVPValue": {
+                        "$ref": "#/$defs/value_fontFace"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "mapping_labelPosition": {
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/passthrough"
+            },
+            {
+              "$ref": "#/$defs/discrete"
+            },
+            {
+              "$ref": "#/$defs/continuous"
+            }
+          ]
+        },
+        {
+          "properties": {
+            "definition": {
+              "properties": {
+                "map": {
+                  "items": {
+                    "properties": {
+                      "vp": {
+                        "$ref": "#/$defs/value_labelPosition"
+                      },
+                      "minVPValue": {
+                        "$ref": "#/$defs/value_labelPosition"
+                      },
+                      "maxVPValue": {
+                        "$ref": "#/$defs/value_labelPosition"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "steplessMapping_labelPosition": {
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/passthrough"
+            },
+            {
+              "$ref": "#/$defs/discrete"
+            }
+          ]
+        },
+        {
+          "properties": {
+            "definition": {
+              "properties": {
+                "map": {
+                  "items": {
+                    "properties": {
+                      "vp": {
+                        "$ref": "#/$defs/value_labelPosition"
+                      },
+                      "minVPValue": {
+                        "$ref": "#/$defs/value_labelPosition"
+                      },
+                      "maxVPValue": {
+                        "$ref": "#/$defs/value_labelPosition"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "mapping_customGraphics": {
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/passthrough"
+            },
+            {
+              "$ref": "#/$defs/discrete"
+            },
+            {
+              "$ref": "#/$defs/continuous"
+            }
+          ]
+        },
+        {
+          "properties": {
+            "definition": {
+              "properties": {
+                "map": {
+                  "items": {
+                    "properties": {
+                      "vp": {
+                        "$ref": "#/$defs/value_customGraphics"
+                      },
+                      "minVPValue": {
+                        "$ref": "#/$defs/value_customGraphics"
+                      },
+                      "maxVPValue": {
+                        "$ref": "#/$defs/value_customGraphics"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "steplessMapping_customGraphics": {
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/passthrough"
+            },
+            {
+              "$ref": "#/$defs/discrete"
+            }
+          ]
+        },
+        {
+          "properties": {
+            "definition": {
+              "properties": {
+                "map": {
+                  "items": {
+                    "properties": {
+                      "vp": {
+                        "$ref": "#/$defs/value_customGraphics"
+                      },
+                      "minVPValue": {
+                        "$ref": "#/$defs/value_customGraphics"
+                      },
+                      "maxVPValue": {
+                        "$ref": "#/$defs/value_customGraphics"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "mapping_customGraphicsPosition": {
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/passthrough"
+            },
+            {
+              "$ref": "#/$defs/discrete"
+            },
+            {
+              "$ref": "#/$defs/continuous"
+            }
+          ]
+        },
+        {
+          "properties": {
+            "definition": {
+              "properties": {
+                "map": {
+                  "items": {
+                    "properties": {
+                      "vp": {
+                        "$ref": "#/$defs/value_customGraphicsPosition"
+                      },
+                      "minVPValue": {
+                        "$ref": "#/$defs/value_customGraphicsPosition"
+                      },
+                      "maxVPValue": {
+                        "$ref": "#/$defs/value_customGraphicsPosition"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "mapping_unstated": {
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/passthrough"
+            },
+            {
+              "$ref": "#/$defs/discrete"
+            },
+            {
+              "$ref": "#/$defs/continuous"
+            }
+          ]
+        },
+        {
+          "properties": {
+            "definition": {
+              "properties": {
+                "map": {
+                  "items": {
+                    "properties": {
+                      "vp": {
+                        "$ref": "#/$defs/value_unstated"
+                      },
+                      "minVPValue": {
+                        "$ref": "#/$defs/value_unstated"
+                      },
+                      "maxVPValue": {
+                        "$ref": "#/$defs/value_unstated"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualProperties": {
+      "type": "object",
+      "properties": {
+        "default": {
+          "type": "object",
+          "properties": {
+            "network": {
+              "$ref": "#/$defs/networkValues"
+            },
+            "node": {
+              "$ref": "#/$defs/nodeValues"
+            },
+            "edge": {
+              "$ref": "#/$defs/edgeValues"
+            }
+          },
+          "additionalProperties": false
+        },
+        "nodeMapping": {
+          "type": "object",
+          "properties": {
+            "NODE_SHAPE": {
+              "$ref": "#/$defs/mapping_nodeShape"
+            },
+            "NODE_BACKGROUND_COLOR": {
+              "$ref": "#/$defs/mapping_color"
+            },
+            "NODE_BORDER_COLOR": {
+              "$ref": "#/$defs/mapping_color"
+            },
+            "NODE_LABEL_COLOR": {
+              "$ref": "#/$defs/mapping_color"
+            },
+            "NODE_LABEL_BACKGROUND_COLOR": {
+              "$ref": "#/$defs/mapping_color"
+            },
+            "NODE_WIDTH": {
+              "$ref": "#/$defs/mapping_positive"
+            },
+            "NODE_HEIGHT": {
+              "$ref": "#/$defs/mapping_positive"
+            },
+            "NODE_BACKGROUND_OPACITY": {
+              "$ref": "#/$defs/mapping_opacity"
+            },
+            "NODE_BORDER_OPACITY": {
+              "$ref": "#/$defs/mapping_opacity"
+            },
+            "NODE_LABEL_OPACITY": {
+              "$ref": "#/$defs/mapping_opacity"
+            },
+            "NODE_VISIBILITY": {
+              "$ref": "#/$defs/mapping_visibility"
+            },
+            "NODE_BORDER_STYLE": {
+              "$ref": "#/$defs/mapping_borderStyle"
+            },
+            "NODE_BORDER_WIDTH": {
+              "$ref": "#/$defs/mapping_nonNegative"
+            },
+            "NODE_LABEL": {
+              "$ref": "#/$defs/mapping_string"
+            },
+            "NODE_LABEL_FONT_SIZE": {
+              "$ref": "#/$defs/mapping_fontSize"
+            },
+            "NODE_LABEL_FONT_FACE": {
+              "$ref": "#/$defs/steplessMapping_fontFace"
+            },
+            "NODE_LABEL_POSITION": {
+              "$ref": "#/$defs/steplessMapping_labelPosition"
+            },
+            "NODE_LABEL_ROTATION": {
+              "$ref": "#/$defs/mapping_number"
+            },
+            "NODE_LABEL_MAX_WIDTH": {
+              "$ref": "#/$defs/mapping_positive"
+            },
+            "NODE_Z_LOCATION": {
+              "$ref": "#/$defs/mapping_unstated"
+            },
+            "NODE_SELECTED_PAINT": {
+              "$ref": "#/$defs/mapping_color"
+            },
+            "NODE_CUSTOMGRAPHICS_1": {
+              "$ref": "#/$defs/steplessMapping_customGraphics"
+            },
+            "NODE_CUSTOMGRAPHICS_2": {
+              "$ref": "#/$defs/steplessMapping_customGraphics"
+            },
+            "NODE_CUSTOMGRAPHICS_3": {
+              "$ref": "#/$defs/steplessMapping_customGraphics"
+            },
+            "NODE_CUSTOMGRAPHICS_4": {
+              "$ref": "#/$defs/steplessMapping_customGraphics"
+            },
+            "NODE_CUSTOMGRAPHICS_5": {
+              "$ref": "#/$defs/steplessMapping_customGraphics"
+            },
+            "NODE_CUSTOMGRAPHICS_6": {
+              "$ref": "#/$defs/steplessMapping_customGraphics"
+            },
+            "NODE_CUSTOMGRAPHICS_7": {
+              "$ref": "#/$defs/steplessMapping_customGraphics"
+            },
+            "NODE_CUSTOMGRAPHICS_8": {
+              "$ref": "#/$defs/steplessMapping_customGraphics"
+            },
+            "NODE_CUSTOMGRAPHICS_9": {
+              "$ref": "#/$defs/steplessMapping_customGraphics"
+            },
+            "NODE_CUSTOMGRAPHICS_POSITION_1": {
+              "$ref": "#/$defs/mapping_customGraphicsPosition"
+            },
+            "NODE_CUSTOMGRAPHICS_POSITION_2": {
+              "$ref": "#/$defs/mapping_customGraphicsPosition"
+            },
+            "NODE_CUSTOMGRAPHICS_POSITION_3": {
+              "$ref": "#/$defs/mapping_customGraphicsPosition"
+            },
+            "NODE_CUSTOMGRAPHICS_POSITION_4": {
+              "$ref": "#/$defs/mapping_customGraphicsPosition"
+            },
+            "NODE_CUSTOMGRAPHICS_POSITION_5": {
+              "$ref": "#/$defs/mapping_customGraphicsPosition"
+            },
+            "NODE_CUSTOMGRAPHICS_POSITION_6": {
+              "$ref": "#/$defs/mapping_customGraphicsPosition"
+            },
+            "NODE_CUSTOMGRAPHICS_POSITION_7": {
+              "$ref": "#/$defs/mapping_customGraphicsPosition"
+            },
+            "NODE_CUSTOMGRAPHICS_POSITION_8": {
+              "$ref": "#/$defs/mapping_customGraphicsPosition"
+            },
+            "NODE_CUSTOMGRAPHICS_POSITION_9": {
+              "$ref": "#/$defs/mapping_customGraphicsPosition"
+            },
+            "NODE_CUSTOMGRAPHICS_SIZE_1": {
+              "$ref": "#/$defs/mapping_nonNegative"
+            },
+            "NODE_CUSTOMGRAPHICS_SIZE_2": {
+              "$ref": "#/$defs/mapping_nonNegative"
+            },
+            "NODE_CUSTOMGRAPHICS_SIZE_3": {
+              "$ref": "#/$defs/mapping_nonNegative"
+            },
+            "NODE_CUSTOMGRAPHICS_SIZE_4": {
+              "$ref": "#/$defs/mapping_nonNegative"
+            },
+            "NODE_CUSTOMGRAPHICS_SIZE_5": {
+              "$ref": "#/$defs/mapping_nonNegative"
+            },
+            "NODE_CUSTOMGRAPHICS_SIZE_6": {
+              "$ref": "#/$defs/mapping_nonNegative"
+            },
+            "NODE_CUSTOMGRAPHICS_SIZE_7": {
+              "$ref": "#/$defs/mapping_nonNegative"
+            },
+            "NODE_CUSTOMGRAPHICS_SIZE_8": {
+              "$ref": "#/$defs/mapping_nonNegative"
+            },
+            "NODE_CUSTOMGRAPHICS_SIZE_9": {
+              "$ref": "#/$defs/mapping_nonNegative"
+            },
+            "COMPOUND_NODE_PADDING": {
+              "$ref": "#/$defs/mapping_unstated"
+            },
+            "COMPOUND_NODE_SHAPE": {
+              "$ref": "#/$defs/mapping_compoundNodeShape"
+            },
+            "NODE_LABEL_BACKGROUND_OPACITY": {
+              "$ref": "#/$defs/mapping_opacity"
+            },
+            "NODE_LABEL_BACKGROUND_SHAPE": {
+              "$ref": "#/$defs/mapping_unstated"
+            },
+            "NODE_SELECTED": {
+              "$ref": "#/$defs/mapping_boolean"
+            },
+            "NODE_X_LOCATION": {
+              "$ref": "#/$defs/mapping_unstated"
+            },
+            "NODE_Y_LOCATION": {
+              "$ref": "#/$defs/mapping_unstated"
+            },
+            "NODE_IMAGE_1": {
+              "$ref": "#/$defs/mapping_string"
+            },
+            "NODE_IMAGE_2": {
+              "$ref": "#/$defs/mapping_string"
+            },
+            "NODE_IMAGE_3": {
+              "$ref": "#/$defs/mapping_string"
+            },
+            "NODE_IMAGE_4": {
+              "$ref": "#/$defs/mapping_string"
+            },
+            "NODE_IMAGE_5": {
+              "$ref": "#/$defs/mapping_string"
+            },
+            "NODE_IMAGE_6": {
+              "$ref": "#/$defs/mapping_string"
+            },
+            "NODE_IMAGE_7": {
+              "$ref": "#/$defs/mapping_string"
+            },
+            "NODE_IMAGE_8": {
+              "$ref": "#/$defs/mapping_string"
+            },
+            "NODE_IMAGE_9": {
+              "$ref": "#/$defs/mapping_string"
+            },
+            "NODE_IMAGE_1_POSITION": {
+              "$ref": "#/$defs/steplessMapping_imagePosition"
+            },
+            "NODE_IMAGE_2_POSITION": {
+              "$ref": "#/$defs/steplessMapping_imagePosition"
+            },
+            "NODE_IMAGE_3_POSITION": {
+              "$ref": "#/$defs/steplessMapping_imagePosition"
+            },
+            "NODE_IMAGE_4_POSITION": {
+              "$ref": "#/$defs/steplessMapping_imagePosition"
+            },
+            "NODE_IMAGE_5_POSITION": {
+              "$ref": "#/$defs/steplessMapping_imagePosition"
+            },
+            "NODE_IMAGE_6_POSITION": {
+              "$ref": "#/$defs/steplessMapping_imagePosition"
+            },
+            "NODE_IMAGE_7_POSITION": {
+              "$ref": "#/$defs/steplessMapping_imagePosition"
+            },
+            "NODE_IMAGE_8_POSITION": {
+              "$ref": "#/$defs/steplessMapping_imagePosition"
+            },
+            "NODE_IMAGE_9_POSITION": {
+              "$ref": "#/$defs/steplessMapping_imagePosition"
+            },
+            "NODE_IMAGE_1_SIZE": {
+              "$ref": "#/$defs/steplessMapping_imageSize"
+            },
+            "NODE_IMAGE_2_SIZE": {
+              "$ref": "#/$defs/steplessMapping_imageSize"
+            },
+            "NODE_IMAGE_3_SIZE": {
+              "$ref": "#/$defs/steplessMapping_imageSize"
+            },
+            "NODE_IMAGE_4_SIZE": {
+              "$ref": "#/$defs/steplessMapping_imageSize"
+            },
+            "NODE_IMAGE_5_SIZE": {
+              "$ref": "#/$defs/steplessMapping_imageSize"
+            },
+            "NODE_IMAGE_6_SIZE": {
+              "$ref": "#/$defs/steplessMapping_imageSize"
+            },
+            "NODE_IMAGE_7_SIZE": {
+              "$ref": "#/$defs/steplessMapping_imageSize"
+            },
+            "NODE_IMAGE_8_SIZE": {
+              "$ref": "#/$defs/steplessMapping_imageSize"
+            },
+            "NODE_IMAGE_9_SIZE": {
+              "$ref": "#/$defs/steplessMapping_imageSize"
+            }
+          },
+          "additionalProperties": false
+        },
+        "edgeMapping": {
+          "type": "object",
+          "properties": {
+            "EDGE_WIDTH": {
+              "$ref": "#/$defs/mapping_positive"
+            },
+            "EDGE_LINE_COLOR": {
+              "$ref": "#/$defs/mapping_color"
+            },
+            "EDGE_SOURCE_ARROW_COLOR": {
+              "$ref": "#/$defs/mapping_color"
+            },
+            "EDGE_TARGET_ARROW_COLOR": {
+              "$ref": "#/$defs/mapping_color"
+            },
+            "EDGE_LABEL_COLOR": {
+              "$ref": "#/$defs/mapping_color"
+            },
+            "EDGE_LABEL_BACKGROUND_COLOR": {
+              "$ref": "#/$defs/mapping_color"
+            },
+            "EDGE_OPACITY": {
+              "$ref": "#/$defs/mapping_opacity"
+            },
+            "EDGE_LABEL_OPACITY": {
+              "$ref": "#/$defs/mapping_opacity"
+            },
+            "EDGE_CURVE_STYLE": {
+              "$ref": "#/$defs/mapping_curveStyle"
+            },
+            "EDGE_LINE_STYLE": {
+              "$ref": "#/$defs/mapping_lineStyle"
+            },
+            "EDGE_SOURCE_ARROW_SHAPE": {
+              "$ref": "#/$defs/mapping_arrowShape"
+            },
+            "EDGE_TARGET_ARROW_SHAPE": {
+              "$ref": "#/$defs/mapping_arrowShape"
+            },
+            "EDGE_SOURCE_ARROW_FILL": {
+              "$ref": "#/$defs/mapping_arrowFill"
+            },
+            "EDGE_TARGET_ARROW_FILL": {
+              "$ref": "#/$defs/mapping_arrowFill"
+            },
+            "EDGE_SOURCE_ARROW_SIZE": {
+              "$ref": "#/$defs/mapping_nonNegative"
+            },
+            "EDGE_TARGET_ARROW_SIZE": {
+              "$ref": "#/$defs/mapping_nonNegative"
+            },
+            "EDGE_VISIBILITY": {
+              "$ref": "#/$defs/mapping_visibility"
+            },
+            "EDGE_LABEL": {
+              "$ref": "#/$defs/mapping_string"
+            },
+            "EDGE_LABEL_FONT_SIZE": {
+              "$ref": "#/$defs/mapping_fontSize"
+            },
+            "EDGE_LABEL_FONT_FACE": {
+              "$ref": "#/$defs/steplessMapping_fontFace"
+            },
+            "EDGE_LABEL_ROTATION": {
+              "$ref": "#/$defs/mapping_number"
+            },
+            "EDGE_LABEL_MAX_WIDTH": {
+              "$ref": "#/$defs/mapping_positive"
+            },
+            "EDGE_Z_LOCATION": {
+              "$ref": "#/$defs/mapping_number"
+            },
+            "EDGE_SELECTED_PAINT": {
+              "$ref": "#/$defs/mapping_unstated"
+            },
+            "EDGE_CONTROL_POINTS": {
+              "$ref": "#/$defs/steplessMapping_controlPoints"
+            },
+            "EDGE_CURVED": {
+              "$ref": "#/$defs/mapping_boolean"
+            },
+            "EDGE_LABEL_AUTOROTATE": {
+              "$ref": "#/$defs/mapping_boolean"
+            },
+            "EDGE_LABEL_BACKGROUND_OPACITY": {
+              "$ref": "#/$defs/mapping_opacity"
+            },
+            "EDGE_LABEL_BACKGROUND_SHAPE": {
+              "$ref": "#/$defs/mapping_unstated"
+            },
+            "EDGE_LABEL_POSITION": {
+              "$ref": "#/$defs/steplessMapping_edgeLabelPosition"
+            },
+            "EDGE_SELECTED": {
+              "$ref": "#/$defs/mapping_unstated"
+            },
+            "EDGE_SOURCE_ARROW_SELECTED_PAINT": {
+              "$ref": "#/$defs/mapping_color"
+            },
+            "EDGE_TARGET_ARROW_SELECTED_PAINT": {
+              "$ref": "#/$defs/mapping_color"
+            },
+            "EDGE_STACKING": {
+              "$ref": "#/$defs/mapping_edgeStacking"
+            },
+            "EDGE_STACKING_DENSITY": {
+              "$ref": "#/$defs/mapping_number"
+            },
+            "EDGE_STROKE_SELECTED_PAINT": {
+              "$ref": "#/$defs/mapping_color"
+            },
+            "EDGE_TOOLTIP": {
+              "$ref": "#/$defs/mapping_string"
+            },
+            "EDGE_Z_ORDER": {
+              "$ref": "#/$defs/mapping_number"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "nodeBypass": {
+      "type": "object",
+      "required": [
+        "id",
+        "v"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "v": {
+          "$ref": "#/$defs/nodeValues"
+        }
+      },
+      "additionalProperties": false
+    },
+    "edgeBypass": {
+      "type": "object",
+      "required": [
+        "id",
+        "v"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "v": {
+          "$ref": "#/$defs/edgeValues"
+        }
+      },
+      "additionalProperties": false
+    },
+    "visualEditorProperties": {
+      "type": "object",
+      "properties": {
+        "properties": {
+          "type": "object",
+          "properties": {
+            "nodeSizeLocked": {
+              "type": "boolean"
+            },
+            "arrowColorMatchesEdge": {
+              "type": "boolean"
+            },
+            "nodeCustomGraphicsSizeSync": {
+              "type": "boolean"
+            },
+            "NETWORK_CENTER_X_LOCATION": {
+              "type": "number"
+            },
+            "NETWORK_CENTER_Y_LOCATION": {
+              "type": "number"
+            },
+            "NETWORK_SCALE_FACTOR": {
+              "type": "number"
+            },
+            "tableDisplayConfiguration": {
+              "type": "object",
+              "required": [
+                "nodeTable",
+                "edgeTable"
+              ],
+              "properties": {
+                "nodeTable": {
+                  "$ref": "#/$defs/tableConfig"
+                },
+                "edgeTable": {
+                  "$ref": "#/$defs/tableConfig"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "properties"
+      ]
+    },
+    "value_imageSize": {
+      "type": "object",
+      "required": [
+        "WIDTH",
+        "HEIGHT"
+      ],
+      "properties": {
+        "WIDTH": {
+          "type": "number",
+          "minimum": 0
+        },
+        "HEIGHT": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "steplessMapping_imageSize": {
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/passthrough"
+            },
+            {
+              "$ref": "#/$defs/discrete"
+            }
+          ]
+        },
+        {
+          "properties": {
+            "definition": {
+              "properties": {
+                "map": {
+                  "items": {
+                    "properties": {
+                      "vp": {
+                        "$ref": "#/$defs/value_imageSize"
+                      },
+                      "minVPValue": {
+                        "$ref": "#/$defs/value_imageSize"
+                      },
+                      "maxVPValue": {
+                        "$ref": "#/$defs/value_imageSize"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "value_boolean": {
+      "type": "boolean"
+    },
+    "value_imagePosition": {
+      "type": "object",
+      "required": [
+        "HORIZONTAL_ALIGN",
+        "VERTICAL_ALIGN",
+        "HORIZONTAL_ANCHOR",
+        "VERTICAL_ANCHOR",
+        "MARGIN_X",
+        "MARGIN_Y"
+      ],
+      "properties": {
+        "HORIZONTAL_ALIGN": {
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ]
+        },
+        "VERTICAL_ALIGN": {
+          "enum": [
+            "top",
+            "center",
+            "bottom"
+          ]
+        },
+        "HORIZONTAL_ANCHOR": {
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ]
+        },
+        "VERTICAL_ANCHOR": {
+          "enum": [
+            "top",
+            "center",
+            "bottom"
+          ]
+        },
+        "MARGIN_X": {
+          "type": "number"
+        },
+        "MARGIN_Y": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "value_edgeLabelPosition": {
+      "type": "object",
+      "required": [
+        "JUSTIFICATION",
+        "MARGIN_X",
+        "MARGIN_Y",
+        "EDGE_ANCHOR",
+        "LABEL_ANCHOR"
+      ],
+      "properties": {
+        "JUSTIFICATION": {
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ]
+        },
+        "MARGIN_X": {
+          "type": "number"
+        },
+        "MARGIN_Y": {
+          "type": "number"
+        },
+        "EDGE_ANCHOR": {
+          "enum": [
+            "C",
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ]
+        },
+        "LABEL_ANCHOR": {
+          "enum": [
+            "C",
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "mapping_boolean": {
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/passthrough"
+            },
+            {
+              "$ref": "#/$defs/discrete"
+            }
+          ]
+        },
+        {
+          "properties": {
+            "definition": {
+              "properties": {
+                "map": {
+                  "items": {
+                    "properties": {
+                      "vp": {
+                        "$ref": "#/$defs/value_boolean"
+                      },
+                      "minVPValue": {
+                        "$ref": "#/$defs/value_boolean"
+                      },
+                      "maxVPValue": {
+                        "$ref": "#/$defs/value_boolean"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "steplessMapping_imagePosition": {
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/passthrough"
+            },
+            {
+              "$ref": "#/$defs/discrete"
+            }
+          ]
+        },
+        {
+          "properties": {
+            "definition": {
+              "properties": {
+                "map": {
+                  "items": {
+                    "properties": {
+                      "vp": {
+                        "$ref": "#/$defs/value_imagePosition"
+                      },
+                      "minVPValue": {
+                        "$ref": "#/$defs/value_imagePosition"
+                      },
+                      "maxVPValue": {
+                        "$ref": "#/$defs/value_imagePosition"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "steplessMapping_edgeLabelPosition": {
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/passthrough"
+            },
+            {
+              "$ref": "#/$defs/discrete"
+            }
+          ]
+        },
+        {
+          "properties": {
+            "definition": {
+              "properties": {
+                "map": {
+                  "items": {
+                    "properties": {
+                      "vp": {
+                        "$ref": "#/$defs/value_edgeLabelPosition"
+                      },
+                      "minVPValue": {
+                        "$ref": "#/$defs/value_edgeLabelPosition"
+                      },
+                      "maxVPValue": {
+                        "$ref": "#/$defs/value_edgeLabelPosition"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "value_edgeStacking": {
+      "enum": [
+        "AUTO_BEND",
+        "HAYSTACK"
+      ]
+    },
+    "value_compoundNodeShape": {
+      "enum": [
+        "RECTANGLE",
+        "ROUND_RECTANGLE",
+        "TRIANGLE",
+        "PARALLELOGRAM",
+        "DIAMOND",
+        "ELLIPSE",
+        "HEXAGON",
+        "OCTAGON",
+        "VEE"
+      ]
+    },
+    "value_controlPoints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "sin",
+          "cos",
+          "ratio"
+        ],
+        "properties": {
+          "sin": {
+            "type": "number"
+          },
+          "cos": {
+            "type": "number"
+          },
+          "ratio": {
+            "type": "number"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "mapping_edgeStacking": {
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/passthrough"
+            },
+            {
+              "$ref": "#/$defs/discrete"
+            },
+            {
+              "$ref": "#/$defs/continuous"
+            }
+          ]
+        },
+        {
+          "properties": {
+            "definition": {
+              "properties": {
+                "map": {
+                  "items": {
+                    "properties": {
+                      "vp": {
+                        "$ref": "#/$defs/value_edgeStacking"
+                      },
+                      "minVPValue": {
+                        "$ref": "#/$defs/value_edgeStacking"
+                      },
+                      "maxVPValue": {
+                        "$ref": "#/$defs/value_edgeStacking"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "mapping_compoundNodeShape": {
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/passthrough"
+            },
+            {
+              "$ref": "#/$defs/discrete"
+            },
+            {
+              "$ref": "#/$defs/continuous"
+            }
+          ]
+        },
+        {
+          "properties": {
+            "definition": {
+              "properties": {
+                "map": {
+                  "items": {
+                    "properties": {
+                      "vp": {
+                        "$ref": "#/$defs/value_compoundNodeShape"
+                      },
+                      "minVPValue": {
+                        "$ref": "#/$defs/value_compoundNodeShape"
+                      },
+                      "maxVPValue": {
+                        "$ref": "#/$defs/value_compoundNodeShape"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "steplessMapping_controlPoints": {
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/passthrough"
+            },
+            {
+              "$ref": "#/$defs/discrete"
+            }
+          ]
+        },
+        {
+          "properties": {
+            "definition": {
+              "properties": {
+                "map": {
+                  "items": {
+                    "properties": {
+                      "vp": {
+                        "$ref": "#/$defs/value_controlPoints"
+                      },
+                      "minVPValue": {
+                        "$ref": "#/$defs/value_controlPoints"
+                      },
+                      "maxVPValue": {
+                        "$ref": "#/$defs/value_controlPoints"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "tableColumn": {
+      "type": "object",
+      "required": [
+        "attributeName",
+        "visible"
+      ],
+      "properties": {
+        "attributeName": {
+          "type": "string"
+        },
+        "visible": {
+          "type": "boolean"
+        },
+        "columnWidth": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "tableConfig": {
+      "type": "object",
+      "required": [
+        "columnConfiguration"
+      ],
+      "properties": {
+        "columnConfiguration": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/tableColumn"
+          }
+        },
+        "sortColumn": {
+          "type": "string"
+        },
+        "sortDirection": {
+          "enum": [
+            "ascending",
+            "descending"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

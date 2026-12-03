@@ -1,0 +1,122 @@
+[
+ {
+  "CXVersion": "2.0",
+  "hasFragments": false
+ },
+ {
+  "metaData": [
+   {
+    "name": "attributeDeclarations",
+    "elementCount": 1
+   },
+   {
+    "name": "nodes",
+    "elementCount": 2
+   },
+   {
+    "name": "edges",
+    "elementCount": 1
+   },
+   {
+    "name": "visualProperties",
+    "elementCount": 1
+   }
+  ]
+ },
+ {
+  "attributeDeclarations": [
+   {
+    "nodes": {
+     "name": {
+      "d": "string"
+     },
+     "cls": {
+      "d": "string"
+     }
+    },
+    "edges": {},
+    "networkAttributes": {
+     "name": {
+      "d": "string"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "networkAttributes": [
+   {
+    "name": "cgtest"
+   }
+  ]
+ },
+ {
+  "nodes": [
+   {
+    "id": 0,
+    "x": 0,
+    "y": 0,
+    "v": {
+     "name": "A",
+     "cls": "a"
+    }
+   },
+   {
+    "id": 1,
+    "x": 150,
+    "y": 0,
+    "v": {
+     "name": "B",
+     "cls": "b"
+    }
+   }
+  ]
+ },
+ {
+  "edges": [
+   {
+    "id": 0,
+    "s": 0,
+    "t": 1,
+    "v": {}
+   }
+  ]
+ },
+ {
+  "visualProperties": [
+   {
+    "default": {
+     "network": {
+      "NETWORK_BACKGROUND_COLOR": "#FFFFFF"
+     },
+     "node": {
+      "NODE_WIDTH": 80,
+      "NODE_HEIGHT": 80,
+      "NODE_BACKGROUND_COLOR": "#DDDDDD",
+      "NODE_SHAPE": "rectangle",
+      "NODE_CUSTOMGRAPHICS_1": {
+       "type": "image",
+       "name": "org.cytoscape.ding.customgraphics.bitmap.URLImageCustomGraphics",
+       "properties": {
+        "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAIAAAD/gAIDAAABMUlEQVR4nO3QAQnEQAADwZP2/k21Gh4OMpSFCJjsec65tfN7bs1UXTMVq1jFKlaxLFWxilWsuapYxSrWXFWsYhVrripWsYo1VxWrWMWaq4pVrGLNVcX6Z59/eFOFskwVyjJVKMtUoSxThbJMFcoyVSjLVKEsU4WyTBXKMlUoy1ShLFOFskwVyjJVKMtUoSxThbJMFcoyVSjLVKEsU4WyTBXKMlUoy1ShLFP1/Yf3VMUqVrHmqmIVq1hzVbGKVay5qljFKtZcVaxiFWuuKlaxijVXFatYxZqrilWsYs1V3394U4WyTBXKMlUoy1ShLFOFskwVyjJVKMtUoSxThbJMFcoyVSjLVKEsU4WyTBXKMlUoy1ShLFOFskwVyjJVKMtUoSxThbJMFcoyVSjLVKEsUvUC2cXNdmZIx/0AAAAASUVORK5CYII=",
+        "id": 7,
+        "tag": "bitmap image"
+       }
+      }
+     },
+     "edge": {}
+    },
+    "nodeMapping": {},
+    "edgeMapping": {}
+   }
+  ]
+ },
+ {
+  "status": [
+   {
+    "error": "",
+    "success": true
+   }
+  ]
+ }
+]

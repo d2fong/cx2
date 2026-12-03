@@ -1,0 +1,1 @@
+[{"CXVersion":"2.0","hasFragments":false},{"metaData":[{"name":"attributeDeclarations","elementCount":1},{"name":"nodes","elementCount":1},{"name":"myAspect","elementCount":1}]},{"attributeDeclarations":[{"nodes":{"name":{"d":"string"}},"myAspect":{"score":{"d":"double"}}}]},{"nodes":[{"id":0,"v":{"name":"a"}}]},{"myAspect":[{"score":1.5}]},{"status":[{"success":true}]}]

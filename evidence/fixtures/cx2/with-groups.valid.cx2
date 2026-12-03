@@ -1,0 +1,269 @@
+[
+  {
+    "CXVersion": "2.0",
+    "hasFragments": false
+  },
+  {
+    "attributeDeclarations": [
+      {
+        "networkAttributes": {
+          "name": {
+            "d": "string"
+          },
+          "version": {
+            "d": "integer"
+          }
+        },
+        "nodes": {
+          "name": {
+            "d": "string"
+          },
+          "score": {
+            "d": "double"
+          },
+          "flag": {
+            "d": "boolean",
+            "a": "f"
+          },
+          "tags": {
+            "d": "list_of_string"
+          }
+        },
+        "edges": {
+          "weight": {
+            "d": "double"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "networkAttributes": [
+      {
+        "name": "net",
+        "version": 3
+      }
+    ]
+  },
+  {
+    "nodes": [
+      {
+        "id": 10,
+        "x": 0,
+        "y": 0,
+        "v": {
+          "name": "a",
+          "score": 1.5,
+          "f": true,
+          "tags": [
+            "x"
+          ]
+        }
+      },
+      {
+        "id": 20,
+        "x": 10,
+        "y": 10,
+        "v": {
+          "name": "b",
+          "score": 2
+        }
+      },
+      {
+        "id": 30,
+        "x": 20,
+        "y": 0,
+        "v": {
+          "name": "c",
+          "tags": [
+            "y",
+            "z"
+          ]
+        }
+      },
+      {
+        "id": 40,
+        "v": {
+          "name": "d"
+        }
+      },
+      {
+        "id": 50,
+        "v": {
+          "name": "e"
+        }
+      }
+    ]
+  },
+  {
+    "edges": [
+      {
+        "id": 100,
+        "s": 10,
+        "t": 20,
+        "v": {
+          "weight": 1
+        }
+      },
+      {
+        "id": 101,
+        "s": 20,
+        "t": 30,
+        "v": {
+          "weight": 2
+        }
+      },
+      {
+        "id": 102,
+        "s": 30,
+        "t": 10,
+        "v": {}
+      },
+      {
+        "id": 103,
+        "s": 10,
+        "t": 20,
+        "v": {
+          "weight": 4
+        }
+      },
+      {
+        "id": 104,
+        "s": 30,
+        "t": 30,
+        "v": {}
+      }
+    ]
+  },
+  {
+    "visualProperties": [
+      {
+        "default": {
+          "network": {
+            "NETWORK_BACKGROUND_COLOR": "#FFFFFF"
+          },
+          "node": {
+            "NODE_WIDTH": 30,
+            "NODE_SHAPE": "ellipse"
+          },
+          "edge": {
+            "EDGE_WIDTH": 1
+          }
+        },
+        "nodeMapping": {
+          "NODE_LABEL": {
+            "type": "PASSTHROUGH",
+            "definition": {
+              "attribute": "name",
+              "type": "string"
+            }
+          },
+          "NODE_BACKGROUND_COLOR": {
+            "type": "DISCRETE",
+            "definition": {
+              "attribute": "name",
+              "type": "string",
+              "map": [
+                {
+                  "v": "a",
+                  "vp": "#FF0000"
+                }
+              ]
+            }
+          }
+        },
+        "edgeMapping": {
+          "EDGE_WIDTH": {
+            "type": "CONTINUOUS",
+            "definition": {
+              "attribute": "weight",
+              "type": "double",
+              "map": [
+                {
+                  "max": 1,
+                  "maxVPValue": 1,
+                  "includeMin": false,
+                  "includeMax": true
+                },
+                {
+                  "min": 1,
+                  "minVPValue": 5,
+                  "includeMin": false,
+                  "includeMax": false
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "nodeBypasses": [
+      {
+        "id": 20,
+        "v": {
+          "NODE_WIDTH": 50
+        }
+      }
+    ]
+  },
+  {
+    "edgeBypasses": [
+      {
+        "id": 101,
+        "v": {
+          "EDGE_WIDTH": 5
+        }
+      }
+    ]
+  },
+  {
+    "cyGroups": [
+      {
+        "@id": 40,
+        "n": "Group 1",
+        "nodes": [
+          10,
+          20,
+          30
+        ],
+        "internal_edges": [
+          100,
+          101,
+          102,
+          103,
+          104
+        ],
+        "external_edges": [],
+        "collapsed": false
+      },
+      {
+        "@id": 50,
+        "n": "Group 2",
+        "nodes": [
+          20,
+          30
+        ],
+        "internal_edges": [
+          101,
+          104
+        ],
+        "external_edges": [
+          100,
+          102,
+          103
+        ],
+        "collapsed": true
+      }
+    ]
+  },
+  {
+    "status": [
+      {
+        "error": "",
+        "success": true
+      }
+    ]
+  }
+]
