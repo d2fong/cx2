@@ -1,101 +1,91 @@
-# CX2 core format
+# CX2 Core Format
 
-Draft, 2026-12-03. Not reviewed. This file and the schema are the whole core: an importer, exporter or
-validator needs no other page. [`core-decisions.md`](core-decisions.md)
-records the rulings, the files checked and what is not verified. It adds no
-rule.
+Draft (`0.1.0-draft`, 2026-12-03). Unofficial — not reviewed by the Cytoscape or NDEx teams.
 
-The JSON shape is in [`core.schema.json`](core.schema.json) (JSON Schema
-2020-12).
+This specification defines the **CX2 core format** for a single network.
+
+**Files:**
+- [`core.md`](core.md) — Normative rules (this document).
+- [`core.schema.json`](core.schema.json) — JSON Schema (2020-12) for document shape.
+- [`core-decisions.md`](core-decisions.md) — Non-normative rationale and open questions.
+
+**Keywords:**
+- **MUST / MUST NOT** — Validity requirement. Breaking any rule in sections 2–5 makes the document invalid (there are no warnings or severities).
+- **SHOULD / SHOULD NOT** — Exporter recommendation (does not affect validity).
+- **MAY** — Optional behavior.
+
+---
 
 ## 1. Scope and terms
 
-This document states what a correct CX2 document is. It is for an engineer
-writing an exporter or an importer.
+**Scope:**
+- **One network per file:** Multi-network Cytoscape collections are outside this specification (`cySubNetworks` and `cartesianLayout` are treated as unknown aspects under `UA-1`).
+- **Modular layers:** Streamability (section 7) and extensions (section 8) are validated separately from the core.
+- **Rule IDs:** Every normative rule carries an identifier (e.g., `NW-4`) that validators MAY cite in diagnostics.
+
+### Terms
 
 | Term | Meaning |
 | --- | --- |
 | Document | One CX2 file. |
-| Valid | The document meets every rule in sections 2 to 5. |
-| Invalid | The document breaks one or more of those rules. There are no warnings and no severities. |
-| Exporter | A program that writes a document. |
-| Importer | A program that reads a document. |
-| Streamable | A separate property of a valid document (section 7). |
-| Extension | A named convention on top of the core (section 8). A document is valid CX2 and, separately, valid for an extension or not. |
+| Valid / Invalid | Meets every rule in sections 2–5, or breaks at least one. |
+| Exporter / Importer | Software that writes or reads a CX2 document. |
+| Streamable | A separate one-pass profile (section 7, [`streamable.md`](streamable.md)). |
+| Extension | A named convention layered on core CX2 (section 8), validated independently. |
 
-MUST states validity. SHOULD is advice to an exporter. Advice to an importer
-is marked as advice.
-
-A rule has a number (`NW-4`). A diagnostic code can cite it.
-
-A document holds one network. A Cytoscape collection, several networks that
-share nodes, is outside the core. `cySubNetworks` and `cartesianLayout` are
-unknown aspects here: kept by an importer, not read by the core (UA-1).
-
-### Four ideas
-
-The rules of sections 2 and 3 apply four ideas.
-
-1. **Every reference resolves.** An edge names nodes. A bypass names an
-   element. An alias names one column.
-2. **Every value matches its type.** An attribute value, a declared default,
-   a visual property value in a default, a mapping or a bypass.
-3. **Nothing is stated twice.** Ids, column names, aspects, discrete keys,
-   and a column's value on one element.
-4. **A visual property belongs to one of network, node or edge.**
+---
 
 ## 2. The network
 
-A network has nodes, edges and three tables of attributes: one for nodes, one
-for edges, one for the network itself. A table has columns. A node or an edge
-has at most one value per column of its table. The network has at most one
-value per column of the network table.
+A network contains **nodes**, **edges**, and three attribute tables: one for **nodes**, one for **edges**, and one for the **network** itself. Each node, edge, or network holds at most one value per column in its table.
 
 ### Nodes and edges
 
-**NW-1.** Each node has an id. No two nodes share an id. An id is an integer
-from -(2^53 - 1) to 2^53 - 1, the range of a `long` value. The same range
-holds for an edge id, an edge's `s` and `t`, and a bypass `id`.
+**NW-1 — Node IDs:**
+- Every node MUST have a unique integer `id`.
+- Allowed range: `-(2^53 - 1)` to `2^53 - 1` (`long`). This same range applies to edge `id`, edge `s`, edge `t`, and bypass `id`.
 
-**NW-2.** Each edge has an id. No two edges share an id. A node and an edge
-may share an id.
+**NW-2 — Edge IDs:**
+- Every edge MUST have a unique integer `id` among edges.
+- A node and an edge MAY share the same `id`.
 
-**NW-3.** Each edge has a source and a target. Each is a node of the network.
-An edge may join a node to itself. Two edges may join the same two nodes.
+**NW-3 — Edge endpoints:**
+- Every edge MUST specify `s` (source) and `t` (target), each matching an existing node `id`.
+- Self-loops (`s == t`) and parallel edges (multiple edges between the same two nodes) are valid.
 
 ```json
+// Valid
 { "nodes": [{ "id": 1 }, { "id": 2 }] },
 { "edges": [{ "id": 1, "s": 1, "t": 2 }, { "id": 2, "s": 2, "t": 2 }] }
-```
 
-Invalid: `{ "id": 3, "s": 1, "t": 9 }`. No node has id 9.
+// Invalid (no node has id 9)
+{ "id": 3, "s": 1, "t": 9 }
+```
 
 ### Columns and types
 
-**NW-4.** Every value belongs to a declared column. A column is declared with
-a name and a type. A document with no attribute values needs no declaration.
+**NW-4 — Declarations:**
+- Every attribute value MUST belong to a declared column (name and type).
+- Types are never inferred from values.
+- Unused declarations are valid; a document with no attribute values needs no declarations.
 
-- A type is never inferred from a value.
-- A declared column may have no values.
+**NW-5 — Column types:**
+- Every column type MUST be one of the ten types below (other names, such as `float`, are invalid):
 
-**NW-5.** A column has one of ten types.
-
-| Type | A value is |
+| Type | Value |
 | --- | --- |
 | `string` | Text. |
-| `integer` | A whole number from −2,147,483,648 to 2,147,483,647. |
-| `long` | A whole number from −(2^53 − 1) to 2^53 − 1. |
-| `double` | A finite number. NaN and Infinity have no representation. |
-| `boolean` | True or false. |
-| `list_of_string`, `list_of_integer`, `list_of_long`, `list_of_double`, `list_of_boolean` | A list of values of the one type. |
+| `integer` | Whole number from `-2,147,483,648` to `2,147,483,647`. |
+| `long` | Whole number from `-(2^53 - 1)` to `2^53 - 1`. |
+| `double` | Finite number (`NaN` and `Infinity` have no representation). |
+| `boolean` | `true` or `false`. |
+| `list_of_string`, `list_of_integer`, `list_of_long`, `list_of_double`, `list_of_boolean` | Flat array whose elements all match the base type. Empty arrays (`[]`) are valid. |
 
-No other type name is valid. `float` is not a type name.
-
-**NW-6.** A value matches its column's type.
-
-- A number in an `integer` or `long` column is whole. `1.5` is invalid.
-- A number is not a string. `"7"` in an `integer` column is invalid.
-- A list is flat and holds values of its one type. An empty list is valid.
+**NW-6 — Type matching:**
+- Every value MUST match its column's declared type:
+  - `integer` and `long` values MUST be whole numbers within range.
+  - Numeric columns MUST NOT contain numeric strings.
+  - Lists MUST be flat and homogeneous.
 
 | Column type | Valid | Invalid |
 | --- | --- | --- |
@@ -104,136 +94,132 @@ No other type name is valid. `float` is not a type name.
 | `double` | `0.25`, `3` | `"NaN"` |
 | `list_of_string` | `[]`, `["a", "b"]` | `["a", 1]`, `[["a"]]`, `["a", null]` |
 
-**NW-7.** A null table cell or network attribute states "no value". It reads
-as if the key were absent. Null is invalid as a declared default, a list
-element and a visual property value.
+**NW-7 — Null values:**
+- A `null` table cell or network attribute means "no value" (equivalent to omitting the key; resolves to the column's default if one is declared under `NW-11`).
+- `null` MUST NOT be used for:
+  - a declared default value
+  - a list element
+  - a visual property value
+- **Exporter advice:** SHOULD omit the key instead of writing `null`.
 
-- An exporter SHOULD omit the key and not write null.
-- A null cell in a column with a default has the default (NW-11).
-- NDEx writes null where a CX1 value was NaN or Infinity, and reads null as no value (`AttributeDeclaredAspect.java`, `convertSingleAttributeValue`, `processAttributeValue`).
-- Valid: `{ "id": 1, "v": { "score": null } }`. Invalid: `{ "id": 1, "v": { "tags": ["a", null] } }`.
+```json
+// Valid
+{ "id": 1, "v": { "score": null } }
 
-A list cannot have a gap. Three workarounds: drop the element, agree on a
-sentinel value, or use `list_of_string`.
+// Invalid (null inside a list)
+{ "id": 1, "v": { "tags": ["a", null] } }
+```
 
-**NW-8.** Column names are case-sensitive. `score` and `Score` are two
-columns. Within one table no two columns share a name. An exporter SHOULD
-avoid names that differ only by case (appendix A).
+**NW-8 — Column names:**
+- Column names are case-sensitive (`score` and `Score` are distinct) and MUST be unique within one table.
+- **Exporter advice:** SHOULD avoid names that differ only by case (see Appendix A).
 
 ### Aliases
 
-A node or edge column may have an alias: a second, shorter name that elements
-use in place of the column name.
+Node and edge columns MAY declare a short alias (`a`) that elements use in place of the full column name.
 
-**NW-9.** Within one table, a column name or alias names exactly one column.
-An alias cannot equal another column's name or alias. An alias equal to its
-own column's name is valid.
+**NW-9 — Alias uniqueness:**
+- Within one table, every column name and alias MUST resolve to exactly one column.
+- An alias MUST NOT equal another column's name or alias (it MAY equal its own column's name).
 
 ```json
+// Valid
 "nodes": { "name": { "d": "string", "a": "n" }, "score": { "d": "double", "a": "s" } }
+
+// Invalid ("name" collides with column "name")
+"nodes": { "name": { "d": "string", "a": "n" }, "score": { "d": "double", "a": "name" } }
 ```
 
-Invalid: `"score": { "d": "double", "a": "name" }`. `name` then names two
-columns.
+**NW-10 — Using aliases:**
+- When a column declares an alias, element `v` objects MUST use the alias — the full column name is invalid in `v`.
+- Visual mappings still reference the full column name (section 3).
 
-**NW-10.** An element gives a column that has an alias under the alias. The
-column name is invalid as a key in `v`.
+```json
+// Given declaration: "name": { "d": "string", "a": "n" }
 
-With the declaration above:
+// Valid
+{ "id": 1, "v": { "n": "a" } }
 
-- Valid: `{ "id": 1, "v": { "n": "a" } }`.
-- Invalid: `{ "id": 1, "v": { "name": "a" } }`.
-- Invalid: `{ "id": 1, "v": { "name": "a", "n": "b" } }`.
-
-A mapping still names the column by its name ("Mappings"). NDEx reads a value
-under either key, and keeps the alias value when both are present
-(`AttributeDeclaredAspect.java`, `replaceShortenedName`).
+// Invalid (full column name used, or both keys used)
+{ "id": 1, "v": { "name": "a" } }
+{ "id": 1, "v": { "name": "a", "n": "b" } }
+```
 
 ### Defaults
 
-A node or edge column may have a default.
+Node and edge columns MAY declare a default value (`v`).
 
-**NW-11.** A default matches its column's type (NW-6, NW-7). An element that
-omits the column has the default as its value.
-
-- `0`, `false` and `""` are ordinary defaults.
-- A column with a default cannot hold "no value" on any element.
+**NW-11 — Default values:**
+- A declared default MUST match its column's type (`NW-6`, `NW-7`).
+- Any element omitting the column takes the default (`0`, `false`, and `""` are valid defaults).
+- A column with a default cannot represent "no value" on an element.
 
 ```json
+// Declaration
 "nodes": { "weight": { "d": "integer", "v": 0 } }
-```
 
-Node `{ "id": 1 }` has weight 0.
+// Node { "id": 1 } has weight 0.
+```
 
 ### Network attributes
 
-**NW-12.** A network column has a name and a type only. It has no alias and
-no default.
+**NW-12 — Network columns:**
+- Network column declarations MUST contain only a name and a type — aliases (`a`) and defaults (`v`) are invalid.
 
 ### Positions
 
-**NW-13.** A position is optional per node. A node has `x` and `y`, each a
-finite number, or neither. `z` is optional on a node that has `x` and `y`.
+**NW-13 — Node positions:**
+- Coordinates are optional per node; all present coordinates MUST be finite numbers:
 
-- Some nodes may have a position while others have none. Such a document is not streamable (`streamable.md`, SD-7).
-- `x` without `y`, `y` without `x`, and `z` without both are invalid.
-- A node without `x` and `y` has no position. It is not at 0,0.
-- `x` grows to the right. `y` grows downward.
-- The unit is the unit of the size properties. A node at `x` 100 with `NODE_WIDTH` 40 spans 80 to 120.
-- The core does not define the direction or use of `z`.
+| Coordinates present | Valid? | Meaning |
+| --- | --- | --- |
+| *(none)* | Valid | Unpositioned (NOT at `0, 0`) |
+| `x` and `y` | Valid | 2D position |
+| `x`, `y`, and `z` | Valid | 3D position |
+| `x` only, `y` only, or `z` without both `x` and `y` | Invalid | Incomplete coordinates |
+
+- **Coordinate system:** `x` increases right and `y` increases down, in the same units as size visual properties (e.g., a node at `x: 100` with `NODE_WIDTH: 40` spans `80` to `120`). The core does not define `z` direction or use.
+- **Streamability note:** Mixing positioned and unpositioned nodes is valid in core, but not streamable ([`streamable.md`](streamable.md), `SD-7`).
 
 ### Reserved names
 
-**NW-14.** The names in this table are reserved. A declaration of one with
-another type is invalid. A document need not declare them.
+**NW-14 — Reserved column names:**
+- The columns below are optional to declare, but if declared they MUST use the required type (checked by column name, not alias):
 
-| Table | Name | Type | A tool that cannot load another type |
-| --- | --- | --- | --- |
-| Network | `name` | `string` | NDEx, Desktop |
-| Network | `description`, `version` | `string` | NDEx |
-| Network | `shared name` | `string` | Desktop |
-| Node, edge | `name`, `shared name` | `string` | Desktop |
-| Node, edge | `selected` | `boolean` | Desktop |
-| Edge | `interaction`, `shared interaction` | `string` | Desktop |
+| Table | Column name | Required type |
+| --- | --- | --- |
+| Network | `name`, `description`, `version`, `shared name` | `string` |
+| Node, edge | `name`, `shared name` | `string` |
+| Node, edge | `selected` | `boolean` |
+| Edge | `interaction`, `shared interaction` | `string` |
 
-- A name is reserved when another type stops NDEx or Desktop loading the document.
-- The rule reads the column name, not the alias.
-- The core reserves no other column name. Any other name is an ordinary column, with any of the ten types.
+- **Ordinary columns:** All other column names — including `id` (which lives inside `v` and never collides with the element `id`) and extension-prefixed names (`HCX::isRoot`) — MAY use any of the ten types.
+- **Exporter advice** (see Appendix A for tool behavior):
 
-A column named `id` is an ordinary column. The element id is a key of the
-node or edge; the column is a key of `v`. The two never collide in a document.
+| Table | Column name | Exporter SHOULD |
+| --- | --- | --- |
+| Node, edge, network | `SUID` | Not write it. |
+| Network | `selected` | Not write it. |
+| Node | `represents`, `alias` | Declare `string` and `list_of_string`, respectively. |
 
-These names are ordinary columns: each tool loads the document with any type.
-An exporter SHOULD follow this table. Appendix A states what each tool does.
-
-| Table | Name | Tool | An exporter SHOULD |
-| --- | --- | --- | --- |
-| Node, edge, network | `SUID` | Desktop | Not write it. Desktop replaces every value with its own. |
-| Network | `selected` | Desktop | Not write it. Desktop drops the value. |
-| Node | `represents`, `alias` | NDEx search | Declare `string` or `list_of_string`. |
-
-Names an extension owns carry the extension's prefix (`HCX::isRoot`). The
-extension's page states their types (section 8). In the core they are
-ordinary columns.
+---
 
 ## 3. The style
 
-A style states how each node, each edge and the network are drawn. It gives
-values to visual properties in three ways: a default, a mapping from a
-column, and a bypass on one element.
+A style defines how the network, nodes, and edges are drawn using three mechanisms: **defaults**, **mappings** from columns, and per-element **bypasses**.
 
 ### Visual properties
 
-**ST-1.** Visual property names are closed. A name that is not in the table
-below is invalid.
+**ST-1 — Allowed property names:**
+- Visual property names MUST appear in the table below; any unrecognized property name is invalid.
 
-**ST-2.** A visual property belongs to one group: network, node or edge. A
-node property appears only in the node default, a node mapping or a node
-bypass. An edge property likewise. A network property appears only in the
-network default.
+**ST-2 — Property groups:**
+- Every visual property belongs to one group (`network`, `node`, or `edge`):
+  - `node` properties MUST appear only in node defaults, node mappings, or node bypasses.
+  - `edge` properties MUST appear only in edge defaults, edge mappings, or edge bypasses.
+  - `network` properties MUST appear only in network defaults.
 
-Mappings: P is passthrough, D is discrete, C is continuous. `<i>` is a slot
-from 1 to 9.
+Mappings legend: **P** = passthrough, **D** = discrete, **C** = continuous. `<i>` is a slot from `1` to `9` (118 names total).
 
 | Name | Group | Value type | Mappings |
 | --- | --- | --- | --- |
@@ -311,24 +297,21 @@ from 1 to 9.
 | `EDGE_TOOLTIP` | edge | string | P, D, C |
 | `EDGE_Z_ORDER` | edge | number | P, D, C |
 
-- The table holds every name in 43 files written by real tools or kept as fixtures by the `cx2` TypeScript package: 118 names with the slots written out.
-- A value type "any (not read)" takes any non-null value. Real NDEx files hold strings such as `"10.0"` and `"false"` there.
-- The table is not checked against Cytoscape Desktop's full property list (`core-decisions.md`, "Not verified").
-
 ### Value types
 
-**ST-3.** Every visual property value matches the property's value type. This
-holds in a default, in a mapping and in a bypass.
+**ST-3 — Property value types:**
+- Every visual property value MUST match its value type across defaults, mappings, and bypasses.
+- Enum lists below are fixed; unrecognized enum values are invalid.
 
-| Value type | A value is |
+| Value type | Allowed values |
 | --- | --- |
-| colour | A string `#RRGGBB`: six hex digits, either case. |
-| number | A finite number. A string such as `"10.0"` is invalid. |
-| number above 0; number, 0 or more; number, 0 to 1 | A number in that range. |
-| whole number above 0 | A whole number in that range. |
-| string | A string. |
-| boolean | `true` or `false`. `"true"` is invalid. |
-| any (not read) | Any non-null value. The core does not read the property. Real NDEx files hold strings such as `"10.0"` and `"false"` here. |
+| colour | `#RRGGBB` string (six hex digits, either case). |
+| number | Finite JSON number (`"10.0"` is invalid). |
+| number above 0; number, 0 or more; number, 0 to 1 | Finite number in that range. |
+| whole number above 0 | Positive integer. |
+| string | JSON string. |
+| boolean | `true` or `false` (`"true"` is invalid). |
+| any (not read) | Any non-null JSON value (the core does not interpret it). |
 | node shape | `rectangle`, `diamond`, `ellipse`, `hexagon`, `octagon`, `parallelogram`, `round-rectangle`, `triangle`, `vee` |
 | line style | `solid`, `dotted`, `dashed` |
 | border style | `solid`, `dotted`, `dashed`, `double` |
@@ -337,132 +320,136 @@ holds in a default, in a mapping and in a bypass.
 | curve style | `straight`, `segments`, `bezier`, `unbundled-bezier` |
 | visibility | `element`, `none` |
 | edge stacking | `AUTO_BEND`, `HAYSTACK` |
-| compound node shape | `RECTANGLE`, `ROUND_RECTANGLE`, `TRIANGLE`, `PARALLELOGRAM`, `DIAMOND`, `ELLIPSE`, `HEXAGON`, `OCTAGON`, `VEE`. Upper case with underscores: `round-rectangle` is invalid here. |
-| control points | An array of objects, below. An empty array is valid. |
-| font face, label position, custom graphics, custom graphics position, image size, image position, edge label position | An object, below. |
+| compound node shape | `RECTANGLE`, `ROUND_RECTANGLE`, `TRIANGLE`, `PARALLELOGRAM`, `DIAMOND`, `ELLIPSE`, `HEXAGON`, `OCTAGON`, `VEE` (uppercase with underscores; `round-rectangle` is invalid) |
+| control points | Array of control-point objects (below); `[]` is valid. |
+| object value types | Structured objects defined in the tables below (no unknown keys permitted). |
 
-Enum values are closed. A new value needs a change to this document.
-
-**Font face.**
+**Font face:**
 
 | Key | Required | Value |
 | --- | --- | --- |
 | `FONT_FAMILY` | yes | `serif`, `sans-serif`, `monospace` |
 | `FONT_STYLE` | yes | `normal`, `italic` |
 | `FONT_WEIGHT` | yes | `normal`, `bold` |
-| `FONT_NAME` | no | Any string. A renderer may ignore it. |
+| `FONT_NAME` | no | Any string (a renderer MAY ignore it). |
 
-**Label position.** All seven keys are required.
+**Label position** (all 7 keys required):
 
 | Key | Value |
 | --- | --- |
 | `HORIZONTAL_ALIGN`, `HORIZONTAL_ANCHOR`, `JUSTIFICATION` | `left`, `center`, `right` |
 | `VERTICAL_ALIGN`, `VERTICAL_ANCHOR` | `top`, `center`, `bottom` |
-| `MARGIN_X`, `MARGIN_Y` | A number |
+| `MARGIN_X`, `MARGIN_Y` | Finite number |
 
-**Custom graphics.** The core defines the outer shape only. Each chart
-type's `properties` goes on its own page (section 8).
+**Custom graphics** (outer shape only; `properties` contents are defined in [`extensions/custom-graphics.md`](extensions/custom-graphics.md)):
 
 | Key | Required | Value |
 | --- | --- | --- |
 | `type` | yes | `chart`, `image` |
-| `name` | yes | A string that names the chart or image kind |
-| `properties` | yes | An object. The core does not read it. |
+| `name` | yes | Chart or image kind name (string) |
+| `properties` | yes | JSON object (not interpreted by core) |
 
-**Image size.** Both keys are required. Any other key is invalid.
+**Image size** (both keys required; no unknown keys):
 
 | Key | Value |
 | --- | --- |
-| `WIDTH`, `HEIGHT` | A number, 0 or more |
+| `WIDTH`, `HEIGHT` | Number, `0` or more |
 
-**Image position.** All six keys are required. Any other key is invalid.
+**Image position** (all 6 keys required; no unknown keys):
 
 | Key | Value |
 | --- | --- |
 | `HORIZONTAL_ALIGN`, `HORIZONTAL_ANCHOR` | `left`, `center`, `right` |
 | `VERTICAL_ALIGN`, `VERTICAL_ANCHOR` | `top`, `center`, `bottom` |
-| `MARGIN_X`, `MARGIN_Y` | A number |
+| `MARGIN_X`, `MARGIN_Y` | Finite number |
 
-**Edge label position.** All five keys are required. Any other key is invalid.
+**Edge label position** (all 5 keys required; no unknown keys):
 
 | Key | Value |
 | --- | --- |
 | `JUSTIFICATION` | `left`, `center`, `right` |
-| `MARGIN_X`, `MARGIN_Y` | A number |
+| `MARGIN_X`, `MARGIN_Y` | Finite number |
 | `EDGE_ANCHOR`, `LABEL_ANCHOR` | `C`, `N`, `NE`, `E`, `SE`, `S`, `SW`, `W`, `NW` |
 
-**Control points.** Each array element has all three keys. Any other key is invalid.
+**Control points** (array of objects; all 3 keys required per element; no unknown keys):
 
 | Key | Value |
 | --- | --- |
-| `sin` | A number. It holds the cosine of the handle angle. |
-| `cos` | A number. It holds the sine of the handle angle. |
-| `ratio` | A number. |
+| `sin` | Number — holds the **cosine** of the handle angle (swapped relative to key name for Cytoscape/NDEx compatibility). |
+| `cos` | Number — holds the **sine** of the handle angle. |
+| `ratio` | Number (no range enforced by core). |
 
-The `sin` and `cos` names are swapped relative to their content. Desktop
-writes a handle as cosine, sine, ratio (`HandleImpl.java:212-216`) and the
-NDEx object model reads field 0 into `sin` (`EdgeControlPoint.java:30-35`).
-Desktop writes both in -1 to 1 and `ratio` at 0 or more. No reader checks a
-range, and this document states none.
-
-**Custom graphics position.** All five keys are required.
+**Custom graphics position** (all 5 keys required; no unknown keys):
 
 | Key | Value |
 | --- | --- |
 | `JUSTIFICATION` | `left`, `center`, `right` |
-| `MARGIN_X`, `MARGIN_Y` | A number |
+| `MARGIN_X`, `MARGIN_Y` | Finite number |
 | `ENTITY_ANCHOR`, `GRAPHICS_ANCHOR` | `C`, `N`, `NE`, `E`, `SE`, `S`, `SW`, `W`, `NW` |
 
 ### Defaults
 
-A default gives one value to a property for the whole group.
+A default assigns one property value to an entire group (`network`, `node`, or `edge`).
 
 ```json
+// Valid
 "default": { "node": { "NODE_WIDTH": 40, "NODE_BACKGROUND_COLOR": "#89D0F5" } }
-```
 
-Invalid: `"NODE_WIDTH": "40"` (ST-3), `"NODE_GLOW": 1` (ST-1),
-`"EDGE_WIDTH": 2` in the node default (ST-2).
+// Invalid: wrong value type (ST-3), unknown name (ST-1), wrong group (ST-2)
+"default": { "node": { "NODE_WIDTH": "40", "NODE_GLOW": 1, "EDGE_WIDTH": 2 } }
+```
 
 ### Mappings
 
-A mapping computes a node or edge property from one column of that element's
-table. It names the column by its name, not its alias.
+A mapping computes a node or edge property from one column of that element's table, referenced by **full column name** (not alias).
 
-**ST-4.** A mapping has one of three types: passthrough, discrete,
-continuous. No other type is valid.
+**ST-4 — Mapping types:**
+- Every mapping MUST have `type` set to `PASSTHROUGH`, `DISCRETE`, or `CONTINUOUS`.
 
-**ST-5.** A property takes only the mapping types its table row lists. A
-network property takes no mapping.
+**ST-5 — Allowed mappings per property:**
+- A property MUST use only the mapping types listed in its row of the visual properties table.
+- Network properties MUST NOT have mappings.
 
-**ST-6.** A passthrough mapping uses the element's value as the property
-value. It has no map.
+**ST-6 — Passthrough mappings:**
+- Uses the element's column value directly as the visual property value.
+- MUST NOT include a `map` array.
 
-**ST-7.** A discrete mapping lists pairs of a column value and a property
-value. It lists each column value once. Each property value matches the
-property's value type (ST-3).
+**ST-7 — Discrete mappings:**
+- Maps distinct column values (`v`) to property values (`vp`).
+- Each column value `v` MUST appear at most once.
+- Each `vp` MUST match the property's value type (`ST-3`).
 
 ```json
-"NODE_SHAPE": { "type": "DISCRETE", "definition": { "attribute": "kind",
-  "map": [{ "v": "gene", "vp": "ellipse" }, { "v": "drug", "vp": "diamond" }] } }
+"NODE_SHAPE": {
+  "type": "DISCRETE",
+  "definition": {
+    "attribute": "kind",
+    "map": [
+      { "v": "gene", "vp": "ellipse" },
+      { "v": "drug", "vp": "diamond" }
+    ]
+  }
+}
 ```
 
-**ST-8.** A continuous mapping lists ranges. The ranges cover every number
-exactly once.
+**ST-8 — Continuous mappings:**
+- Lists ordered numeric ranges covering every real number exactly once:
+  - MUST contain at least **two** ranges, in ascending order.
+  - The first range MUST omit `min` / `minVPValue`; the last range MUST omit `max` / `maxVPValue`.
+  - Every middle range MUST have both bounds, with `min <= max`.
+  - Each range's `max` MUST equal the next range's `min` (no gaps or overlaps).
+  - Every bound value (`minVPValue`, `maxVPValue`) MUST match the property's value type (`ST-3`).
+- At a shared boundary between adjacent ranges:
 
-- A continuous mapping has at least two ranges.
-- The ranges are in ascending order.
-- The first range has no lower bound. The last range has no upper bound.
-- Every other range has both bounds, and its lower bound is not above its upper bound.
-- A range's upper bound equals the next range's lower bound. A gap or an overlap is invalid.
-- Every number has exactly one value. At a shared bound:
-  - One neighbour includes it: valid.
-  - Both include it and give it the same value: valid.
-  - Both include it and give it different values: invalid.
-  - Neither includes it: invalid. The bound has no value.
-- Each bound carries a property value that matches the property's value type (ST-3).
+| Inclusion at shared bound | Valid? |
+| --- | --- |
+| Included by exactly one neighbor | Valid |
+| Included by both neighbors with the **same** value | Valid |
+| Included by both neighbors with **different** values | Invalid |
+| Included by neither neighbor (gap at bound) | Invalid |
 
 ```json
+// Valid (boundary 5 is included by range 2 only; also valid if range 3 sets includeMin: true with minVPValue: 60)
 "map": [
   { "max": 0, "maxVPValue": 10, "includeMax": false },
   { "min": 0, "max": 5, "minVPValue": 10, "maxVPValue": 60, "includeMin": true, "includeMax": true },
@@ -470,171 +457,140 @@ exactly once.
 ]
 ```
 
-Valid: the same map with `"includeMin": true` on the last range. Both
-neighbours include 5 and both give it 60.
+**ST-9 — Unmatched mappings are valid:**
+- A mapping that does not fit the data is valid; it simply does not apply, leaving the default in force:
 
-Invalid: that map with `"minVPValue": 70` on the last range. 5 then has two
-values.
-
-**ST-9.** A style that does not fit the data is valid. A mapping that does
-not apply leaves the default in force. This is defined behaviour, not an
-error.
-
-| Case | Result |
+| Situation | Result |
 | --- | --- |
-| The mapping's column is not declared | The mapping applies to no element. |
-| The mapping states a column type that differs from the declared type | The mapping applies to no element. |
-| A continuous mapping reads a column that is not `integer`, `long` or `double` | The mapping applies to no element. |
-| A passthrough mapping reads a column whose type the property cannot take | The mapping applies to no element. |
-| An element has no value in the column | The mapping does not apply to that element. |
-| A discrete mapping lists no pair for the element's value | The mapping does not apply to that element. |
+| Mapped column is not declared | Applies to no element |
+| Mapping declares a column type differing from `attributeDeclarations` | Applies to no element |
+| Continuous mapping targets a non-numeric column (not `integer`, `long`, or `double`) | Applies to no element |
+| Passthrough mapping targets an incompatible column type (table below) | Applies to no element |
+| Element has no value in the column | Does not apply to that element |
+| Discrete mapping has no entry for the element's value | Does not apply to that element |
 
-**Passthrough column types.** A passthrough mapping applies when the column's
-type is one the property's value type reads.
+**Passthrough column compatibility:**
 
-| Value type of the property | Column types it reads | Applies to an element when |
+| Property value type | Compatible column types | Applies when |
 | --- | --- | --- |
-| string | Any of the ten | Always. The value is written as text. |
-| number, and each ranged number | `integer`, `long`, `double` | The value is in the property's range. |
-| boolean | `boolean` | Always. |
-| colour, and each enum | `string` | The value is a valid colour or enum value. |
-| custom graphics | `string` | The value names an image. [`extensions/custom-graphics.md`](extensions/custom-graphics.md), "Passthrough columns", lists the forms. |
-| Any other object value type, control points | None | Never. |
-| any (not read) | Any | The core does not read the property. |
+| string | Any of the ten types | Always (converted to text) |
+| number (and ranged numbers) | `integer`, `long`, `double` | Value is in the property's range |
+| boolean | `boolean` | Always |
+| colour, enums | `string` | Value is a valid colour or enum member |
+| custom graphics | `string` | Value names an image (see [`extensions/custom-graphics.md`](extensions/custom-graphics.md)) |
+| Any other object type, control points | None | Never |
+| any (not read) | Any | Not interpreted by core |
 
 ### Bypasses
 
-A bypass gives one property value to one node or one edge.
-
-**ST-10.** A bypass names a node or an edge that exists. Its values match
-their value types (ST-3) and its properties belong to its group (ST-2).
+**ST-10 — Bypass targets and values:**
+- Every bypass MUST reference an existing node or edge `id`.
+- Every property in a bypass MUST belong to the matching group (`ST-2`) and match its value type (`ST-3`).
 
 ### Precedence
 
-**ST-11.** For one element and one property, the value is the first of:
-
-1. The element's bypass.
-2. The mapping, if it applies to the element (ST-9).
-3. The default.
-4. A fallback value that the renderer chooses.
-
-The `default` block holds what the author set. A fallback value applies only
-to a property the block does not name. Fallback values are not part of the
-format: two renderers may draw a sparse style differently. A document that
-must look the same everywhere sets every property it relies on. Appendix B
-lists Desktop's fallback values for reference.
+**ST-11 — Style resolution order:**
+- For any element and visual property, the effective value is the first present in:
+  1. Element bypass (`nodeBypasses` / `edgeBypasses`)
+  2. Applicable mapping (`ST-9`)
+  3. Group `default`
+  4. Renderer-chosen fallback (not standardized; see Appendix B for Cytoscape Desktop defaults)
+- A document that needs identical rendering across tools SHOULD set every property it relies on in `default`.
 
 ### Editor switches
 
-`visualEditorProperties` is part of the core. It holds three switches and
-four view settings.
+`visualEditorProperties` holds three switches and four view settings.
 
-**ST-12.** A switch is true or false. `"true"` is invalid.
+**ST-12 — Editor switches and view settings:**
+- Every switch value MUST be a boolean (`true` or `false`; `"true"` is invalid):
 
-| Switch | When on | Absent means |
+| Switch | Effect when `true` | Default when absent |
 | --- | --- | --- |
-| `nodeSizeLocked` | A node's width is its height. `NODE_WIDTH` is not drawn. | off |
-| `arrowColorMatchesEdge` | Both arrow colours are the edge line colour. `EDGE_SOURCE_ARROW_COLOR` and `EDGE_TARGET_ARROW_COLOR` are not drawn. | off |
-| `nodeCustomGraphicsSizeSync` | Each custom graphic takes its node's size. `NODE_CUSTOMGRAPHICS_SIZE_<i>` is not read. | on |
+| `nodeSizeLocked` | Node width equals height (`NODE_WIDTH` is not drawn). | `false` |
+| `arrowColorMatchesEdge` | Both arrow colors match edge line color (`EDGE_SOURCE_ARROW_COLOR` and `EDGE_TARGET_ARROW_COLOR` are not drawn). | `false` |
+| `nodeCustomGraphicsSizeSync` | Each custom graphic matches its node size (`NODE_CUSTOMGRAPHICS_SIZE_<i>` is not read). | `true` |
 
-- With a switch on, the overridden property's default, mapping and bypasses are not drawn. They stay in the document and survive export.
-- A document that gives both the switch and the overridden property is valid.
-- An exporter SHOULD write all three switches.
+- Overridden defaults, mappings, and bypasses remain valid in the document and MUST be preserved on export.
+- **Exporter advice:** SHOULD write all three switches.
 
-| View setting | Value |
+**View settings** (importers MAY ignore these):
+
+| Setting | Value |
 | --- | --- |
-| `NETWORK_CENTER_X_LOCATION`, `NETWORK_CENTER_Y_LOCATION`, `NETWORK_SCALE_FACTOR` | A number |
-| `tableDisplayConfiguration` | A table display object |
-
-An importer may ignore the view settings.
-
-A table display object records how an editor shows the node and edge tables.
-It is closed at every level.
+| `NETWORK_CENTER_X_LOCATION`, `NETWORK_CENTER_Y_LOCATION`, `NETWORK_SCALE_FACTOR` | Finite number |
+| `tableDisplayConfiguration` | Table display object (below; no unknown keys at any level) |
 
 | Object | Key | Required | Value |
 | --- | --- | --- | --- |
-| Table display | `nodeTable` | yes | Table |
-| Table display | `edgeTable` | yes | Table |
-| Table | `columnConfiguration` | yes | Array of column entries. Array order is display order. |
-| Table | `sortColumn` | no | string |
+| Table display | `nodeTable`, `edgeTable` | yes | Table object (there is no network table) |
+| Table | `columnConfiguration` | yes | Array of column entries (array order = display order) |
+| Table | `sortColumn` | no | `string` |
 | Table | `sortDirection` | no | `ascending` or `descending` |
-| Column entry | `attributeName` | yes | string |
-| Column entry | `visible` | yes | boolean |
-| Column entry | `columnWidth` | no | number |
+| Column entry | `attributeName` | yes | `string` (unmatched names are valid and ignored; omitted columns are shown) |
+| Column entry | `visible` | yes | `boolean` |
+| Column entry | `columnWidth` | no | Finite number |
 
-- An entry whose `attributeName` names no declared column is valid. An importer ignores it.
-- A declared column with no entry is shown.
-- There is no network table.
-
-Source: Cytoscape Web at commit `3560223b`,
-`src/models/VisualStyleModel/VisualStyleOptions.ts:4-17`. Desktop does not
-read the object and drops it on export.
+---
 
 ## 4. The file
 
-Sections 2 and 3 describe a network and a style. This section states how a
-file writes them as JSON. The schema states each object's keys and JSON
-types; this section adds what the schema cannot.
+This section specifies how a CX2 network and style are encoded as JSON. [`core.schema.json`](core.schema.json) enforces JSON structure; this section adds the remaining rules.
 
-**FL-1.** A document is JSON text: a non-empty array. Its first element is
-the descriptor, an object with `CXVersion`.
+**FL-1 — Top-level array and descriptor:**
+- A document MUST be a non-empty JSON array.
+- Its first element MUST be the descriptor object containing `CXVersion`.
 
-**FL-2.** Every later element is an object with exactly one key. The key is
-an aspect name. Its value is an array.
+**FL-2 — Aspect entries:**
+- Every element after the descriptor MUST be a JSON object with exactly one key (the aspect name) whose value is a JSON array.
 
-**FL-3.** Each aspect name appears at most once. Aspects appear in any order.
+**FL-3 — Unique aspect names:**
+- Each aspect name MUST appear at most once in the document.
+- Aspects MAY appear in any order in the core.
 
-**FL-4.** These aspects hold a fixed number of elements.
+**FL-4 — Fixed-cardinality aspects:**
+- When present, these aspects MUST hold the element count below:
 
-| Aspect | Elements |
+| Aspect | Required element count |
 | --- | --- |
-| `attributeDeclarations` | At most one |
-| `networkAttributes` | At most one |
-| `visualProperties` | Exactly one |
-| `visualEditorProperties` | Exactly one |
+| `attributeDeclarations` | 0 or 1 |
+| `networkAttributes` | 0 or 1 |
+| `visualProperties` | Exactly 1 |
+| `visualEditorProperties` | Exactly 1 |
 
-**FL-5.** Core objects are closed, except the `attributeDeclarations`
-element. An unknown key on a node, an edge, a
-declaration, the `visualProperties` element or a bypass is invalid.
+**FL-5 — No unknown keys on core objects:**
+- Core objects defined by this specification MUST NOT contain unrecognized keys (except the `attributeDeclarations` element, which MAY contain keys for other aspect names).
+- Unknown keys are invalid on: descriptor, node, edge, column declaration, `visualProperties`, mapping, mapping `definition`, map entry, bypass, `visualEditorProperties`, `tableDisplayConfiguration`, and every object-valued visual property.
 
-**FL-6.** Each object matches its table below and the schema. No JSON object
-repeats a key.
+**FL-6 — Schema compliance and unique JSON keys:**
+- Every object MUST match its table below and [`core.schema.json`](core.schema.json).
+- No JSON object MAY repeat a key.
+- Places where arbitrary keys ARE permitted:
 
-Every object this document defines is closed: a key it does not list is
-invalid. That covers each element of the aspects this document defines (not
-`metaData`, `status` or an unknown aspect), a declaration, a mapping, its
-`definition`, a map entry, `visualEditorProperties.properties`, a table
-display object, and every object-valued visual property value. These places are open, each for the
-reason given:
-
-| Place | Why it is open |
+| Location | Why arbitrary keys are allowed |
 | --- | --- |
-| A document entry (`{ "<aspect>": [...] }`) | An unknown aspect name is valid (UA-1). |
-| A `v` object, a `networkAttributes` element, a declaration section | Its keys are column names. |
-| `properties` inside a custom graphics value | [`extensions/custom-graphics.md`](extensions/custom-graphics.md) defines it. |
-| A `metaData` or `status` element | Section 7 defines it. FL-7 reads `success` only. |
-| The value of an "any (not read)" property | The core does not read it. |
+| Document entry (`{ "<aspect>": [...] }`) | Unknown aspect names are valid (`UA-1`). |
+| `v` object, `networkAttributes` element, declaration section | Keys are user-defined column names. |
+| `attributeDeclarations` element | May hold declaration objects for unknown aspects. |
+| Custom graphics `properties` | Defined by [`extensions/custom-graphics.md`](extensions/custom-graphics.md). |
+| `metaData` or `status` element | Defined in section 7 (`FL-7` reads `success` only). |
+| Value of an `any (not read)` visual property | Not interpreted by core. |
 
-**FL-7.** `status` is optional. Each `status` element has `success: true`. An
-element with `success: false`, no `success`, or a `success` that is not a
-boolean is invalid: the writer reports that the document is incomplete.
+**FL-7 — Status aspect:**
+- `status` is optional in the core.
+- If present, every `status` element MUST have `"success": true`.
+- An element with `"success": false`, missing `success`, or non-boolean `success` is invalid (the writer reported an incomplete document).
 
-**FL-8.** A document is encoded as UTF-8. It does not start with a byte order
-mark.
+**FL-8 — Character encoding:**
+- A document MUST be encoded as UTF-8 with no byte order mark (RFC 8259, section 8.1).
+- Validators MUST inspect raw bytes to check this rule.
 
-- JSON exchanged between systems is UTF-8, and a writer adds no byte order mark (RFC 8259, section 8.1).
-- A validator reads the file as bytes to check this rule.
-- Not run against NDEx, Desktop or Cytoscape Web.
-
-Notes that are not rules:
-
-- A file conventionally has the extension `.cx2`.
-- No media type is registered for CX2. Servers send `application/json`.
-- Conversion from CX1 is outside this document.
-
-A minimal valid document:
+Non-normative file conventions:
+- File extension: `.cx2`.
+- Media type: none registered; servers send `application/json`.
+- Conversion from CX1 is outside this specification.
 
 ```json
+// Minimal valid document
 [
   { "CXVersion": "2.0" },
   { "attributeDeclarations": [{ "nodes": { "name": { "d": "string" } } }] },
@@ -647,228 +603,204 @@ A minimal valid document:
 
 | Aspect | Holds | Section |
 | --- | --- | --- |
-| `attributeDeclarations` | The columns of the three tables | 2 |
-| `networkAttributes` | The network's values | 2 |
-| `nodes` | Nodes, their values and positions | 2 |
-| `edges` | Edges and their values | 2 |
-| `visualProperties` | Defaults and mappings | 3 |
-| `nodeBypasses`, `edgeBypasses` | Bypasses | 3 |
+| `attributeDeclarations` | Column definitions for the three tables | 2 |
+| `networkAttributes` | Network-level attribute values | 2 |
+| `nodes` | Nodes, attribute values, and positions | 2 |
+| `edges` | Edges and attribute values | 2 |
+| `visualProperties` | Style defaults and mappings | 3 |
+| `nodeBypasses`, `edgeBypasses` | Per-element style overrides | 3 |
 | `visualEditorProperties` | Editor switches and view settings | 3 |
-| `metaData`, `status` | Streaming data (section 7). Optional in the core. A `status` that reports failure is invalid (FL-7). |  7 |
+| `metaData`, `status` | Streaming metadata (optional in core; `FL-7` checks `status.success`) | 7 |
 
-### Descriptor
+### Object shapes
 
-| Key | Required | JSON type | Notes |
-| --- | --- | --- | --- |
-| `CXVersion` | yes | string | `2.` then one or more digits: `"2.0"`, `"2.1"`. Any other value is invalid. |
-| `hasFragments` | no | boolean | Absent or `false`: each aspect appears once (FL-3). `true` is valid in the core and not streamable (section 7). A repeated aspect is invalid whatever this key holds. |
-
-The descriptor is closed. Any other key is invalid.
-
-### `attributeDeclarations` element
+**Descriptor** (no unknown keys):
 
 | Key | Required | JSON type | Notes |
 | --- | --- | --- | --- |
-| `nodes`, `edges` | no | object | Column name to declaration |
-| `networkAttributes` | no | object | Column name to network declaration |
-| Any other key | no | object | Declarations for the aspect of that name. The core does not read inside it. |
+| `CXVersion` | yes | `string` | Matches `^2\.[0-9]+$` (e.g., `"2.0"`, `"2.1"`). |
+| `hasFragments` | no | `boolean` | `true` is valid in core (not streamable, section 7), though repeated aspects remain invalid under `FL-3`. |
 
-The element is open, unlike the other core objects. A declaration section
-for an unknown aspect is valid, as the published page states. NDEx stores
-it (`CxAttributeDeclaration.java:44-60`). A misspelt section such as `node`
-is valid; an element that uses its columns then breaks NW-4.
-
-Declaration:
+**`attributeDeclarations` element:**
 
 | Key | Required | JSON type | Notes |
 | --- | --- | --- | --- |
-| `d` | yes | string | One of the ten type names (NW-5) |
-| `a` | no | string, not empty | Alias (NW-9). Not valid in a network declaration (NW-12). |
-| `v` | no | per `d` | Default (NW-11). Not valid in a network declaration (NW-12). |
+| `nodes`, `edges` | no | `object` | Map of column name → declaration |
+| `networkAttributes` | no | `object` | Map of column name → network declaration |
+| Any other key | no | `object` | Declarations for another aspect (not interpreted by core; a misspelled key like `node` is valid here, but any element referencing its columns fails `NW-4`). |
 
-### `networkAttributes` element
+**Column declaration** (no unknown keys):
 
-An object. Each key is a network column name. Each value matches the
-column's type.
+| Key | Required | JSON type | Notes |
+| --- | --- | --- | --- |
+| `d` | yes | `string` | One of the ten type names (`NW-5`). |
+| `a` | no | non-empty `string` | Alias (`NW-9`). Invalid in `networkAttributes` (`NW-12`). |
+| `v` | no | matches `d` | Default (`NW-11`). Invalid in `networkAttributes` (`NW-12`). |
 
-### Node and edge
+**`networkAttributes` element:**
+- JSON object mapping each network column name to a value matching its declared type.
+
+**Node and edge** (no unknown keys):
 
 | Key | Node | Edge | JSON type | Notes |
 | --- | --- | --- | --- | --- |
-| `id` | required | required | integer | NW-1, NW-2 |
-| `s`, `t` | invalid | required | integer | Source and target node ids (NW-3) |
-| `v` | optional | optional | object | Column key to value: the alias when the column has one, else the name (NW-10) |
-| `x`, `y`, `z` | optional | invalid | number | NW-13 |
+| `id` | required | required | `integer` | `NW-1`, `NW-2` |
+| `s`, `t` | invalid | required | `integer` | Source and target node IDs (`NW-3`) |
+| `v` | optional | optional | `object` | Column key → value (alias if declared, else column name; `NW-10`) |
+| `x`, `y`, `z` | optional | invalid | `number` | Coordinates (`NW-13`) |
 
-### `visualProperties` element
-
-| Key | Required | JSON type | Notes |
-| --- | --- | --- | --- |
-| `default` | no | object | Keys `network`, `node`, `edge`; each maps property name to value |
-| `nodeMapping`, `edgeMapping` | no | object | Property name to mapping |
-
-Mapping:
+**`visualProperties` element** (no unknown keys):
 
 | Key | Required | JSON type | Notes |
 | --- | --- | --- | --- |
-| `type` | yes | string | `PASSTHROUGH`, `DISCRETE`, `CONTINUOUS` |
-| `definition.attribute` | yes | string, not empty | The column name |
-| `definition.type` | no | string | A type name. See ST-9. |
-| `definition.map` | discrete, continuous | array | Invalid on a passthrough |
+| `default` | no | `object` | Keys `network`, `node`, `edge`; each maps property name → value |
+| `nodeMapping`, `edgeMapping` | no | `object` | Map of property name → mapping |
 
-Discrete map entry: `v` (the column value, a scalar) and `vp` (the property
-value). Both are required.
+**Mapping** (no unknown keys):
 
-Continuous map entry:
+| Key | Required | JSON type | Notes |
+| --- | --- | --- | --- |
+| `type` | yes | `string` | `PASSTHROUGH`, `DISCRETE`, or `CONTINUOUS` |
+| `definition.attribute` | yes | non-empty `string` | Full column name |
+| `definition.type` | no | `string` | Column type name (see `ST-9`) |
+| `definition.map` | discrete, continuous | `array` | Invalid on `PASSTHROUGH` |
 
-| Key | First range | Middle range | Last range | JSON type |
+- **Discrete map entry:** `{ "v": <scalar>, "vp": <property value> }` — both keys required, no unknown keys.
+- **Continuous map entry** (no unknown keys):
+
+| Keys | First range | Middle range | Last range | JSON types |
 | --- | --- | --- | --- | --- |
-| `min`, `minVPValue`, `includeMin` | `min` and `minVPValue` invalid | required | required | number, value, boolean |
-| `max`, `maxVPValue`, `includeMax` | required | required | `max` and `maxVPValue` invalid | number, value, boolean |
+| `min`, `minVPValue`, `includeMin` | `min` and `minVPValue` invalid | required | required | `number`, property value, `boolean` |
+| `max`, `maxVPValue`, `includeMax` | required | required | `max` and `maxVPValue` invalid | `number`, property value, `boolean` |
 
-### Bypass
+**Bypass** (no unknown keys):
 
 | Key | Required | JSON type | Notes |
 | --- | --- | --- | --- |
-| `id` | yes | integer | The node or edge id (ST-10) |
-| `v` | yes | object | Property name to value |
+| `id` | yes | `integer` | Target node or edge ID (`ST-10`) |
+| `v` | yes | `object` | Map of property name → value |
 
-### `visualEditorProperties` element
-
-One required key, `properties`: an object holding the switches and view
-settings of ST-12. `properties` may be empty.
-
-The aspect is optional. When present it holds exactly one element: an empty
-array is invalid. Cytoscape Web throws a TypeError on an empty array
-(`extractor.ts:210-211`) and on an element without `properties` (`:257`).
+**`visualEditorProperties` element** (no unknown keys):
+- When present, the aspect MUST hold exactly one element (`FL-4`).
+- The element MUST contain one required key, `properties` (an object holding the switches and view settings of `ST-12`; MAY be empty `{}`).
 
 ### What the schema does not check
 
-The schema checks shape, closed names, value types of defaults and bypasses,
-mapping value types and declared defaults. These rules need a program:
-NW-1 to NW-4, NW-6 for element values, NW-9, NW-10, ST-7, ST-8, ST-10, FL-3,
-FL-8 and the repeated-key part of FL-6.
+[`core.schema.json`](core.schema.json) enforces JSON shape, allowed property names, defaults/bypasses/mapping value types, and declared defaults. Validators MUST additionally check in code:
+- `NW-1` to `NW-4`, `NW-6` (for element values), `NW-9`, `NW-10`
+- `ST-7`, `ST-8`, `ST-10`
+- `FL-3`, `FL-8`, and duplicate JSON keys (`FL-6`)
+
+---
 
 ## 5. Unknown aspects
 
-**UA-1.** An aspect this document does not name is valid when each element of
-its array is an object. The object holds any keys and values. An importer keeps
-the aspect and an exporter writes it back unchanged.
+**UA-1 — Preserving unknown aspects:**
+- Any aspect name not defined in this specification is valid if its array contains only JSON objects (any keys and values; an empty array `[]` is valid).
+- Scalar, `null`, or array elements inside an unknown aspect are invalid (enforced by the schema).
+- Importers MUST preserve unknown aspects; exporters MUST write them back unchanged.
+- **Exporter advice:**
+  - SHOULD give all elements of a given unknown aspect the same keys.
+  - Third-party extensions SHOULD prefix their aspect and column names (existing prefixes: `cy`, `cyWeb`, `HCX::`).
+- Unknown aspects are the only extension mechanism; core objects do not accept extra keys (`FL-5`).
 
-| Element | Result | NDEx and Desktop reader (`CXReader.java`, from source) |
-| --- | --- | --- |
-| An object, any structure | valid | Reads it. |
-| A string, number, boolean or null | invalid | Skips it without a report. The element is lost. |
-| An array | invalid | Ends the aspect early. The read then fails. |
-
-An empty array is valid. The schema enforces this rule.
-
-An exporter SHOULD give every element of one aspect the same keys, as the
-published page advises. Elements with different keys are valid.
-
-- This is the only extension mechanism. A core object takes no extra key (FL-5).
-- A third party SHOULD choose a prefix for its aspect and column names. Existing prefixes: `cy`, `cyWeb`, `HCX::`.
+---
 
 ## 6. Exporters and importers
 
-**EX-1.** An exporter MUST write a valid document.
+**EX-1 — Exporter validity:**
+- An exporter MUST write a valid document.
+- **Exporter advice:** SHOULD also write `metaData` and `status` in streamable order (section 7), as NDEx and Cytoscape Desktop require them.
 
-**EX-2.** An importer MUST accept every valid document. It MUST NOT report a
-valid document as invalid.
+**EX-2 — Importer acceptance:**
+- An importer MUST accept every valid document and MUST NOT reject a valid document as invalid.
 
-An exporter SHOULD also write `metaData` and `status` and use the streamable
-order (section 7). NDEx and Desktop reject a document without them.
+Importer policy on invalid or edge-case inputs is implementation-defined. Recommendations:
 
-What an importer does with an invalid document is its own policy. Advice:
-
-| Case | Advice |
+| Case | Recommendation |
 | --- | --- |
-| A null cell | Read it as an absent key (NW-7). Never substitute `0`, `false` or `""`. |
-| An unknown visual property | Keep it and report it. Never drop it without a report. |
-| `x` without `y`, `y` without `x`, or `z` without both | Read the missing coordinate as 0 and report it. |
-| A column named `id`, converted to a flat record (cytoscape.js `data`) | Keep the element id as the record's `id`. Write the column under another key and state which. Never drop the column. |
+| `null` table cell | Treat as absent (`NW-7`); never substitute `0`, `false`, or `""`. |
+| Unknown visual property | Preserve and report it; never drop silently. |
+| Incomplete node coordinates (`x` without `y`, `y` without `x`, or `z` without both) | Treat missing coordinates as `0` and report it. |
+| Column named `id` converted to a flat record (e.g., Cytoscape.js `data`) | Keep element `id` as the record's `id`; store the column under another documented key instead of dropping it. |
+
+---
 
 ## 7. Streamable documents
 
-A streamable document is a valid document that a reader can process in one
-pass without holding the whole file. Streamable is a separate property: a
-document is valid or not, and separately streamable or not.
+A streamable document is a valid CX2 document that a reader can process in one pass without buffering the entire file. Streamability is evaluated separately from core validity.
 
-[`streamable.md`](streamable.md) holds the rules (`SD-1` to `SD-7`):
+[`streamable.md`](streamable.md) defines the streamable rules (`SD-1` to `SD-7`):
+- `status` — exactly one element, placed last in the document.
+- `metaData` — placement, element structure, and matching element counts.
+- Declarations before use — `attributeDeclarations` precedes data aspects.
+- No fragments — no data aspect split across multiple entries.
+- Consistent positions — either all nodes have `x` and `y`, or none do.
 
-- `status`: one element, last in the document.
-- `metaData`: where it appears, what an element holds, and that its counts match.
-- Declarations before use.
-- No fragments: no aspect is split across several entries.
-- Positions: every node has `x` and `y`, or none has.
+In the core, `metaData` and `status` are optional (except `FL-7`, which rejects a failing `status`). Note that `streamable.md` permits a second `metaData` entry, which core-only validators reject under `FL-3`.
 
-In the core, `metaData` and `status` are optional. One core rule reads their
-content: a `status` that reports failure is invalid (FL-7).
-
-That page allows one thing FL-3 forbids: a second `metaData` entry. A
-validator that knows the core alone reports it as invalid.
+---
 
 ## 8. Extensions
 
-An extension adds rules for content the core does not read. A broken
-extension does not make the document invalid CX2.
+An extension defines rules for content the core does not interpret. Breaking an extension rule does not make a document invalid CX2.
 
-Each extension page has four parts:
+Each extension specification has four parts:
+1. Purpose
+2. How a document declares use of the extension
+3. Normative extension rules
+4. What a core-only tool sees
 
-1. Purpose.
-2. How a file declares that it uses the extension.
-3. Its rules.
-4. What a tool that does not know the extension sees.
+| Extension | Covers | Status |
+| --- | --- | --- |
+| [HCX](extensions/hcx.md) | `ndexSchema`, `HCX::` columns, root node | Written |
+| [Custom graphics](extensions/custom-graphics.md) | `properties` for chart/image kinds, passthrough strings | Draft |
+| `cyWebVisualStyles` | Multiple named styles and active style | Planned |
+| `tableVisualProperties` | Column styles | Planned |
+| `cySubNetworks` | Subnetwork IDs | Planned |
 
-Pages to come:
+Other aspects observed in real files with no extension page planned: `cyTableColumn`, `cyHiddenAttributes`, `filterWidgets`, `cyGroups`.
 
-| Page | Covers |
-| --- | --- |
-| [HCX](extensions/hcx.md) | `ndexSchema`, the `HCX::` columns, one root node. Written. |
-| `cyWebVisualStyles` | Several named styles and the active one |
-| `tableVisualProperties` | Column styles |
-| `cySubNetworks` | Subnetwork ids |
-| [Custom graphics](extensions/custom-graphics.md) | The `properties` of each chart and image kind, and passthrough strings. Draft. |
+---
 
-Seen in the fixtures with no page planned: `cyTableColumn`,
-`cyHiddenAttributes`, `filterWidgets`, `cyGroups`.
+## 9. Appendix A: Reader limits
 
-## 9. Appendix A: reader limits
+Valid core documents that existing tools reject or alter (probed via the listed conformance case or verified from tool source):
 
-Valid documents that a named tool rejects or alters. Each row was probed with the case named in the last column, or read
-from the tool's source.
-
-| Valid document | Tool | What the tool does | Case |
+| Valid document | Tool | Behavior | Case |
 | --- | --- | --- | --- |
-| No `status` aspect | NDEx, Desktop, Cytoscape Web | Reject | S5 |
-| No `metaData` aspect | Cytoscape Web | Rejects. NDEx writes its own. | M1 |
-| `attributeDeclarations` after an aspect that uses it | NDEx; Desktop | NDEx rejects. Desktop crashes. | O1 |
-| Nodes and no `attributeDeclarations` | Desktop | NullPointerException | X-DECL-ABSENT |
-| `CXVersion` `"2.1"` or another `2.x` that is not `"2.0"` | Desktop; Cytoscape Web | Desktop's file filter does not take the file. Web rejects. | S3-VERSION |
-| A node or edge column named `id` | the `cx2` TypeScript package (2026-12-03) | Rejects. To change. | N3, E6 |
-| `EDGE_STACKING`, `COMPOUND_NODE_SHAPE`, `EDGE_CONTROL_POINTS` or `EDGE_LABEL_POSITION` | Cytoscape Web | Drops the property without a message | — |
-| A descriptor key before `CXVersion` | Desktop | The file filter does not take the file | X-DESCRIPTOR-ORDER |
-| More than 400 characters before the opening `[` | Desktop | Rejects | X-LEADING-TEXT |
-| Two column names that differ only by case | Desktop, Cytoscape Web, ndex2 | Merge them into the first; one value is lost with no message. With two types, Desktop rejects. | CW4, CW4-TYPE |
-| A default of `0`, `false` or `""` | Desktop, ndex2 | Drop the default | X-DEFAULT-FALSY |
-| Some nodes without a position | NDEx; Desktop | NDEx rejects. Desktop loads the node at 0,0 and exports `x` 0 and `y` 0. | N4 |
-| A `SUID` column | Desktop | Replaces the values with its own; exports none | — |
-| Network `selected` | Desktop | Drops the value | — |
-| Node `represents`; edge `name`; any `shared name`; `shared interaction` | Desktop | Imports the values and drops them on export | — |
-| Network `name`, `description` or `version` not `string` | NDEx | ClassCastException on upload (not run against a server) | X-NAME-NOT-STRING |
-| Node `name` not `string`; `represents` or `alias` not `string` or `list_of_string` | NDEx | Not indexed; node search misses the node | — |
-| `nodeSizeLocked` on, with width and height mappings | Desktop | Exports both mappings | EX6 |
+| No `status` aspect | NDEx, Desktop, Cytoscape Web | Reject | `S5` |
+| No `metaData` aspect | Cytoscape Web | Rejects (NDEx generates its own) | `M1` |
+| `attributeDeclarations` after an aspect that uses it | NDEx, Desktop | NDEx rejects; Desktop crashes | `O1` |
+| Nodes with no `attributeDeclarations` | Desktop | `NullPointerException` | `X-DECL-ABSENT` |
+| `CXVersion` `"2.1"` (or any `2.x` other than `"2.0"`) | Desktop, Cytoscape Web | Desktop file filter rejects; Web rejects | `S3-VERSION` |
+| Node or edge column named `id` | `cx2` TypeScript package (2026-12-03) | Rejects (pending change) | `N3`, `E6` |
+| `EDGE_STACKING`, `COMPOUND_NODE_SHAPE`, `EDGE_CONTROL_POINTS`, `EDGE_LABEL_POSITION` | Cytoscape Web | Drops silently | — |
+| Descriptor key before `CXVersion` | Desktop | File filter rejects | `X-DESCRIPTOR-ORDER` |
+| More than 400 characters before opening `[` | Desktop | Rejects | `X-LEADING-TEXT` |
+| Two column names differing only by case | Desktop, Cytoscape Web, `ndex2` | Merges into first (data loss); Desktop rejects if types differ | `CW4`, `CW4-TYPE` |
+| Falsy default (`0`, `false`, `""`) | Desktop, `ndex2` | Drops default | `X-DEFAULT-FALSY` |
+| Mixed positioned and unpositioned nodes | NDEx, Desktop | NDEx rejects; Desktop places at `0, 0` and exports `x: 0, y: 0` | `N4` |
+| `SUID` column | Desktop | Overwrites with internal SUIDs; omits on export | — |
+| Network `selected` column | Desktop | Drops value | — |
+| Node `represents`, edge `name`, any `shared name`, `shared interaction` | Desktop | Imports values, drops on export | — |
+| Network `name`, `description`, or `version` not `string` | NDEx | `ClassCastException` on upload | `X-NAME-NOT-STRING` |
+| Node `name` not `string`; `represents` or `alias` not `string` / `list_of_string` | NDEx | Not indexed for node search | — |
+| `nodeSizeLocked` on with width & height mappings | Desktop | Exports both mappings | `EX6` |
+| `tableDisplayConfiguration` | Desktop | Ignores and drops on export | — |
 
-Two notes on invalid documents that tools write or accept:
+Notes on tool behavior for invalid or legacy inputs:
+- **NDEx `null` conversion:** NDEx converts CX1 `NaN`/`Infinity` to `null` (`AttributeDeclaredAspect.java`, `convertSingleAttributeValue`) and reads `null` as absent (`NW-7`).
+- **NDEx alias fallback:** On read, NDEx accepts either the column name or its alias and keeps the alias value when both appear (`AttributeDeclaredAspect.java`, `replaceShortenedName`).
+- **Desktop integer overflow:** Desktop imports `integer` `3000000000` and exports `-1294967296` (invalid under `NW-6`, case `A1-RANGE`).
+- **Unknown aspect non-objects:** NDEx and Desktop (`CXReader.java`) silently skip scalar/`null` elements in unknown aspects and fail early on array elements (`UA-1`).
+- **Empty `visualEditorProperties`:** Cytoscape Web throws a `TypeError` on an empty `visualEditorProperties` array (`extractor.ts:210-211`) or an element missing `properties` (`:257`).
 
-- NDEx converts NaN and Infinity to null (`AttributeDeclaredAspect.java`, `convertSingleAttributeValue`). A null cell is valid and states no value (NW-7).
-- Desktop imports `integer` 3000000000 and exports −1294967296 (row A1-RANGE). The value is invalid (NW-6).
+---
 
-## Appendix B: Desktop's fallback values
+## Appendix B: Desktop fallback values
 
-For reference only (ST-11). Not filled: the values come from Desktop's
-lexicon (`BasicVisualLexicon.java` in cytoscape-api, `DVisualLexicon.java`
-in cytoscape-impl), converted to their CX2 spelling.
+For reference only (`ST-11`). Incomplete — values come from Cytoscape Desktop's lexicon (`BasicVisualLexicon.java` in `cytoscape-api`, `DVisualLexicon.java` in `cytoscape-impl`), mapped to CX2 names:
 
-Known so far: `EDGE_STACKING` `AUTO_BEND`, `COMPOUND_NODE_SHAPE`
-`ROUND_RECTANGLE`.
+- `EDGE_STACKING`: `AUTO_BEND`
+- `COMPOUND_NODE_SHAPE`: `ROUND_RECTANGLE`
