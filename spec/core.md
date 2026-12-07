@@ -566,7 +566,7 @@ This section specifies how a CX2 network and style are encoded as JSON. [`core.s
 **FL-6 — Schema compliance and unique JSON keys:**
 - Every object MUST match its table below and [`core.schema.json`](core.schema.json).
 - No JSON object MAY repeat a key.
-- Keys compare by code point after escapes are decoded: `"id"` and `"id"` are the same key. Validators MUST detect repeats from the text, not the parsed value.
+- Keys compare by code point after escapes are decoded: a key spelled with the `\u` escape for 0069 then `d` is the same key as `"id"`. Validators MUST detect repeats from the text, not the parsed value.
 - Key order is not significant for validity. A round trip need not keep key order.
 - Each `pattern` in the schema is an ECMA-262 regular expression (JSON Schema 2020-12, section 6.4): `$` matches only at the end of the string, so `"2.0\n"` does not match `^2\.[0-9]+$`.
 - Places where arbitrary keys ARE permitted:
@@ -588,7 +588,7 @@ This section specifies how a CX2 network and style are encoded as JSON. [`core.s
 **FL-8 — Character encoding:**
 - A document MUST be encoded as UTF-8 with no byte order mark (RFC 8259, section 8.1).
 - The bytes MUST be well-formed UTF-8 (Unicode, table 3-7): overlong forms and encoded surrogates (`ED A0 80`) are invalid. UTF-16 and UTF-32 are invalid.
-- A `\u` escape MUST NOT yield a lone surrogate: `"\uD800"` is invalid; `"😀"` is one character. `"A"` and `"A"` are the same string.
+- A `\u` escape MUST NOT yield a lone surrogate: `"\uD800"` is invalid; the escape pair for D83D then DE00 is one character (U+1F600). The escape for 0041 and the literal `A` are the same character.
 - Validators MUST inspect raw bytes to check this rule, and MUST check the first three bytes for a byte order mark before decoding.
 
 **FL-9 — Numbers:**
