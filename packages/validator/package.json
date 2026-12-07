@@ -1,0 +1,22 @@
+{
+  "name": "cx2-validator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Example CX2 validator built from spec/ in this repo. TypeScript, no runtime dependencies.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "bin": {
+    "cx2-validate": "./bin/cx2-validate.ts"
+  },
+  "scripts": {
+    "test": "node scripts/gen-schema.mjs --check && node --test 'test/*.test.ts'",
+    "schema": "node scripts/gen-schema.mjs",
+    "validate": "node bin/cx2-validate.ts"
+  }
+}

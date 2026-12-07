@@ -25,6 +25,7 @@ Unofficial draft specification (`0.1.0-draft`) of the **CX2 network file format*
 | `conformance/probes/` | 8 unspec'd extension probes (no expected result) |
 | `evidence/` | Cytoscape Desktop test runs and fixtures cited by the appendices |
 | `tools/` | Test runner (`ajv` only) verifying all manifests against the spec |
+| `packages/validator/` | Example validator in TypeScript: every rule, no runtime dependencies, passes all 233 cases |
 | `VERSION` | Specification version (distinct from a document's `CXVersion`) |
 
 ---
@@ -42,7 +43,7 @@ Check a single file:
 node tools/run.mjs <file.cx2>
 ```
 
-`tools/` is a test harness for verifying the manifests, not a reference implementation — `spec/core.md` and `spec/core.schema.json` are authoritative.
+`tools/` is a test harness for verifying the manifests, not a reference implementation. For an example implementation see [`packages/validator/`](packages/validator/) — `spec/core.md` and `spec/core.schema.json` are authoritative.
 
 ---
 
