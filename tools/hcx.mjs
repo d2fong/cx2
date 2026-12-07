@@ -53,11 +53,12 @@ export function checkHcx(doc) {
   }
 
   // A node's value: by name, by alias, then the declared default.
+  // A null cell is no value (NW-7), so it falls through to the default.
   const value = (node, name) => {
     const v = node.v ?? {}
-    if (name in v) return v[name]
+    if (v[name] != null) return v[name]
     const alias = nodeColumns[name]?.a
-    if (alias !== undefined && alias in v) return v[alias]
+    if (alias !== undefined && v[alias] != null) return v[alias]
     return nodeColumns[name]?.v
   }
 

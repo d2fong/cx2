@@ -28,6 +28,14 @@
       ]
     },
     {
+      "file": "cases/valid-null-cell-default.cx2",
+      "expect": "valid",
+      "targets": [
+        "HCX-5",
+        "HCX-7"
+      ]
+    },
+    {
       "file": "cases/valid-host-and-node-uuid.cx2",
       "expect": "valid",
       "targets": [
