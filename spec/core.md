@@ -30,6 +30,8 @@ This specification defines the **CX2 core format** for a single network.
 | Document | One CX2 file. |
 | Valid / Invalid | Meets every rule in sections 2–5, or breaks at least one. |
 | Exporter / Importer | Software that writes or reads a CX2 document. |
+| Model | What a document means, independent of its JSON spelling (section 6, "The import model"). |
+| Round trip | Import a document, export it, import the output (`EX-5`). |
 | Streamable | A separate one-pass profile (section 7, [`streamable.md`](streamable.md)). |
 | Extension | A named convention layered on core CX2 (section 8), validated independently. |
 
@@ -734,6 +736,64 @@ Non-normative file conventions:
 
 **EX-2 — Importer acceptance:**
 - An importer MUST accept every valid document and MUST NOT reject a valid document as invalid.
+- A missing `status` or `metaData` aspect, a `CXVersion` other than `"2.0"`, aspect order and key order are not grounds to refuse a valid document.
+- An importer that cannot hold some valid content MUST still accept the document and MUST report each part it did not keep (`EX-3`).
+- Appendix A lists tools that refuse valid documents. Each such refusal breaks this rule; the appendix records behaviour, it does not permit it.
+
+### The import model
+
+An importer reads a document into the model below. The model names what a document means; an importer MAY store it in any form. "Keep" in `EX-3` to `EX-5` means the model part survives into the importer's output.
+
+| Part | Holds |
+| --- | --- |
+| Version | The `CXVersion` string. |
+| Columns | Per table (network, node, edge): full column name, type, and for node and edge columns the default if declared. Aliases are spelling, not model. |
+| Other declarations | Every key of the `attributeDeclarations` element other than `nodes`, `edges` and `networkAttributes`, with its value (`FL-6`). |
+| Nodes | `id`; `x`, `y`, `z` when present; one cell per column that holds a non-`null` value. |
+| Edges | `id`, `s`, `t`; one cell per column that holds a non-`null` value. |
+| Network row | One cell per network column that holds a non-`null` value. |
+| Style | Group defaults; node and edge mappings (property, `type`, `attribute`, `definition.type` if present, map entries); node and edge bypasses by element `id`; the `visualEditorProperties` `properties` object. |
+| Unknown aspects | Per aspect name, its elements in document order, each a JSON value (`UA-1`). |
+
+Not in the model: `metaData`, `status`, `hasFragments`, aspect order, key order, alias choice, whitespace, the spelling of numbers (`FL-9`), and `null` against an absent key (`NW-7`).
+
+**EX-3 — What an importer keeps:**
+- An importer MUST keep every model part above, with these exceptions:
+  - It MAY drop the view settings of `ST-12` (`NETWORK_CENTER_X_LOCATION`, `NETWORK_CENTER_Y_LOCATION`, `NETWORK_SCALE_FACTOR`, `tableDisplayConfiguration`).
+  - It MAY drop a part it cannot hold, and MUST then report each dropped part (`EX-2`). A silent drop breaks this rule.
+- An importer MUST keep a style value that an editor switch overrides (`ST-12`), and every visual property value whose type is "any (not read)".
+- An importer SHOULD keep node and edge order.
+
+**EX-4 — Absent values and defaults on import:**
+- A `null` cell and an absent key are the same: the element has no value in that column (`NW-7`). An importer MUST NOT store `0`, `false`, `""` or any other value for it.
+- The resolved value of a cell is its value when present, else the column default when declared, else no value (`NW-11`).
+- An importer MUST NOT treat a falsy default (`0`, `false`, `""`) as no default.
+- An importer SHOULD keep a default as a column default rather than copy it into each element.
+- An absent editor switch resolves to its default in the `ST-12` table.
+
+**EX-5 — Round-trip invariants:**
+- Let `M` be the model an importer reads from a valid document `D`, `D'` the document its exporter writes from `M`, and `M'` the model read from `D'`.
+- `D'` MUST be valid (`EX-1`).
+- `M'` MUST equal `M` part by part, compared as below:
+
+| Part | Equal when |
+| --- | --- |
+| Version | Same string. |
+| Columns | Same names and types per table; same default, or both without one. |
+| Nodes, edges | Same set of `id`s; per `id`, same `s` and `t`, same coordinates, same resolved value in every column. |
+| Network row | Same value in every column. |
+| Values | JSON value equality: numbers by value (`FL-9`, `-0` equals `0`), objects by key set and value, arrays element by element in order. |
+| Style | Same defaults per group; same mappings per property, with `CONTINUOUS` ranges in order and `DISCRETE` entries compared as a set keyed by `v`; same bypasses per element `id`; same `properties`, an absent switch equal to its default. |
+| Unknown aspects | Same aspect names; per name, the same elements in the same order. |
+| Other declarations | Same keys and values. |
+
+- Parts an importer dropped under `EX-3` and reported are left out of the comparison.
+- A round trip need not keep: key order, aspect order, number spelling, alias choice, `null` against absent, `metaData`, `status`, `hasFragments`.
+
+**Importer conformance run:**
+- Inputs: every case whose core result is `valid`, in every manifest (`conformance/core`, `streamable`, `extensions/hcx`, `extensions/custom-graphics`, `real`).
+- Per case: the importer under test reads the case and its exporter writes `D'`. The run fails the case when the importer refuses it (`EX-2`), when `D'` is invalid (`EX-1`), or when the model read from `D'` differs from the model read from the case (`EX-5`).
+- The run reads both models with its own reader, so an importer is tested through its exported text, in any language.
 
 Importer policy on invalid or edge-case inputs is implementation-defined. Recommendations:
 
@@ -785,11 +845,11 @@ Other aspects observed in real files with no extension page planned: `cyTableCol
 
 ## 9. Appendix A: Reader limits
 
-Valid core documents that existing tools reject or alter (probed via the listed conformance case or verified from tool source):
+Valid core documents that existing tools reject or alter (probed via the listed conformance case or verified from tool source). A tool that rejects a row's document breaks `EX-2`. A tool that drops or changes a model part without reporting it breaks `EX-3` or `EX-5`. The table records behaviour; it does not permit it.
 
 | Valid document | Tool | Behavior | Case |
 | --- | --- | --- | --- |
-| No `status` aspect | NDEx, Desktop, Cytoscape Web | Reject | `S5` |
+| No `status` aspect | NDEx, Desktop, Cytoscape Web; `cx2` TypeScript package (2026-12-07) | Reject | `S5` |
 | No `metaData` aspect | Cytoscape Web | Rejects (NDEx generates its own) | `M1` |
 | `attributeDeclarations` after an aspect that uses it | NDEx, Desktop | NDEx rejects; Desktop crashes | `O1` |
 | Nodes with no `attributeDeclarations` | Desktop | `NullPointerException` | `X-DECL-ABSENT` |

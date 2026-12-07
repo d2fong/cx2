@@ -26,7 +26,7 @@ Unofficial draft specification (`0.1.0-draft`) of the **CX2 network file format*
   - `real/`: 5 real-world tool exports (NDEx, Cytoscape Web, Desktop, HCX)
   - `probes/`: 8 unspec'd extension probes (no expected result)
 - `evidence/`: Cytoscape Desktop test runs and fixtures cited by the appendices
-- `tools/`: test runner (`ajv` only) that checks every manifest against the spec
+- `tools/`: test runner (`ajv` only) that checks every manifest against the spec, and the importer conformance run (`import-run.mjs`)
 - `packages/`
   - `validator/`: example validator in TypeScript: every rule, no runtime dependencies, passes all 233 cases
 - `VERSION`: specification version (distinct from a document's `CXVersion`)
@@ -60,6 +60,16 @@ node tools/run.mjs <file.cx2>
 - `expect: "valid"` — validator MUST report no broken core rules.
 - `expect: "invalid"` — validator MUST report the document invalid.
 - Matching specific `rules` IDs is optional.
+
+---
+
+## Implementing an importer
+
+1. Read [`spec/core.md`](spec/core.md) section 6: `EX-2` to `EX-5` and the import model.
+2. Build a command that imports a CX2 file and exports it again: `<cmd> <in.cx2> <out.cx2>`, exit `0` on success.
+3. Run `node tools/import-run.mjs --command '<cmd> {in} {out}'`.
+
+The run takes every case whose core result is `valid`, from every manifest. A case fails when the importer refuses it (`EX-2`), when the export is invalid (`EX-1`), or when the export's model differs from the case's (`EX-5`). `tools/model.mjs` reads both models. The run cannot see drop reports, so a case with a reported drop (`EX-3`) fails; list those yourself. `npm test` runs it with the reference round trip in `tools/roundtrip.mjs`, plus self-checks that the model comparison catches each loss `EX-3` and `EX-4` forbid.
 
 ---
 
