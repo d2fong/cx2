@@ -9,24 +9,27 @@ Unofficial draft specification (`0.1.0-draft`) of the **CX2 network file format*
 
 ## Repository layout
 
-| Path | Contents |
-| --- | --- |
-| `spec/core.md` | Normative core format rules (`NW-*`, `ST-*`, `FL-*`, `UA-1`, `EX-*`) |
-| `spec/core.schema.json` | Normative JSON Schema (2020-12) for document structure |
-| `spec/core-decisions.md` | Non-normative design decisions, departures from published page, and open questions |
-| `spec/streamable.md` | Streamable one-pass profile (`SD-1` to `SD-7`) |
-| `spec/extensions/hcx.md` | HCX hierarchy extension (`HCX-1` to `HCX-8`) |
-| `spec/extensions/custom-graphics.md` | Custom graphics extension (`CG-1` to `CG-5`) |
-| `conformance/core/` | 140 core test cases + `manifest.json` |
-| `conformance/streamable/` | 33 streamable test cases + `manifest.json` |
-| `conformance/extensions/hcx/` | 20 HCX test cases + `manifest.json` |
-| `conformance/extensions/custom-graphics/` | 40 custom graphics test cases + `manifest.json` |
-| `conformance/real/` | 5 real-world tool exports (NDEx, Cytoscape Web, Desktop, HCX) |
-| `conformance/probes/` | 8 unspec'd extension probes (no expected result) |
-| `evidence/` | Cytoscape Desktop test runs and fixtures cited by the appendices |
-| `tools/` | Test runner (`ajv` only) verifying all manifests against the spec |
-| `packages/validator/` | Example validator in TypeScript: every rule, no runtime dependencies, passes all 233 cases |
-| `VERSION` | Specification version (distinct from a document's `CXVersion`) |
+- `spec/`: the normative rules
+  - `core.md`: core format rules (`NW-*`, `ST-*`, `FL-*`, `UA-1`, `EX-*`)
+  - `core.schema.json`: JSON Schema (2020-12) for document structure
+  - `core-decisions.md`: non-normative design decisions, departures from the published page, and open questions
+  - `streamable.md`: streamable one-pass profile (`SD-1` to `SD-7`)
+  - `extensions/`
+    - `hcx.md`: HCX hierarchy extension (`HCX-1` to `HCX-8`)
+    - `custom-graphics.md`: custom graphics extension (`CG-1` to `CG-5`)
+- `conformance/`: test cases, each folder with a `manifest.json`
+  - `core/`: 140 core cases
+  - `streamable/`: 33 streamable cases
+  - `extensions/`
+    - `hcx/`: 20 HCX cases
+    - `custom-graphics/`: 40 custom graphics cases
+  - `real/`: 5 real-world tool exports (NDEx, Cytoscape Web, Desktop, HCX)
+  - `probes/`: 8 unspec'd extension probes (no expected result)
+- `evidence/`: Cytoscape Desktop test runs and fixtures cited by the appendices
+- `tools/`: test runner (`ajv` only) that checks every manifest against the spec
+- `packages/`
+  - `validator/`: example validator in TypeScript: every rule, no runtime dependencies, passes all 233 cases
+- `VERSION`: specification version (distinct from a document's `CXVersion`)
 
 ---
 
