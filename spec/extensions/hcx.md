@@ -19,13 +19,15 @@ HCX represents a **hierarchy network** in which each node stands for a group of 
 **HCX-1 — Extension trigger:**
 - A document is an HCX document if and only if its network attribute `ndexSchema` is the string `"hierarchy_v0.1"`.
 - No rule in this specification applies to any other document.
+- `ndexSchema` is read from the first element of the first `networkAttributes` entry.
 - **Validator advice:** SHOULD report stray `HCX::` column names in a non-HCX document as an informational note (not an error).
+- The note is not a validity result: one diagnostic with severity `info` per `HCX::` column declared in the network, node or edge table, and the HCX result stays `not-hcx`.
 
 ---
 
 ## 3. Rules
 
-Breaking a rule below makes a document **invalid HCX**; core CX2 validity is evaluated and reported separately. All columns are matched by **declared name** (not alias), and a node's value is its `v` entry or its column default.
+Breaking a rule below makes a document **invalid HCX**; core CX2 validity is evaluated and reported separately (the `hcx` result, [`core.md`](../core.md) section 8 "Reporting an extension result"). A validator that implements HCX runs these rules on every document; `HCX-1` decides whether they apply. All columns are matched by **declared name** (not alias), and a node's value is its `v` entry or its column default.
 
 ### Network attributes
 
@@ -40,6 +42,7 @@ Breaking a rule below makes a document **invalid HCX**; core CX2 validity is eva
 - `HCX::modelFileCount` MUST be present, declared `integer` or `long`, and have a value of `2` or more.
 - Exporters MUST write an integer.
 - **Importer advice:** SHOULD accept a digits-only string (e.g., `"2"`) with a warning; the document remains invalid HCX.
+- The importer advice changes no validator result: a validator reports a string value as an `HCX-2` error.
 
 **HCX-3 — Interaction network link:**
 - `HCX::interactionNetworkUUID` MUST be present on the network and declared `string`.
@@ -56,6 +59,7 @@ Breaking a rule below makes a document **invalid HCX**; core CX2 validity is eva
 - When present on a node, it MUST be a `boolean`:
   - MUST NOT be `true` on any non-root node.
   - MUST NOT be `false` on the root node.
+- With no single root (`HCX-4` broken), `true` breaks this rule only on a node with an incoming edge, and `false` is not checked.
 - **Exporter advice:** SHOULD write `HCX::isRoot` on every node.
 
 ### Node columns
@@ -73,10 +77,12 @@ Breaking a rule below makes a document **invalid HCX**; core CX2 validity is eva
 **HCX-7 — Member columns required:**
 - Node declarations MUST include `HCX::members` or `HCX::memberNames` (or both).
 - Every node MUST have a value in each declared member column (`[]` is a valid value).
+- A `null` member value is no value (`NW-7`), so it breaks this rule unless the column default supplies one.
 - When a node has both columns, readers use `HCX::members`.
 
 **HCX-8 — Unique members per node:**
 - Within any single node, `HCX::members` MUST NOT repeat an ID and `HCX::memberNames` MUST NOT repeat a name.
+- A validator reports one diagnostic per node and column, at the first repeat.
 
 ---
 
@@ -127,6 +133,19 @@ Cytoscape Web does not read these items (HiView is retired). In core they remain
 | `H-Q6` | Define `HCX::interactionNetworkHost` and HiView aspects? | Host: yes (optional). HiView aspects: no (retired). |
 | `H-Q7` | Must a hierarchy have a member column? | Yes, with a value on every node (`HCX-7`). |
 | — | Reference reader | Cytoscape Web alone. |
+
+### Readings from the cw/cx2 validator (2026-12-07)
+
+cw/cx2 decisions D-231 and D-232 chose these readings where the page was open. They are now stated in the rules above. Not yet reviewed by the spec owner.
+
+| # | Question | Reading |
+| --- | --- | --- |
+| `H-R1` | How is the HCX result reported, and does HCX run without being asked? | Its own `hcx` result (`valid`, `invalid`, `not-hcx`), apart from core; runs on every document ([`core.md`](../core.md) section 8). |
+| `H-R2` | Severity of the stray-name note; which `networkAttributes` element holds `ndexSchema`? | `info`, one per declared `HCX::` column (`HCX-1`); the first element of the first entry. |
+| `H-R3` | Does the digits-only string advice change a validator result? | No: still an `HCX-2` error. |
+| `H-R4` | `HCX::isRoot` when there is no single root? | `true` is an error only on a node with an incoming edge; `false` is not checked (`HCX-5`). |
+| `H-R5` | Is a `null` member value a value? | No; it resolves to the column default, as any `null` cell (`HCX-7`, `NW-7`). |
+| `H-R6` | How many reports for a repeating member list? | One per node and column, at the first repeat (`HCX-8`). |
 
 ### Real files checked & unverified items
 

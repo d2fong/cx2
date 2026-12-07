@@ -602,7 +602,9 @@ export const SPEC_RULES = [
     text: [
       '- A document is an HCX document if and only if its network attribute `ndexSchema` is the string `"hierarchy_v0.1"`.',
       '- No rule in this specification applies to any other document.',
+      '- `ndexSchema` is read from the first element of the first `networkAttributes` entry.',
       '- **Validator advice:** SHOULD report stray `HCX::` column names in a non-HCX document as an informational note (not an error).',
+      '- The note is not a validity result: one diagnostic with severity `info` per `HCX::` column declared in the network, node or edge table, and the HCX result stays `not-hcx`.',
     ],
   },
   {
@@ -614,6 +616,7 @@ export const SPEC_RULES = [
       '- `HCX::modelFileCount` MUST be present, declared `integer` or `long`, and have a value of `2` or more.',
       '- Exporters MUST write an integer.',
       '- **Importer advice:** SHOULD accept a digits-only string (e.g., `"2"`) with a warning; the document remains invalid HCX.',
+      '- The importer advice changes no validator result: a validator reports a string value as an `HCX-2` error.',
     ],
   },
   {
@@ -646,6 +649,7 @@ export const SPEC_RULES = [
       '- When present on a node, it MUST be a `boolean`:',
       '  - MUST NOT be `true` on any non-root node.',
       '  - MUST NOT be `false` on the root node.',
+      '- With no single root (`HCX-4` broken), `true` breaks this rule only on a node with an incoming edge, and `false` is not checked.',
       '- **Exporter advice:** SHOULD write `HCX::isRoot` on every node.',
     ],
   },
@@ -664,6 +668,7 @@ export const SPEC_RULES = [
     text: [
       '- Node declarations MUST include `HCX::members` or `HCX::memberNames` (or both).',
       '- Every node MUST have a value in each declared member column (`[]` is a valid value).',
+      '- A `null` member value is no value (`NW-7`), so it breaks this rule unless the column default supplies one.',
       '- When a node has both columns, readers use `HCX::members`.',
     ],
   },
@@ -674,6 +679,7 @@ export const SPEC_RULES = [
     level: 'MUST',
     text: [
       '- Within any single node, `HCX::members` MUST NOT repeat an ID and `HCX::memberNames` MUST NOT repeat a name.',
+      '- A validator reports one diagnostic per node and column, at the first repeat.',
     ],
   },
   {
@@ -687,6 +693,7 @@ export const SPEC_RULES = [
       '- Gradients use `"type": "chart"` (matching Desktop\'s format).',
       '- Java class names such as `org.cytoscape.cg.model.SVGCustomGraphics` and `org.cytoscape.cg.model.BitmapCustomGraphics` are invalid.',
       '- `{ "type": "none", "name": "none", "properties": {} }` is invalid; exporters MUST NOT write it (omit the property instead).',
+      '- A value that breaks this rule gets no `CG-2` to `CG-5` check: its `properties` have no known meaning.',
       '- **Importer advice:** Readers encountering an unknown `name` SHOULD preserve it unchanged on export rather than dropping it.',
     ],
   },
@@ -698,6 +705,7 @@ export const SPEC_RULES = [
     text: [
       '- Every `image` value MUST satisfy the `properties` schema below:',
       '- `id` MUST be an integer (strings such as `"7"` are invalid).',
+      '- The `url` form in the table (`http://`, `https://`, `data:`) is its meaning, not a check: any non-empty string satisfies this rule.',
       '- **Exporter advice:** SHOULD NOT put a `url` containing a comma (such as a `data:` URI) in a default, bypass, or discrete value — Desktop splits on commas. Use a passthrough column for `data:` URIs.',
     ],
   },
@@ -710,7 +718,10 @@ export const SPEC_RULES = [
       '- When present, each key in the table below MUST match its listed type. Unlisted keys are valid.',
       '- Colours MUST use `#RRGGBB`; numbers MUST be finite (strings like `"0.4"` or `"true"` are invalid).',
       '- Exporters MUST use the exact casing below (Cytoscape Web matches keys case-sensitively).',
+      '- The hex digits of a `#RRGGBB` colour may be upper or lower case.',
+      '- A listed key present with the wrong type breaks this rule only, including a key `CG-4` or `CG-5` requires.',
       '- A `cy_dataColumns` entry referencing an undeclared node column is valid (the chart has no value for it); validators SHOULD report it.',
+      '- The report is a `CG-3` diagnostic with severity `warning`; it leaves the result `valid`.',
     ],
   },
   {
@@ -723,6 +734,7 @@ export const SPEC_RULES = [
       '- Neither list MAY be empty.',
       '- `cy_values` does not satisfy this rule in place of `cy_dataColumns`.',
       '- The lengths of `cy_dataColumns` and `cy_colors` are not required to match.',
+      '- This rule fires on an absent key or `[]`. A present key that is not a list breaks `CG-3` only.',
     ],
   },
   {
@@ -734,6 +746,7 @@ export const SPEC_RULES = [
       '- Every gradient (`LinearGradient`, `RadialGradient`) MUST include both `cy_gradientFractions` and `cy_gradientColors`:',
       '  - Both arrays MUST have the same length, with at least **two** stops.',
       '  - Every fraction MUST lie between `0` and `1` inclusive, in strictly ascending order.',
+      '- This rule fires on an absent key, unequal lengths, fewer than two stops, a fraction outside `0` to `1`, or fractions out of order. A present key that is not a list breaks `CG-3` only.',
     ],
   },
 ] as const satisfies readonly SpecRule[]

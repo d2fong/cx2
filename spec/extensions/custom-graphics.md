@@ -23,6 +23,11 @@ This extension has no document-level declaration — it applies to every `NODE_C
 - `visualProperties` → `nodeMapping` (`DISCRETE` map `vp` values)
 - `nodeBypasses` → element `v`
 
+A custom graphics value is a JSON object at one of these three places. No other place holds one:
+- A `PASSTHROUGH` mapping holds no value. Its column strings follow "Passthrough columns (informative)" below, and no `CG-` rule checks them.
+- A `CONTINUOUS` mapping of `NODE_CUSTOMGRAPHICS_<i>` is not read by this extension.
+- A document with no value gets the custom graphics result `none` ([`core.md`](../core.md) section 8 "Reporting an extension result").
+
 **CG-1 — Graphic names and types:**
 - Every custom graphics value MUST use a `name` from the table below with its matching `type` (case-sensitive). Any other `name` is invalid.
 
@@ -42,13 +47,14 @@ This extension has no document-level declaration — it applies to every `NODE_C
 - Gradients use `"type": "chart"` (matching Desktop's format).
 - Java class names such as `org.cytoscape.cg.model.SVGCustomGraphics` and `org.cytoscape.cg.model.BitmapCustomGraphics` are invalid.
 - `{ "type": "none", "name": "none", "properties": {} }` is invalid; exporters MUST NOT write it (omit the property instead).
+- A value that breaks this rule gets no `CG-2` to `CG-5` check: its `properties` have no known meaning.
 - **Importer advice:** Readers encountering an unknown `name` SHOULD preserve it unchanged on export rather than dropping it.
 
 ---
 
 ## 3. Rules
 
-Breaking a rule below makes the value **invalid custom graphics**; core CX2 validity is evaluated and reported separately.
+Breaking a rule below makes the value **invalid custom graphics**; core CX2 validity is evaluated and reported separately (the `customGraphics` result, [`core.md`](../core.md) section 8 "Reporting an extension result"). The result is `invalid` when any value breaks a rule here or `CG-1`.
 
 ### Images
 
@@ -62,6 +68,7 @@ Breaking a rule below makes the value **invalid custom graphics**; core CX2 vali
 | `tag` | no | `string` | Label (e.g., `bitmap image` or `vector image`). Exporters SHOULD write it. |
 
 - `id` MUST be an integer (strings such as `"7"` are invalid).
+- The `url` form in the table (`http://`, `https://`, `data:`) is its meaning, not a check: any non-empty string satisfies this rule.
 - **Exporter advice:** SHOULD NOT put a `url` containing a comma (such as a `data:` URI) in a default, bypass, or discrete value — Desktop splits on commas. Use a passthrough column for `data:` URIs.
 
 ### Charts and gradients
@@ -70,6 +77,8 @@ Breaking a rule below makes the value **invalid custom graphics**; core CX2 vali
 - When present, each key in the table below MUST match its listed type. Unlisted keys are valid.
 - Colours MUST use `#RRGGBB`; numbers MUST be finite (strings like `"0.4"` or `"true"` are invalid).
 - Exporters MUST use the exact casing below (Cytoscape Web matches keys case-sensitively).
+- The hex digits of a `#RRGGBB` colour may be upper or lower case.
+- A listed key present with the wrong type breaks this rule only, including a key `CG-4` or `CG-5` requires.
 
 | Key | Type | Applies to | Meaning | Desktop default |
 | --- | --- | --- | --- | --- |
@@ -100,17 +109,20 @@ Breaking a rule below makes the value **invalid custom graphics**; core CX2 vali
 | `cy_radius` | `number` | radial gradient | Radius | `1` |
 
 - A `cy_dataColumns` entry referencing an undeclared node column is valid (the chart has no value for it); validators SHOULD report it.
+- The report is a `CG-3` diagnostic with severity `warning`; it leaves the result `valid`.
 
 **CG-4 — Required chart keys:**
 - Every chart (all 6 chart kinds; not gradients) MUST include both `cy_dataColumns` and `cy_colors`.
 - Neither list MAY be empty.
 - `cy_values` does not satisfy this rule in place of `cy_dataColumns`.
 - The lengths of `cy_dataColumns` and `cy_colors` are not required to match.
+- This rule fires on an absent key or `[]`. A present key that is not a list breaks `CG-3` only.
 
 **CG-5 — Required gradient keys:**
 - Every gradient (`LinearGradient`, `RadialGradient`) MUST include both `cy_gradientFractions` and `cy_gradientColors`:
   - Both arrays MUST have the same length, with at least **two** stops.
   - Every fraction MUST lie between `0` and `1` inclusive, in strictly ascending order.
+- This rule fires on an absent key, unequal lengths, fewer than two stops, a fraction outside `0` to `1`, or fractions out of order. A present key that is not a list breaks `CG-3` only.
 
 ### Passthrough columns (informative)
 
@@ -188,5 +200,6 @@ Run 2026-12-03 via CyREST (`cx-support` 2.8.4):
 
 - **Out of scope:** `enhancedGraphics` syntax (`piechart: attributelist="a,b"`), rendering details (scales, margins, palettes), and `NODE_CUSTOMGRAPHICS_SIZE_<i>` / `NODE_CUSTOMGRAPHICS_POSITION_<i>` (defined in core).
 - **Decisions (2026-12-03):** `C-Q1` (unreadable/ignored values are invalid), `C-Q2` (`type: "none"` invalid), `C-Q3` (`url` and `id` required; `tag` optional), `C-Q4` (wrong type or enum invalid), `C-Q5` (`CG-1` name list fixed), `C-Q6` (comma URLs valid in core, exporter SHOULD NOT write them outside passthrough), `C-Q7` (`CG-4` requires `cy_dataColumns` and `cy_colors` on all 6 charts).
+- **Readings from the cw/cx2 validator (2026-12-07, cw/cx2 decisions D-231 and D-233; not yet reviewed by the spec owner):** `C-R1` (own `customGraphics` result, `none` with no value; [`core.md`](../core.md) section 8), `C-R2` (`PASSTHROUGH` holds no value; `CONTINUOUS` is not read; section 2), `C-R3` (a `CG-1` failure stops the other checks on that value), `C-R4` (`url` form not checked; `CG-2`), `C-R5` (a wrong type is `CG-3` only; `CG-4` and `CG-5` fire on absent, empty, length, stop count, range and order), `C-R6` (the undeclared data column report is a `CG-3` warning), `C-R7` (colour hex digits in either case).
 - **Real files checked:** `gal-filtered-chart.cx2`, `images.valid.cx2`, and `svg-passthrough.valid.cx2` all pass; none of the other 53 fixtures or 8 NDEx networks contain custom graphics.
 - **Not verified:** Desktop image import was tested across 28 files (`evidence/desktop-image-import/`); chart/gradient rules and Cytoscape Web behavior were read from source, not executed; `cy_center` schema, `ColorUtil.parseColor` extensions, `ColorScheme.java` palette names, and UI-authored chart keys were not probed.

@@ -59,7 +59,7 @@ Severity follows from the bullet a document breaks, on every page (core, streama
 | --- | --- | --- |
 | `error` | The document breaks a MUST or MUST NOT bullet. | Invalid for that page's result. |
 | `warning` | A bullet asks validators to report a condition that breaks no MUST (`streamable.md` `SD-1`: `status.error` text with `success: true`; `custom-graphics.md`: an undeclared data column). | None. |
-| `info` | A note that breaks nothing (`hcx.md` `HCX-1`: a near-miss `ndexSchema` name). | None. |
+| `info` | A note that breaks nothing (`hcx.md` `HCX-1`: an `HCX::` column declared in a document that is not HCX). | None. |
 
 - A rule with no MUST bullet (`ST-9`, `ST-11`, `HCX-1`) never yields `error`.
 - In a rule that has both, only its MUST bullets yield `error`. Its SHOULD bullets are exporter advice; validators do not report them.
@@ -884,6 +884,23 @@ In the core, `metaData` and `status` are optional (except `FL-7`, which rejects 
 ## 8. Extensions
 
 An extension defines rules for content the core does not interpret. Breaking an extension rule does not make a document invalid CX2.
+
+### Reporting an extension result
+
+A validator reports each extension it implements as its own result, beside the core result:
+
+| Extension | Result field | Values |
+| --- | --- | --- |
+| HCX | `hcx` | `valid`, `invalid`, `not-hcx` (no HCX rule applies, `HCX-1`) |
+| Custom graphics | `customGraphics` | `valid`, `invalid`, `none` (the document holds no custom graphics value) |
+
+- A validator that implements an extension runs it on every document. No option turns it on: the extension's own trigger (`HCX-1`, `custom-graphics.md` section 2) decides whether it applies.
+- The extension result is `invalid` when a diagnostic of that extension has severity `error`, and `valid` otherwise.
+- Extension diagnostics sit in the same list as core diagnostics. Their rule prefix (`HCX-`, `CG-`) names the extension.
+- An extension `error` leaves the core result unchanged. A caller that reads only the core result does not see extension errors.
+- The core result never changes an extension result. An extension runs on an invalid CX2 document too; its result then describes only the parts it could read.
+- When the text is not JSON (`FL-1`) or its top level is not an array, every extension result is its not-applicable value (`not-hcx`, `none`).
+- The conformance manifests use these values: `expect` in `conformance/extensions/hcx/` and `conformance/extensions/custom-graphics/`, and the `hcx` and `customGraphics` keys in `conformance/real/`.
 
 Each extension specification has four parts:
 1. Purpose
