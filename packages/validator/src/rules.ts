@@ -108,6 +108,7 @@ export const SPEC_RULES = [
     text: [
       '- A `null` table cell or network attribute means "no value" (equivalent to omitting the key; resolves to the column\'s default if one is declared under `NW-11`).',
       '- `null` MUST NOT be used for:',
+      '  - a column declaration (`"score": null` in `attributeDeclarations`)',
       '  - a declared default value',
       '  - a list element',
       '  - a visual property value',
@@ -192,7 +193,7 @@ export const SPEC_RULES = [
     title: 'Allowed property names',
     level: 'MUST',
     text: [
-      '- Visual property names MUST appear in the table below; any unrecognized property name is invalid.',
+      '- Visual property names MUST appear in the table below; any unrecognized property name is invalid. The empty name `""` is unrecognized.',
     ],
   },
   {
@@ -320,7 +321,9 @@ export const SPEC_RULES = [
     text: [
       '- A document MUST be a non-empty JSON array.',
       '- Its first element MUST be the descriptor object containing `CXVersion`.',
-      '- `NaN`, `Infinity` and `-Infinity` tokens are not JSON (RFC 8259, section 6); a document holding one breaks this rule.',
+      '- Bytes that decode under `FL-8` but are not one RFC 8259 JSON text break this rule. That covers an empty file, a syntax error, trailing content after the value, comments, trailing commas, single-quoted strings, and the `NaN`, `Infinity` and `-Infinity` tokens (RFC 8259, section 6).',
+      '- Whitespace (space, tab, line feed, carriage return) MAY surround the value, in any amount.',
+      '- A validator reports text that is not JSON as one `FL-1` error at path `""`. It checks no other rule of sections 2–5 on that document, since no value exists. `FL-8` is checked first, on the bytes.',
       "- **Exporter advice:** SHOULD write `CXVersion` as the descriptor's first key (see Appendix A).",
     ],
   },
@@ -368,7 +371,7 @@ export const SPEC_RULES = [
     text: [
       '- Every object MUST match its table below and [`core.schema.json`](core.schema.json).',
       '- No JSON object MAY repeat a key.',
-      '- Keys compare by code point after escapes are decoded: `"id"` and `"\\u0069d"` are the same key. Validators MUST detect repeats from the text, not the parsed value.',
+      '- Keys compare by code point after escapes are decoded: a key spelled with the `\\u` escape for 0069 then `d` is the same key as `"id"`. Validators MUST detect repeats from the text, not the parsed value.',
       '- Key order is not significant for validity. A round trip need not keep key order.',
       '- Each `pattern` in the schema is an ECMA-262 regular expression (JSON Schema 2020-12, section 6.4): `$` matches only at the end of the string, so `"2.0\\n"` does not match `^2\\.[0-9]+$`.',
       '- A validator in another language MUST give the ECMA-262 result. Python `re` and `java.util.regex` let `$` match before a final `\\n`: anchor with `\\Z` (Python) or `\\z` (Java), or reject a final newline in code.',
@@ -394,7 +397,7 @@ export const SPEC_RULES = [
     text: [
       '- A document MUST be encoded as UTF-8 with no byte order mark (RFC 8259, section 8.1).',
       '- The bytes MUST be well-formed UTF-8 (Unicode, table 3-7): overlong forms and encoded surrogates (`ED A0 80`) are invalid. UTF-16 and UTF-32 are invalid.',
-      '- A `\\u` escape MUST NOT yield a lone surrogate: `"\\uD800"` is invalid; `"\\uD83D\\uDE00"` is one character. `"\\u0041"` and `"A"` are the same string.',
+      '- A `\\u` escape MUST NOT yield a lone surrogate: `"\\uD800"` is invalid; the escape pair for D83D then DE00 is one character (U+1F600). The escape for 0041 and the literal `A` are the same character.',
       '- Validators MUST inspect raw bytes to check this rule, and MUST check the first three bytes for a byte order mark before decoding.',
     ],
   },

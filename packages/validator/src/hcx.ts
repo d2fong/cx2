@@ -2,7 +2,8 @@
 // spec/extensions/hcx.md section 3, "Rules". The rules apply only to a
 // document whose network attribute `ndexSchema` is "hierarchy_v0.1" (HCX-1).
 // Columns match by declared name; a node's value is its `v` entry, under the
-// column's alias when it has one, or else the column default.
+// column's alias when it has one, or else the column default. A `null` entry
+// takes the column default (NW-7).
 
 import type { SpecDiagnostic, SpecRuleId } from './rules.ts'
 
@@ -75,11 +76,17 @@ function nodeColumn(table: Json, name: string): NodeColumn | undefined {
   }
 }
 
-/** The node's value of `column`: its `v` entry, else the default. */
+/**
+ * The node's value of `column`: its `v` entry, else the default. A `null`
+ * entry is no value and takes the default too (NW-7).
+ */
 function valueOf(node: Json, column: NodeColumn): unknown {
   const values = node['v']
-  if (isObject(values) && column.key in values) return values[column.key]
-  return column.fallback
+  const value =
+    isObject(values) && Object.hasOwn(values, column.key)
+      ? values[column.key]
+      : undefined
+  return value === undefined || value === null ? column.fallback : value
 }
 
 /**
