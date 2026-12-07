@@ -17,7 +17,7 @@ Unofficial draft specification (`0.1.0-draft`) of the **CX2 network file format*
   - `extensions/`
     - `hcx.md`: HCX hierarchy extension (`HCX-1` to `HCX-8`)
     - `custom-graphics.md`: custom graphics extension (`CG-1` to `CG-5`)
-- `conformance/`: test cases, each folder with a `manifest.json`
+- `conformance/`: test cases; every folder except `probes/` has a `manifest.json`
   - `core/`: 140 core cases
   - `streamable/`: 33 streamable cases
   - `extensions/`
