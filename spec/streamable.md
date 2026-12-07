@@ -46,9 +46,10 @@ A document is streamable if and only if it meets every rule below **and** meets 
 | Key | Required | Type | Meaning |
 | --- | --- | --- | --- |
 | `success` | yes | `true` | Indicates the writer finished the document |
-| `error` | no | `string` | Diagnostic message (treated as a warning when `success` is `true`) |
+| `error` | no | `string` | Diagnostic message from the writer |
 
 - A writer that fails part-way ends with `"success": false` and an `error`; that document is invalid (`FL-7`).
+- A non-empty `error` with `"success": true` does not affect streamability. Validators report it as an `SD-1` diagnostic with severity `warning` ([`core.md`](core.md) section 1 "Diagnostics"). An empty `error` yields nothing.
 
 **SD-2 — Metadata placement:**
 - The document MUST contain one or two `metaData` entries:
@@ -64,12 +65,14 @@ A document is streamable if and only if it meets every rule below **and** meets 
 | `name` | yes | non-empty `string` | Aspect name |
 | `elementCount` | no | integer, `0` or more | Count of elements in that aspect |
 
+- SD-3 applies to the first two `metaData` entries. A third entry breaks `SD-2`; its elements are not checked and state no counts.
 - When both pre- and post-metadata name the same aspect, the post-metadata entry replaces the pre-metadata entry.
 - Additional keys (such as CX1-era `version`, `idCounter`, `propertyCounter`, `consistencyGroup`) are valid.
 - An aspect does not require a `metaData` entry; readers count what they read.
 
 **SD-4 — Accurate element counts:**
 - Every `elementCount` MUST equal the actual number of elements the document holds for that aspect (`0` if the aspect is absent).
+- The actual number sums the arrays of every entry with that aspect name. A repeated aspect also breaks `SD-6`; the count still covers every entry.
 - `metaData` is derived data: exporters MUST recount on every write.
 - A `metaData` element without `elementCount` states no count and cannot violate this rule.
 
@@ -77,6 +80,10 @@ A document is streamable if and only if it meets every rule below **and** meets 
 
 **SD-5 — Declarations before use:**
 - `attributeDeclarations` MUST precede `networkAttributes`, `nodes`, and `edges` whenever those aspects use declared columns.
+- An aspect uses declared columns when one of its elements has a key that names a declared column of its table:
+  - `networkAttributes`: a key of the element names a column declared under `networkAttributes`.
+  - `nodes`, `edges`: a key of the element's `v` names a column declared under that aspect, or that column's alias `a`.
+- A key that names no declared column does not count; core rules cover it. A document without `attributeDeclarations` cannot break this rule.
 - No other ordering is required (`edges` MAY precede `nodes`; bypasses MAY precede their target elements).
 - **Exporter advice:** SHOULD write aspects in standard order: descriptor, `metaData`, `attributeDeclarations`, `networkAttributes`, `nodes`, `edges`, `visualProperties`, `nodeBypasses`, `edgeBypasses`, `visualEditorProperties`, other aspects, `status`.
 
@@ -152,6 +159,15 @@ Sources: `CXReader.java:163-302` (`ndex-object-model` 2.5.7 & 3.0.6), `CX2Networ
 | `S-Q4` | Is a single `metaData` between data aspects streamable? | Yes (`SD-2`); exporters SHOULD place it after the descriptor. |
 | `S-Q5` | Do fragments stay out of core? | Yes (`FL-3`). |
 | `S-Q6` | Must every node have a position when one does? | Yes for `x` and `y` in streamable (`SD-7`); per-node in core (`NW-13`). |
+
+### Decisions (2026-12-07, D-230, not yet reviewed)
+
+| # | Question | Ruling |
+| --- | --- | --- |
+| `S-Q7` | Is a non-empty `status.error` with `success: true` a warning or nothing? | A warning; streamability is unaffected (`SD-1`). Matches `CX2NetworkLoader.java:369-370`. |
+| `S-Q8` | Are a third `metaData` entry's elements checked? | No; the third entry breaks `SD-2` only (`SD-3`). |
+| `S-Q9` | What is the actual count when an aspect repeats? | The sum over every entry with that name (`SD-4`). |
+| `S-Q10` | When does an aspect use declared columns? | When an element key names a declared column or alias (`SD-5`). |
 
 ### Real files checked & unverified items
 
