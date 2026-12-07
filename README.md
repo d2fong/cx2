@@ -18,6 +18,7 @@ Unofficial draft specification (`0.1.0-draft`) of the **CX2 network file format*
     - `hcx.md`: HCX hierarchy extension (`HCX-1` to `HCX-8`)
     - `custom-graphics.md`: custom graphics extension (`CG-1` to `CG-5`)
 - `conformance/`: test cases; every folder except `probes/` has a `manifest.json`
+  - `manifest.schema.json`: JSON Schema (2020-12) every `manifest.json` matches
   - `core/`: 140 core cases
   - `streamable/`: 33 streamable cases
   - `extensions/`
@@ -26,7 +27,7 @@ Unofficial draft specification (`0.1.0-draft`) of the **CX2 network file format*
   - `real/`: 5 real-world tool exports (NDEx, Cytoscape Web, Desktop, HCX)
   - `probes/`: 8 unspec'd extension probes (no expected result)
 - `evidence/`: Cytoscape Desktop test runs and fixtures cited by the appendices
-- `tools/`: test runner (`ajv` only) that checks every manifest against the spec, and the importer conformance run (`import-run.mjs`)
+- `tools/`: test runner (`ajv` only) that checks every manifest against `manifest.schema.json` and the spec, and the importer conformance run (`import-run.mjs`)
 - `packages/`
   - `validator/`: example validator in TypeScript: every rule, no runtime dependencies, passes all 233 cases
 - `VERSION`: specification version (distinct from a document's `CXVersion`)
@@ -59,7 +60,58 @@ node tools/run.mjs <file.cx2>
 **Conformance criteria:**
 - `expect: "valid"` — validator MUST report no broken core rules.
 - `expect: "invalid"` — validator MUST report the document invalid.
-- Matching specific `rules` IDs is optional.
+- Matching specific `rules` IDs is optional. A validator that reports rule IDs compares them as [Conformance manifests](#conformance-manifests) states.
+
+---
+
+## Conformance manifests
+
+Every `manifest.json` matches [`conformance/manifest.schema.json`](conformance/manifest.schema.json). `npm test` checks each one against it, and checks that a spec page defines every rule ID a manifest names.
+
+**Manifest keys:**
+
+| Key | Value |
+| --- | --- |
+| `spec` | The specification version the cases were written for. |
+| `page` | The specification page whose result `expect` holds: `core`, `streamable`, `hcx`, `custom-graphics` or `real`. |
+| `ruleMatch` | How to read a rule list: `complete` or `any` (below). |
+| `note` | Free text. Not normative. |
+| `cases` | The cases, each an object with a `file` path relative to the manifest's folder. |
+
+**`expect` values, per page:**
+
+| `page` | Folder | Rules | `expect` values | Other case keys |
+| --- | --- | --- | --- | --- |
+| `core` | `conformance/core/` | `NW-*`, `ST-*`, `FL-*`, `UA-1` | `valid`, `invalid` | — |
+| `streamable` | `conformance/streamable/` | `SD-*` | `streamable`, `not-streamable` | `core`: the core result, `valid` or `invalid` |
+| `hcx` | `conformance/extensions/hcx/` | `HCX-*` | `valid`, `invalid`, `not-hcx` (no HCX rule applies) | — |
+| `custom-graphics` | `conformance/extensions/custom-graphics/` | `CG-*` | `valid`, `invalid`, `none` (no custom graphics value) | — |
+| `real` | `conformance/real/` | every page | no `expect`: one key per page | `source`, `core`, `hcx`, `hcxRules`, `customGraphics`, `streamable`, `streamableRules` |
+
+- `expect` is the result of the manifest's page only. Every `hcx` and `custom-graphics` case is valid core CX2. A `streamable` case states its core result in `core`.
+- A `streamable` path that starts with `../core/cases` reuses a core case.
+- In `real`, an absent key is the page's passing or not-applicable result: `hcx` absent is `not-hcx`, `customGraphics` absent is `none`, `streamable` absent is `streamable`.
+- `conformance/probes/` has no manifest and no expected result.
+
+**`rules` and `targets`:**
+
+Every case with an `expect` has exactly one of the two lists. Both hold rule IDs of the manifest's page.
+
+| Key | On a case whose `expect` is | Holds |
+| --- | --- | --- |
+| `rules` | `invalid`, `not-streamable` | Rules the file breaks. |
+| `targets` | `valid`, `streamable`, `not-hcx`, `none` | Rules the file is written to pass: it sits at a boundary of each, or holds the content the rule reads. The file passes every other rule of the page too. |
+
+`ruleMatch` states whether `rules` is complete:
+
+| `ruleMatch` | Pages | Meaning of `rules` |
+| --- | --- | --- |
+| `complete` | `streamable`, `hcx`, `custom-graphics`, `real` | Every rule of the page the file breaks, and no other. A validator that reports rule IDs MUST report exactly this set for the page. |
+| `any` | `core` | The file breaks at least one listed rule and may break others. A validator that reports rule IDs MUST report at least one listed rule. |
+
+Core is `any` because one defect can break two core rules: a node without `id` breaks `NW-1` and fails the schema (`FL-6`). `hcxRules` and `streamableRules` in `real` are complete.
+
+A validator that reports rule IDs MUST NOT report a rule a case lists in `targets`.
 
 ---
 

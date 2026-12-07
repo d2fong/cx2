@@ -1,5 +1,7 @@
 {
   "spec": "0.1.0-draft",
+  "page": "real",
+  "ruleMatch": "complete",
   "note": "Files written by real tools. core is the core result. hcx is the HCX result (absent: not HCX). customGraphics is the custom graphics result (absent: no custom graphics value). streamable is absent when the file is streamable.",
   "cases": [
     {

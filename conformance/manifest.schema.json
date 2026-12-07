@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "manifest.schema.json",
+  "title": "CX2 conformance manifest",
+  "description": "Format of every conformance/**/manifest.json. README.md, section 'Conformance manifests', states what each key means.",
+  "type": "object",
+  "required": ["spec", "page", "ruleMatch", "cases"],
+  "additionalProperties": false,
+  "properties": {
+    "spec": {
+      "description": "The specification version the cases were written for (the VERSION file).",
+      "type": "string",
+      "minLength": 1
+    },
+    "page": {
+      "description": "The specification page whose result 'expect' holds.",
+      "enum": ["core", "streamable", "hcx", "custom-graphics", "real"]
+    },
+    "ruleMatch": {
+      "description": "How a rule list reads. 'complete': every rule of this page the file breaks, and no other. 'any': the file breaks at least one listed rule; it may break others.",
+      "enum": ["complete", "any"]
+    },
+    "note": { "type": "string" },
+    "cases": { "type": "array", "minItems": 1 }
+  },
+  "allOf": [
+    {
+      "if": { "required": ["page"], "properties": { "page": { "const": "core" } } },
+      "then": {
+        "properties": {
+          "ruleMatch": { "const": "any" },
+          "cases": { "items": { "$ref": "#/$defs/coreCase" } }
+        }
+      }
+    },
+    {
+      "if": { "required": ["page"], "properties": { "page": { "const": "streamable" } } },
+      "then": {
+        "properties": {
+          "ruleMatch": { "const": "complete" },
+          "cases": { "items": { "$ref": "#/$defs/streamableCase" } }
+        }
+      }
+    },
+    {
+      "if": { "required": ["page"], "properties": { "page": { "const": "hcx" } } },
+      "then": {
+        "properties": {
+          "ruleMatch": { "const": "complete" },
+          "cases": { "items": { "$ref": "#/$defs/hcxCase" } }
+        }
+      }
+    },
+    {
+      "if": { "required": ["page"], "properties": { "page": { "const": "custom-graphics" } } },
+      "then": {
+        "properties": {
+          "ruleMatch": { "const": "complete" },
+          "cases": { "items": { "$ref": "#/$defs/customGraphicsCase" } }
+        }
+      }
+    },
+    {
+      "if": { "required": ["page"], "properties": { "page": { "const": "real" } } },
+      "then": {
+        "properties": {
+          "ruleMatch": { "const": "complete" },
+          "cases": { "items": { "$ref": "#/$defs/realCase" } }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "file": {
+      "description": "Path of the case, relative to the manifest's folder. Read it as raw bytes.",
+      "type": "string",
+      "pattern": "^[^\\\\]+\\.cx2$"
+    },
+    "coreResult": { "enum": ["valid", "invalid"] },
+    "coreRules": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^(NW|ST|FL|UA|EX)-[1-9][0-9]*$" }
+    },
+    "streamableRules": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^SD-[1-9][0-9]*$" }
+    },
+    "hcxRules": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^HCX-[1-9][0-9]*$" }
+    },
+    "customGraphicsRules": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^CG-[1-9][0-9]*$" }
+    },
+    "coreCase": {
+      "type": "object",
+      "required": ["file", "expect"],
+      "additionalProperties": false,
+      "properties": {
+        "file": { "$ref": "#/$defs/file" },
+        "expect": { "enum": ["valid", "invalid"] },
+        "rules": { "$ref": "#/$defs/coreRules" },
+        "targets": { "$ref": "#/$defs/coreRules" },
+        "note": { "type": "string" }
+      },
+      "oneOf": [
+        {
+          "properties": { "expect": { "enum": ["valid"] } },
+          "required": ["targets"],
+          "not": { "required": ["rules"] }
+        },
+        {
+          "properties": { "expect": { "enum": ["invalid"] } },
+          "required": ["rules"],
+          "not": { "required": ["targets"] }
+        }
+      ]
+    },
+    "streamableCase": {
+      "type": "object",
+      "required": ["file", "core", "expect"],
+      "additionalProperties": false,
+      "properties": {
+        "file": { "$ref": "#/$defs/file" },
+        "core": { "$ref": "#/$defs/coreResult" },
+        "expect": { "enum": ["streamable", "not-streamable"] },
+        "rules": { "$ref": "#/$defs/streamableRules" },
+        "targets": { "$ref": "#/$defs/streamableRules" },
+        "note": { "type": "string" }
+      },
+      "oneOf": [
+        {
+          "properties": { "expect": { "enum": ["streamable"] } },
+          "required": ["targets"],
+          "not": { "required": ["rules"] }
+        },
+        {
+          "properties": { "expect": { "enum": ["not-streamable"] } },
+          "required": ["rules"],
+          "not": { "required": ["targets"] }
+        }
+      ]
+    },
+    "hcxCase": {
+      "type": "object",
+      "required": ["file", "expect"],
+      "additionalProperties": false,
+      "properties": {
+        "file": { "$ref": "#/$defs/file" },
+        "expect": { "enum": ["valid", "invalid", "not-hcx"] },
+        "rules": { "$ref": "#/$defs/hcxRules" },
+        "targets": { "$ref": "#/$defs/hcxRules" },
+        "note": { "type": "string" }
+      },
+      "oneOf": [
+        {
+          "properties": { "expect": { "enum": ["valid", "not-hcx"] } },
+          "required": ["targets"],
+          "not": { "required": ["rules"] }
+        },
+        {
+          "properties": { "expect": { "enum": ["invalid"] } },
+          "required": ["rules"],
+          "not": { "required": ["targets"] }
+        }
+      ]
+    },
+    "customGraphicsCase": {
+      "type": "object",
+      "required": ["file", "expect"],
+      "additionalProperties": false,
+      "properties": {
+        "file": { "$ref": "#/$defs/file" },
+        "expect": { "enum": ["valid", "invalid", "none"] },
+        "rules": { "$ref": "#/$defs/customGraphicsRules" },
+        "targets": { "$ref": "#/$defs/customGraphicsRules" },
+        "note": { "type": "string" }
+      },
+      "oneOf": [
+        {
+          "properties": { "expect": { "enum": ["valid", "none"] } },
+          "required": ["targets"],
+          "not": { "required": ["rules"] }
+        },
+        {
+          "properties": { "expect": { "enum": ["invalid"] } },
+          "required": ["rules"],
+          "not": { "required": ["targets"] }
+        }
+      ]
+    },
+    "realCase": {
+      "description": "A file written by a real tool. It has one result per page and no 'expect'. An absent key is the page's result for a file the page does not apply to or that passes: hcx absent is not-hcx, customGraphics absent is none, streamable absent is streamable.",
+      "type": "object",
+      "required": ["file", "source", "core"],
+      "additionalProperties": false,
+      "properties": {
+        "file": { "$ref": "#/$defs/file" },
+        "source": { "type": "string", "minLength": 1 },
+        "core": { "$ref": "#/$defs/coreResult" },
+        "hcx": { "enum": ["valid", "invalid"] },
+        "hcxRules": { "$ref": "#/$defs/hcxRules" },
+        "customGraphics": { "enum": ["valid", "invalid"] },
+        "streamable": { "enum": ["not-streamable"] },
+        "streamableRules": { "$ref": "#/$defs/streamableRules" },
+        "note": { "type": "string" }
+      },
+      "dependentRequired": {
+        "hcxRules": ["hcx"],
+        "streamable": ["streamableRules"],
+        "streamableRules": ["streamable"]
+      }
+    }
+  }
+}

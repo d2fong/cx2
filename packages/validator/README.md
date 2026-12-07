@@ -42,7 +42,7 @@ result.customGraphics  // 'valid' | 'invalid' | 'none'
 | `src/custom-graphics.ts` | CG-1 to CG-5 |
 | `src/rules.ts` | `SPEC_RULES`: id, page, section, title and text of every rule |
 | `scripts/gen-schema.mjs` | Writes `src/schema.gen.ts` from `spec/core.schema.json`; `--check` fails when stale |
-| `test/conformance.test.ts` | Every manifest case, compared with its `expect` and `rules` |
+| `test/conformance.test.ts` | Every manifest case, compared with its `expect`, `rules` and `targets`, as the manifest's `ruleMatch` reads them |
 | `bin/cx2-validate.ts` | CLI. Exit 0 valid, 1 invalid, 2 bad usage |
 
 ## Design

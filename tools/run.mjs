@@ -6,6 +6,7 @@
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
+import Ajv from 'ajv/dist/2020.js'
 import { checkCore } from './core.mjs'
 import { checkHcx } from './hcx.mjs'
 import { checkCustomGraphics } from './custom-graphics.mjs'
@@ -57,6 +58,34 @@ let total = 0
 const failures = []
 const load = (dir) => JSON.parse(readFileSync(join(root, dir, 'manifest.json'), 'utf8'))
 const read = (dir, file) => readFileSync(join(root, dir, file))
+
+// Manifest format: every manifest matches conformance/manifest.schema.json,
+// and every rule id it names is defined in a spec page.
+const validateManifest = new Ajv({ allErrors: true, strict: false }).compile(
+  JSON.parse(readFileSync(join(root, 'manifest.schema.json'), 'utf8')),
+)
+const specDir = join(root, '..', 'spec')
+const defined = new Set(
+  ['core.md', 'streamable.md', 'extensions/hcx.md', 'extensions/custom-graphics.md'].flatMap((page) =>
+    [...readFileSync(join(specDir, page), 'utf8').matchAll(/^\*\*([A-Z]+-[0-9]+) — /gm)].map((m) => m[1]),
+  ),
+)
+const ruleKeys = ['rules', 'targets', 'hcxRules', 'streamableRules']
+for (const dir of ['core', 'streamable', 'extensions/hcx', 'extensions/custom-graphics', 'real']) {
+  const manifest = load(dir)
+  if (!validateManifest(manifest)) {
+    for (const e of validateManifest.errors) failures.push(`${dir}/manifest.json${e.instancePath}: ${e.message}`)
+    continue
+  }
+  const seen = new Set()
+  for (const c of manifest.cases) {
+    if (seen.has(c.file)) failures.push(`${dir}/manifest.json: ${c.file} is listed twice`)
+    seen.add(c.file)
+    for (const id of ruleKeys.flatMap((key) => c[key] ?? [])) {
+      if (!defined.has(id)) failures.push(`${dir}/manifest.json: ${c.file} names ${id}, which no spec page defines`)
+    }
+  }
+}
 
 // Core cases: expect is the core result. Rule ids are not compared: a schema
 // failure carries no rule id.
@@ -124,5 +153,5 @@ for (const c of load('real').cases) {
 }
 
 for (const f of failures) console.log(`FAIL ${f}`)
-console.log(`${total} cases, ${total - failures.length} match`)
+console.log(`${total} cases, ${failures.length} failures; 5 manifests checked against manifest.schema.json`)
 process.exit(failures.length === 0 ? 0 : 1)

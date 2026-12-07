@@ -1,5 +1,8 @@
 {
   "spec": "0.1.0-draft",
+  "page": "core",
+  "ruleMatch": "any",
+  "note": "expect is the core result. rules names at least one core rule an invalid file breaks. targets names the core rules a valid file is written to pass.",
   "cases": [
     {
       "file": "cases/S1.cx2",
@@ -31,11 +34,17 @@
     },
     {
       "file": "cases/X-DESCRIPTOR-ORDER.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "FL-1"
+      ]
     },
     {
       "file": "cases/X-LEADING-TEXT.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "FL-1"
+      ]
     },
     {
       "file": "cases/S4.cx2",
@@ -67,7 +76,10 @@
     },
     {
       "file": "cases/S5.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "FL-7"
+      ]
     },
     {
       "file": "cases/ER8.cx2",
@@ -78,11 +90,18 @@
     },
     {
       "file": "cases/S6.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "FL-3",
+        "FL-7"
+      ]
     },
     {
       "file": "cases/O2.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "FL-3"
+      ]
     },
     {
       "file": "cases/S7.cx2",
@@ -93,27 +112,49 @@
     },
     {
       "file": "cases/O1.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "FL-3"
+      ]
     },
     {
       "file": "cases/OA2.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "UA-1"
+      ]
     },
     {
       "file": "cases/M1.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "FL-6"
+      ],
+      "note": "No metaData aspect. Core section 7 makes metaData optional and has no rule id; the schema requires no aspect."
     },
     {
       "file": "cases/M2.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "FL-6"
+      ],
+      "note": "A metaData count names an absent aspect. FL-6 leaves a metaData element unchecked in the core; SD-4 checks it."
     },
     {
       "file": "cases/M2-ZERO.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "FL-6"
+      ],
+      "note": "FL-6 leaves a metaData element unchecked in the core; SD-4 checks the count."
     },
     {
       "file": "cases/X-ELEMENT-COUNT.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "FL-6"
+      ],
+      "note": "FL-6 leaves a metaData element unchecked in the core; SD-4 checks the count."
     },
     {
       "file": "cases/IM1.cx2",
@@ -180,11 +221,17 @@
     },
     {
       "file": "cases/X-DECL-ABSENT.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "NW-4"
+      ]
     },
     {
       "file": "cases/X-DECL-EMPTY.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "NW-4"
+      ]
     },
     {
       "file": "cases/CW2.cx2",
@@ -202,11 +249,17 @@
     },
     {
       "file": "cases/CW4.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "NW-8"
+      ]
     },
     {
       "file": "cases/CW4-TYPE.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "NW-8"
+      ]
     },
     {
       "file": "cases/IM2.cx2",
@@ -259,7 +312,10 @@
     },
     {
       "file": "cases/X-DEFAULT-FALSY.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "NW-11"
+      ]
     },
     {
       "file": "cases/AI6.cx2",
@@ -284,11 +340,17 @@
     },
     {
       "file": "cases/IM4.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "NW-7"
+      ]
     },
     {
       "file": "cases/IM4-NETWORK.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "NW-7"
+      ]
     },
     {
       "file": "cases/X-NET-ATTR-COUNT.cx2",
@@ -348,15 +410,24 @@
     },
     {
       "file": "cases/N3.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "NW-14"
+      ]
     },
     {
       "file": "cases/N4.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "NW-13"
+      ]
     },
     {
       "file": "cases/N5.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "NW-13"
+      ]
     },
     {
       "file": "cases/IM6.cx2",
@@ -402,7 +473,10 @@
     },
     {
       "file": "cases/E6.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "NW-14"
+      ]
     },
     {
       "file": "cases/B1.cx2",
@@ -623,23 +697,38 @@
     },
     {
       "file": "cases/MN4.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "ST-8"
+      ]
     },
     {
       "file": "cases/MI1.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "ST-9"
+      ]
     },
     {
       "file": "cases/MI2.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "ST-9"
+      ]
     },
     {
       "file": "cases/MI3.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "ST-9"
+      ]
     },
     {
       "file": "cases/MI4.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "ST-9"
+      ]
     },
     {
       "file": "cases/VP1.cx2",
@@ -783,7 +872,11 @@
     },
     {
       "file": "cases/ALIAS-USED.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "NW-9",
+        "NW-10"
+      ]
     },
     {
       "file": "cases/NW-10-NAME.cx2",
@@ -801,7 +894,11 @@
     },
     {
       "file": "cases/DECL-OTHER-ASPECT.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "NW-4",
+        "FL-6"
+      ]
     },
     {
       "file": "cases/DECL-OTHER-NOT-OBJECT.cx2",
@@ -812,7 +909,10 @@
     },
     {
       "file": "cases/UTF8-NON-ASCII.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "FL-8"
+      ]
     },
     {
       "file": "cases/FL-8-BOM.cx2",
@@ -872,11 +972,17 @@
     },
     {
       "file": "cases/UA-1-DIFFERENT-KEYS.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "UA-1"
+      ]
     },
     {
       "file": "cases/UA-1-EMPTY.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "UA-1"
+      ]
     },
     {
       "file": "cases/NW-11-NUMERIC-STRING.cx2",
@@ -887,11 +993,19 @@
     },
     {
       "file": "cases/NW-6-WHOLE-DECIMAL.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "NW-6",
+        "FL-9"
+      ]
     },
     {
       "file": "cases/NW-1-WHOLE-DECIMAL.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "NW-1",
+        "FL-9"
+      ]
     },
     {
       "file": "cases/NW-1-NEGATIVE-ZERO.cx2",
@@ -923,11 +1037,17 @@
     },
     {
       "file": "cases/UTF8-SURROGATE-PAIR.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "FL-8"
+      ]
     },
     {
       "file": "cases/FL-10-DEPTH-64.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "FL-10"
+      ]
     },
     {
       "file": "cases/FL-10-DEPTH-65.cx2",

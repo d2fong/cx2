@@ -1,59 +1,105 @@
 {
   "spec": "0.1.0-draft",
-  "extension": "custom-graphics",
-  "note": "Every case is valid core CX2. expect is the custom graphics result. none means the document has no custom graphics value.",
+  "page": "custom-graphics",
+  "ruleMatch": "complete",
+  "note": "Every case is valid core CX2. expect is the custom graphics result. none means the document has no custom graphics value. rules lists every CG rule the file breaks. targets names the CG rules a valid or none file is written to pass.",
   "cases": [
     {
       "file": "cases/valid-pie.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "CG-1",
+        "CG-4"
+      ]
     },
     {
       "file": "cases/valid-ring.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "CG-1",
+        "CG-4"
+      ]
     },
     {
       "file": "cases/valid-bar-every-key.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "CG-3"
+      ]
     },
     {
       "file": "cases/valid-linear-gradient.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "CG-1",
+        "CG-5"
+      ]
     },
     {
       "file": "cases/valid-radial-gradient.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "CG-1",
+        "CG-5"
+      ]
     },
     {
       "file": "cases/valid-image.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "CG-1",
+        "CG-2"
+      ]
     },
     {
       "file": "cases/valid-image-no-tag.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "CG-2"
+      ]
     },
     {
       "file": "cases/valid-svg-image.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "CG-1"
+      ]
     },
     {
       "file": "cases/valid-unknown-key.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "CG-3"
+      ]
     },
     {
       "file": "cases/valid-undeclared-column.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "CG-3"
+      ]
     },
     {
       "file": "cases/valid-bypass-and-discrete.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "CG-1",
+        "CG-3"
+      ]
     },
     {
       "file": "cases/none-no-custom-graphics.cx2",
-      "expect": "none"
+      "expect": "none",
+      "targets": [
+        "CG-1"
+      ]
     },
     {
       "file": "cases/none-passthrough-only.cx2",
-      "expect": "none"
+      "expect": "none",
+      "targets": [
+        "CG-1"
+      ]
     },
     {
       "file": "cases/CG-1-unlisted-name.cx2",

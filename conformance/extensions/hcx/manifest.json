@@ -1,31 +1,52 @@
 {
   "spec": "0.1.0-draft",
-  "extension": "hcx",
-  "note": "Every case is valid core CX2. expect is the HCX result. not-hcx means no HCX rule applies.",
+  "page": "hcx",
+  "ruleMatch": "complete",
+  "note": "Every case is valid core CX2. expect is the HCX result. not-hcx means no HCX rule applies. rules lists every HCX rule the file breaks. targets names the HCX rules a valid or not-hcx file is written to pass.",
   "cases": [
     {
       "file": "cases/valid-minimal.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "HCX-2",
+        "HCX-4"
+      ]
     },
     {
       "file": "cases/valid-with-isRoot.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "HCX-5"
+      ]
     },
     {
       "file": "cases/valid-both-member-columns.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "HCX-6",
+        "HCX-7"
+      ]
     },
     {
       "file": "cases/valid-host-and-node-uuid.cx2",
-      "expect": "valid"
+      "expect": "valid",
+      "targets": [
+        "HCX-3"
+      ]
     },
     {
       "file": "cases/not-hcx-other-schema.cx2",
-      "expect": "not-hcx"
+      "expect": "not-hcx",
+      "targets": [
+        "HCX-1"
+      ]
     },
     {
       "file": "cases/not-hcx-no-schema.cx2",
-      "expect": "not-hcx"
+      "expect": "not-hcx",
+      "targets": [
+        "HCX-1"
+      ]
     },
     {
       "file": "cases/HCX-2-count-not-integer.cx2",
