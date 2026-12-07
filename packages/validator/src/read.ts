@@ -1,8 +1,11 @@
 // The byte reader of the spec validator (T196). It checks the rules that need
 // the raw bytes or the source text, before any value is read:
 //
-// - FL-8: UTF-8 with no byte order mark.
-// - FL-1: text that `JSON.parse` refuses is not a JSON array.
+// - FL-8: UTF-8 with no byte order mark, and no `\u` escape that yields a
+//   lone surrogate (loneSurrogate).
+// - FL-1: text that `JSON.parse` refuses is not a JSON array. That
+//   includes `NaN` and `Infinity` tokens.
+// - FL-10: no array or object deeper than 64 (tooDeep).
 // - FL-6: no JSON object repeats a key. `JSON.parse` keeps the last value,
 //   so a duplicate is visible only in the text.
 //
@@ -61,7 +64,7 @@ function error(
   return { rule, severity: 'error', path, message }
 }
 
-/** Reads CX2 bytes: checks FL-8, FL-1 and FL-6 and parses the JSON. */
+/** Reads CX2 bytes: checks FL-8, FL-1, FL-10 and FL-6 and parses the JSON. */
 export function readSpec(bytes: Uint8Array): SpecRead {
   const diagnostics: SpecDiagnostic[] = []
   let body = bytes
@@ -96,8 +99,91 @@ export function readSpec(bytes: Uint8Array): SpecRead {
     diagnostics.push(error('FL-1', '', `The document is not JSON: ${reason}`))
     return { diagnostics }
   }
+  const lone = loneSurrogate(text)
+  if (lone !== undefined) {
+    diagnostics.push(
+      error(
+        'FL-8',
+        '',
+        `The escape at character ${lone} yields a lone surrogate.`,
+      ),
+    )
+  }
+  if (tooDeep(value)) {
+    diagnostics.push(
+      error(
+        'FL-10',
+        '',
+        `The document nests arrays and objects deeper than ${MAX_DEPTH}.`,
+      ),
+    )
+  }
   checkDuplicateKeys(body, value, diagnostics, colonScanner())
   return { value, diagnostics }
+}
+
+/** FL-10: the deepest an array or object may sit; the root is depth 1. */
+export const MAX_DEPTH = 64
+
+/** Whether an array or object in `value` sits deeper than MAX_DEPTH. */
+export function tooDeep(value: unknown): boolean {
+  return typeof value === 'object' && value !== null && deeper(value, 1)
+}
+
+function deeper(v: object, depth: number): boolean {
+  if (depth > MAX_DEPTH) return true
+  if (Array.isArray(v)) {
+    const list = v as unknown[]
+    const n = list.length
+    for (let k = 0; k < n; k++) {
+      const item = list[k]
+      if (typeof item === 'object' && item !== null && deeper(item, depth + 1))
+        return true
+    }
+    return false
+  }
+  const record = v as Record<string, unknown>
+  for (const key in record) {
+    if (!Object.hasOwn(record, key)) continue
+    const item = record[key]
+    if (typeof item === 'object' && item !== null && deeper(item, depth + 1))
+      return true
+  }
+  return false
+}
+
+/** A `\u` escape of a surrogate code unit: D800 to DFFF. */
+const SURROGATE_ESCAPE = /\\u[dD][89a-fA-F][0-9a-fA-F]{2}/g
+
+/**
+ * FL-8: the offset in `text` of the first `\u` escape that yields a lone
+ * surrogate, or undefined. `text` is JSON that `JSON.parse` accepted, so
+ * every backslash sits in a string; an escape is real when an odd run of
+ * backslashes opens it. Raw UTF-8 holds no surrogates, so only escapes
+ * can.
+ */
+export function loneSurrogate(text: string): number | undefined {
+  if (!text.includes('\\u')) return undefined
+  /** The offset of a high surrogate escape still waiting for its low half. */
+  let high = -1
+  for (const match of text.matchAll(SURROGATE_ESCAPE)) {
+    const at = match.index
+    let run = 1
+    while (text.charCodeAt(at - run) === 0x5c) run++
+    // `run` counts the escape's own backslash: odd means a real escape.
+    if (run % 2 === 0) continue
+    const isHigh = (parseInt(match[0].slice(2), 16) & 0xfc00) === 0xd800
+    if (high >= 0) {
+      if (!isHigh && at === high + 6) {
+        high = -1
+        continue
+      }
+      return high
+    }
+    if (isHigh) high = at
+    else return at
+  }
+  return high >= 0 ? high : undefined
 }
 
 /**

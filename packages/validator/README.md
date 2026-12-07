@@ -33,7 +33,7 @@ result.customGraphics  // 'valid' | 'invalid' | 'none'
 
 | File | Does |
 | --- | --- |
-| `src/read.ts` | `readSpec`: decode, parse, FL-1, FL-6, FL-8 |
+| `src/read.ts` | `readSpec`: decode, parse, FL-1, FL-6, FL-8 (with lone surrogate escapes), FL-10 |
 | `src/colons.ts` | FL-6 fast path: counts object keys in the bytes (WebAssembly SIMD, JS fallback) and runs the full repeated-key scan only on a mismatch |
 | `src/schema.gen.ts` | Generated checker for `spec/core.schema.json`. Each error carries the rule id its schema names |
 | `src/validate.ts` | `validateSpec`: the schema, then the checks core.md lists under "What the schema does not check" |

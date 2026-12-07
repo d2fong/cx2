@@ -185,6 +185,30 @@ function checkRules(doc) {
 }
 
 /**
+ * FL-8 and FL-10 on a parsed value: whether a string or key holds a lone
+ * surrogate (only a \u escape can put one there), and the nesting depth,
+ * with the root array at depth 1.
+ */
+function jsonProblems(value) {
+  let lone = false
+  const walk = (v, depth) => {
+    if (typeof v === 'string') {
+      if (!v.isWellFormed()) lone = true
+      return 0
+    }
+    if (v === null || typeof v !== 'object') return 0
+    let max = depth
+    for (const [key, item] of Array.isArray(v) ? v.entries() : Object.entries(v)) {
+      if (typeof key === 'string' && !key.isWellFormed()) lone = true
+      max = Math.max(max, walk(item, depth + 1))
+    }
+    return max
+  }
+  const depth = walk(value, 1)
+  return { lone, depth }
+}
+
+/**
  * Checks CX2 text against the core.
  * Returns { valid, doc, problems }. doc is undefined when the text is not JSON.
  */
@@ -208,6 +232,9 @@ export function checkCore(input) {
     return { valid: false, doc: undefined, problems: ['FL-1: not JSON'] }
   }
   const problems = bom ? ['FL-8: starts with a byte order mark'] : []
+  const json = jsonProblems(doc)
+  if (json.lone) problems.push('FL-8: a \\u escape yields a lone surrogate')
+  if (json.depth > 64) problems.push(`FL-10: nests ${json.depth} deep, past 64`)
   if (!validateSchema(doc)) {
     for (const e of validateSchema.errors) {
       if (['oneOf', 'anyOf', 'allOf'].includes(e.keyword)) continue

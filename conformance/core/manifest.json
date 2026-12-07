@@ -884,6 +884,57 @@
       "rules": [
         "NW-11"
       ]
+    },
+    {
+      "file": "cases/NW-6-WHOLE-DECIMAL.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/NW-1-WHOLE-DECIMAL.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/NW-1-NEGATIVE-ZERO.cx2",
+      "expect": "invalid",
+      "rules": [
+        "NW-1"
+      ]
+    },
+    {
+      "file": "cases/FL-1-NAN.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-1"
+      ]
+    },
+    {
+      "file": "cases/FL-1-VERSION-NEWLINE.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-1"
+      ]
+    },
+    {
+      "file": "cases/FL-8-LONE-SURROGATE.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-8"
+      ]
+    },
+    {
+      "file": "cases/UTF8-SURROGATE-PAIR.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/FL-10-DEPTH-64.cx2",
+      "expect": "valid"
+    },
+    {
+      "file": "cases/FL-10-DEPTH-65.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-10"
+      ]
     }
   ]
 }

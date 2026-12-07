@@ -83,13 +83,13 @@ A network contains **nodes**, **edges**, and three attribute tables: one for **n
 
 **NW-6 — Type matching:**
 - Every value MUST match its column's declared type:
-  - `integer` and `long` values MUST be whole numbers within range.
+  - `integer` and `long` values MUST be whole numbers within range. `7.0` and `7e0` are whole numbers (`FL-9`).
   - Numeric columns MUST NOT contain numeric strings.
   - Lists MUST be flat and homogeneous.
 
 | Column type | Valid | Invalid |
 | --- | --- | --- |
-| `integer` | `7` | `1.5`, `"7"`, `3000000000` |
+| `integer` | `7`, `7.0` | `1.5`, `"7"`, `3000000000` |
 | `long` | `3000000000` | `9007199254740993` |
 | `double` | `0.25`, `3` | `"NaN"` |
 | `list_of_string` | `[]`, `["a", "b"]` | `["a", 1]`, `[["a"]]`, `["a", null]` |
@@ -539,6 +539,8 @@ This section specifies how a CX2 network and style are encoded as JSON. [`core.s
 **FL-1 — Top-level array and descriptor:**
 - A document MUST be a non-empty JSON array.
 - Its first element MUST be the descriptor object containing `CXVersion`.
+- `NaN`, `Infinity` and `-Infinity` tokens are not JSON (RFC 8259, section 6); a document holding one breaks this rule.
+- **Exporter advice:** SHOULD write `CXVersion` as the descriptor's first key (see Appendix A).
 
 **FL-2 — Aspect entries:**
 - Every element after the descriptor MUST be a JSON object with exactly one key (the aspect name) whose value is a JSON array.
@@ -564,6 +566,9 @@ This section specifies how a CX2 network and style are encoded as JSON. [`core.s
 **FL-6 — Schema compliance and unique JSON keys:**
 - Every object MUST match its table below and [`core.schema.json`](core.schema.json).
 - No JSON object MAY repeat a key.
+- Keys compare by code point after escapes are decoded: `"id"` and `"id"` are the same key. Validators MUST detect repeats from the text, not the parsed value.
+- Key order is not significant for validity. A round trip need not keep key order.
+- Each `pattern` in the schema is an ECMA-262 regular expression (JSON Schema 2020-12, section 6.4): `$` matches only at the end of the string, so `"2.0\n"` does not match `^2\.[0-9]+$`.
 - Places where arbitrary keys ARE permitted:
 
 | Location | Why arbitrary keys are allowed |
@@ -582,7 +587,22 @@ This section specifies how a CX2 network and style are encoded as JSON. [`core.s
 
 **FL-8 — Character encoding:**
 - A document MUST be encoded as UTF-8 with no byte order mark (RFC 8259, section 8.1).
-- Validators MUST inspect raw bytes to check this rule.
+- The bytes MUST be well-formed UTF-8 (Unicode, table 3-7): overlong forms and encoded surrogates (`ED A0 80`) are invalid. UTF-16 and UTF-32 are invalid.
+- A `\u` escape MUST NOT yield a lone surrogate: `"\uD800"` is invalid; `"😀"` is one character. `"A"` and `"A"` are the same string.
+- Validators MUST inspect raw bytes to check this rule, and MUST check the first three bytes for a byte order mark before decoding.
+
+**FL-9 — Numbers:**
+- A JSON number denotes the IEEE 754 binary64 value nearest to its decimal text (RFC 8259, section 6). Every rule that reads a number reads that value.
+- `100`, `100.0` and `1e2` are the same value. `7.0` is a whole number, so it is a valid `integer` cell and a valid `id`.
+- Range checks apply to that value: `9007199254740993` reads as `9007199254740992`, which is outside the `long` range.
+- A number with no finite binary64 value (`1e400`) MUST NOT appear in a numeric column or as an `id`, `s` or `t`.
+- `-0` equals `0` for `id`, `s`, `t`, `integer` and `long` values and discrete map keys. A `double` cell MAY keep the sign.
+
+**FL-10 — Nesting depth and size:**
+- The top-level array sits at depth 1; a value inside an array or object at depth `d` sits at depth `d + 1`. No array or object MAY sit deeper than 64.
+- No limit applies to file size, element count or string length.
+- A validator that stops at a resource limit (memory, time) MUST report the limit, not that the document is invalid.
+- A streaming validator MUST still check `FL-6` repeated keys; it needs the keys of the open objects only.
 
 Non-normative file conventions:
 - File extension: `.cx2`.
@@ -689,7 +709,7 @@ Non-normative file conventions:
 [`core.schema.json`](core.schema.json) enforces JSON shape, allowed property names, defaults/bypasses/mapping value types, and declared defaults. Validators MUST additionally check in code:
 - `NW-1` to `NW-4`, `NW-6` (for element values), `NW-9`, `NW-10`
 - `ST-7`, `ST-8`, `ST-10`
-- `FL-3`, `FL-8`, and duplicate JSON keys (`FL-6`)
+- `FL-3`, `FL-8`, `FL-10`, and duplicate JSON keys (`FL-6`)
 
 ---
 

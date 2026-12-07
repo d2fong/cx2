@@ -1,7 +1,8 @@
 // The spec validator (T198): checks a CX2 document against the public core
 // spec vendored in test/conformance/spec/core.md. Three stages:
 //
-// 1. readSpec (read.ts): FL-8, FL-1 and FL-6 repeated keys, from the bytes.
+// 1. readSpec (read.ts): FL-8, FL-1, FL-10 and FL-6 repeated keys, from the
+//    bytes.
 // 2. coreSchemaErrors (schema.gen.ts): core.schema.json. Each error gets the
 //    rule its place in the document names (schemaRule).
 // 3. The rules core.md "What the schema does not check" lists: NW-1..4,
