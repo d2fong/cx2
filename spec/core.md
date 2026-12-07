@@ -10,9 +10,11 @@ This specification defines the **CX2 core format** for a single network.
 - [`core-decisions.md`](core-decisions.md) — Non-normative rationale and open questions.
 
 **Keywords:**
-- **MUST / MUST NOT** — Validity requirement. Breaking any rule in sections 2–5 makes the document invalid (there are no warnings or severities).
+- **MUST / MUST NOT** — Validity requirement. Breaking a MUST bullet of any rule in sections 2–5 makes the document invalid.
 - **SHOULD / SHOULD NOT** — Exporter recommendation (does not affect validity).
 - **MAY** — Optional behavior.
+
+Severity is defined once, in section 1 "Diagnostics", for every page.
 
 ---
 
@@ -34,6 +36,31 @@ This specification defines the **CX2 core format** for a single network.
 | Round trip | Import a document, export it, import the output (`EX-5`). |
 | Streamable | A separate one-pass profile (section 7, [`streamable.md`](streamable.md)). |
 | Extension | A named convention layered on core CX2 (section 8), validated independently. |
+| Diagnostic | One finding a validator reports: rule, severity, path, message. |
+
+### Diagnostics
+
+A validator reports what it finds as diagnostics. Each diagnostic has four fields:
+
+| Field | Value |
+| --- | --- |
+| `rule` | The rule ID, e.g. `NW-4`. |
+| `severity` | `error`, `warning` or `info`. |
+| `path` | A JSON Pointer (RFC 6901) to the value at fault. `""` is the whole document; `/3/nodes/0/id` is the `id` of the first node in entry 3. |
+| `message` | Free text for a person. Not compared by conformance runs. |
+
+Severity follows from the bullet a document breaks, on every page (core, streamable, extensions):
+
+| Severity | When | Effect on validity |
+| --- | --- | --- |
+| `error` | The document breaks a MUST or MUST NOT bullet. | Invalid for that page's result. |
+| `warning` | A bullet asks validators to report a condition that breaks no MUST (`streamable.md` `SD-1`: `status.error` text with `success: true`; `custom-graphics.md`: an undeclared data column). | None. |
+| `info` | A note that breaks nothing (`hcx.md` `HCX-1`: a near-miss `ndexSchema` name). | None. |
+
+- A rule with no MUST bullet (`ST-9`, `ST-11`, `HCX-1`) never yields `error`.
+- In a rule that has both, only its MUST bullets yield `error`. Its SHOULD bullets are exporter advice; validators do not report them.
+- A document is valid for a page when no diagnostic of that page has severity `error`. Core, streamable and each extension give separate results (sections 7 and 8).
+- A conformance run compares verdicts and rule IDs; `README.md` "Conformance criteria" says how each manifest's `ruleMatch` reads.
 
 ---
 
@@ -99,6 +126,7 @@ A network contains **nodes**, **edges**, and three attribute tables: one for **n
 **NW-7 — Null values:**
 - A `null` table cell or network attribute means "no value" (equivalent to omitting the key; resolves to the column's default if one is declared under `NW-11`).
 - `null` MUST NOT be used for:
+  - a column declaration (`"score": null` in `attributeDeclarations`)
   - a declared default value
   - a list element
   - a visual property value
@@ -213,7 +241,7 @@ A style defines how the network, nodes, and edges are drawn using three mechanis
 ### Visual properties
 
 **ST-1 — Allowed property names:**
-- Visual property names MUST appear in the table below; any unrecognized property name is invalid.
+- Visual property names MUST appear in the table below; any unrecognized property name is invalid. The empty name `""` is unrecognized.
 
 **ST-2 — Property groups:**
 - Every visual property belongs to one group (`network`, `node`, or `edge`):
@@ -541,7 +569,9 @@ This section specifies how a CX2 network and style are encoded as JSON. [`core.s
 **FL-1 — Top-level array and descriptor:**
 - A document MUST be a non-empty JSON array.
 - Its first element MUST be the descriptor object containing `CXVersion`.
-- `NaN`, `Infinity` and `-Infinity` tokens are not JSON (RFC 8259, section 6); a document holding one breaks this rule.
+- Bytes that decode under `FL-8` but are not one RFC 8259 JSON text break this rule. That covers an empty file, a syntax error, trailing content after the value, comments, trailing commas, single-quoted strings, and the `NaN`, `Infinity` and `-Infinity` tokens (RFC 8259, section 6).
+- Whitespace (space, tab, line feed, carriage return) MAY surround the value, in any amount.
+- A validator reports text that is not JSON as one `FL-1` error at path `""`. It checks no other rule of sections 2–5 on that document, since no value exists. `FL-8` is checked first, on the bytes.
 - **Exporter advice:** SHOULD write `CXVersion` as the descriptor's first key (see Appendix A).
 
 **FL-2 — Aspect entries:**
@@ -707,12 +737,26 @@ Non-normative file conventions:
 - When present, the aspect MUST hold exactly one element (`FL-4`).
 - The element MUST contain one required key, `properties` (an object holding the switches and view settings of `ST-12`; MAY be empty `{}`).
 
+### Schema rule annotations
+
+Every subschema of [`core.schema.json`](core.schema.json) that can fail names the rule a failure breaks:
+
+- A subschema names its rule by ending its `description` with `(rule XX-n)`, e.g. `"At least two ranges (rule ST-8)."`.
+- A subschema with no such description takes the rule of the nearest subschema that contains it.
+- A `$defs` entry takes no rule from where it is referenced. Each one names its own.
+- A schema error breaks the rule of the subschema whose keyword failed. Report it with that rule ID and the path of the failing value.
+- An `additionalProperties` that rejects every key is written `{ "description": "... (rule XX-n).", "not": {} }`, not `false`, so it can carry a rule. `FL-5` for most objects, `NW-12` for network columns, `ST-1` for property names.
+- One refinement: an `ST-1` error on a property name with another group's prefix (`NETWORK_`, `NODE_`, `COMPOUND_NODE_`, `EDGE_`) breaks `ST-2` instead.
+- A failing `anyOf` or `oneOf` breaks its own rule. A validator MAY also report the errors of one branch; which branch is not specified.
+
+`tools/schema-rules.mjs` checks that every subschema with a failing keyword has a rule and that each rule is defined on this page.
+
 ### What the schema does not check
 
 [`core.schema.json`](core.schema.json) enforces JSON shape, allowed property names, defaults/bypasses/mapping value types, and declared defaults. Validators MUST additionally check in code:
 - `NW-1` to `NW-4`, `NW-6` (for element values), `NW-9`, `NW-10`
 - `ST-7`, `ST-8`, `ST-10`
-- `FL-3`, `FL-8`, `FL-10`, and duplicate JSON keys (`FL-6`)
+- `FL-1` for text that is not JSON, `FL-3`, `FL-8`, `FL-10`, and duplicate JSON keys (`FL-6`)
 
 ---
 

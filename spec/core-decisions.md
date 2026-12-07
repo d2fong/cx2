@@ -208,7 +208,7 @@ neither does.
 | IM7 | FL-6 | invalid | schema |
 | IM7-MISSING | FL-6 | invalid | schema |
 | B5 | ST-3 | invalid (was warn) | schema |
-| IM8 | FL-6 | invalid | schema |
+| IM8 | ST-1 (was FL-6) | invalid | schema |
 | V1 | FL-4 | invalid | schema |
 | V3 | FL-5 | invalid (was warn) | schema |
 | V10 | FL-6 | invalid | schema |

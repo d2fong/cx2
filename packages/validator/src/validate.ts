@@ -3,8 +3,9 @@
 //
 // 1. readSpec (read.ts): FL-8, FL-1, FL-10 and FL-6 repeated keys, from the
 //    bytes.
-// 2. coreSchemaErrors (schema.gen.ts): core.schema.json. Each error gets the
-//    rule its place in the document names (schemaRule).
+// 2. coreSchemaErrors (schema.gen.ts): core.schema.json. Each error carries
+//    the rule its subschema names (core.md section 4, "Schema rule
+//    annotations"); schemaRule turns ST-1 into ST-2 by name prefix.
 // 3. The rules core.md "What the schema does not check" lists: NW-1..4,
 //    NW-6 for element values, NW-9, NW-10, ST-7, ST-8, ST-10 and FL-3.
 //    One pass per aspect over the arrays. The checks guard every shape, so
@@ -79,34 +80,6 @@ const COLUMN_TYPES = new Set([
   'list_of_boolean',
 ])
 
-const MAPPING_TYPES = new Set(['PASSTHROUGH', 'DISCRETE', 'CONTINUOUS'])
-
-const CORE_ASPECTS = new Set([
-  'attributeDeclarations',
-  'networkAttributes',
-  'nodes',
-  'edges',
-  'visualProperties',
-  'nodeBypasses',
-  'edgeBypasses',
-  'visualEditorProperties',
-  'metaData',
-  'status',
-])
-
-/** NW-14: the reserved column names of each declaration table. */
-const RESERVED: Readonly<Record<string, ReadonlySet<string>>> = {
-  networkAttributes: new Set(['name', 'description', 'version', 'shared name']),
-  nodes: new Set(['name', 'shared name', 'selected']),
-  edges: new Set([
-    'name',
-    'shared name',
-    'selected',
-    'interaction',
-    'shared interaction',
-  ]),
-}
-
 const INT_MIN = -2147483648
 const INT_MAX = 2147483647
 
@@ -172,7 +145,7 @@ export function validateSpec(
     }
     diagnostics.push(
       error(
-        schemaRule(schemaError, value),
+        schemaRule(schemaError),
         schemaError.path,
         `${schemaError.message} (schema ${schemaError.keyword})`,
       ),
@@ -197,17 +170,6 @@ function unescapeToken(text: string): string {
   return text.replaceAll('~1', '/').replaceAll('~0', '~')
 }
 
-/** The value at `tokens` under `root`, or undefined. */
-function at(root: unknown, tokens: readonly string[]): unknown {
-  let node = root
-  for (const key of tokens) {
-    if (Array.isArray(node)) node = node[Number(key)]
-    else if (isObject(node)) node = node[key]
-    else return undefined
-  }
-  return node
-}
-
 /** The group of a visual property name, by its prefix. */
 function propertyGroup(name: string): 'network' | 'node' | 'edge' | undefined {
   if (name.startsWith('NETWORK_')) return 'network'
@@ -219,162 +181,35 @@ function propertyGroup(name: string): 'network' | 'node' | 'edge' | undefined {
 }
 
 /**
- * ST-2 when `name` belongs to another group than `group`, ST-1 when it names
- * no group at all. The prefix decides; an unknown name with a group prefix
- * is ST-1 only when its group matches.
+ * The group whose property names the block at `tokens` holds: a default
+ * group, a mapping block or a bypass `v`. Undefined elsewhere.
  */
-function propertyNameRule(name: string, group: string): SpecRuleId {
-  if (name === '') return 'FL-6'
-  const own = propertyGroup(name)
-  return own !== undefined && own !== group ? 'ST-2' : 'ST-1'
+function blockGroup(tokens: readonly string[]): string | undefined {
+  // tokens: entry, aspect, element, then the place inside the element.
+  const aspect = tokens[1]
+  if (aspect === 'nodeBypasses') return 'node'
+  if (aspect === 'edgeBypasses') return 'edge'
+  if (aspect !== 'visualProperties') return undefined
+  const block = tokens[3]
+  if (block === 'nodeMapping') return 'node'
+  if (block === 'edgeMapping') return 'edge'
+  return block === 'default' && tokens.length === 6 ? tokens[4] : undefined
 }
 
 /**
- * The rule a schema error breaks, from the error's place in the document.
- * Places with no more specific rule fall back to FL-6 (schema compliance).
+ * The rule a schema error breaks: the rule its subschema names (core.md
+ * section 4, "Schema rule annotations"). An ST-1 error on a name with
+ * another group's prefix breaks ST-2 instead.
  */
-function schemaRule(schemaError: SchemaError, root: unknown): SpecRuleId {
-  if (schemaError.rule !== undefined) return schemaError.rule
-  const { keyword } = schemaError
+function schemaRule(schemaError: SchemaError): SpecRuleId {
+  const rule = schemaError.rule ?? 'FL-6'
+  if (rule !== 'ST-1') return rule
   const tokens = schemaError.path.split('/').slice(1).map(unescapeToken)
-  if (tokens.length === 0) return 'FL-1'
-  if (tokens[0] === '0')
-    return keyword === 'additionalProperties' && tokens.length === 2
-      ? 'FL-5'
-      : 'FL-1'
-  if (tokens.length === 1) return 'FL-2'
-  const aspect = tokens[1] ?? ''
-  if (!CORE_ASPECTS.has(aspect)) return tokens.length === 2 ? 'FL-2' : 'UA-1'
-  if (tokens.length === 2) {
-    return keyword === 'minItems' || keyword === 'maxItems' ? 'FL-4' : 'FL-2'
-  }
-  const rest = tokens.slice(3)
-  const here = at(root, tokens)
-  switch (aspect) {
-    case 'attributeDeclarations':
-      return declarationRule(rest, keyword, here)
-    case 'networkAttributes':
-      return here === null ? 'NW-7' : 'FL-6'
-    case 'nodes':
-    case 'edges':
-      return elementRule(rest, keyword, here)
-    case 'visualProperties':
-      // tokens 0..4: entry, aspect, element, block, property name.
-      return styleRule(rest, keyword, here, at(root, tokens.slice(0, 5)))
-    case 'nodeBypasses':
-    case 'edgeBypasses':
-      return bypassRule(aspect, rest, keyword)
-    case 'visualEditorProperties':
-      return keyword === 'additionalProperties' && rest.length <= 1
-        ? 'FL-5'
-        : 'ST-12'
-    case 'status':
-      return 'FL-7'
-    default:
-      return 'FL-6'
-  }
-}
-
-/** `rest` starts inside the attributeDeclarations element. */
-function declarationRule(
-  rest: readonly string[],
-  keyword: string,
-  here: unknown,
-): SpecRuleId {
-  const [table, column, field] = rest
-  if (rest.length === 0) return 'FL-6'
-  if (rest.length === 2 && here === null) return 'NW-7'
-  if (table === 'networkAttributes' && (field === 'a' || field === 'v')) {
-    return 'NW-12'
-  }
-  if (rest.length === 3 && keyword === 'additionalProperties') {
-    return table === 'networkAttributes' ? 'NW-12' : 'FL-5'
-  }
-  if (field === 'd') {
-    // A valid type fails only against a reserved name (NW-14) or against
-    // the declared default (NW-11).
-    if (typeof here !== 'string' || !COLUMN_TYPES.has(here)) return 'NW-5'
-    return RESERVED[table ?? '']?.has(column ?? '') === true ? 'NW-14' : 'NW-11'
-  }
-  if (field === 'v') {
-    return here === null || rest.length > 3 ? 'NW-7' : 'NW-11'
-  }
-  return 'FL-6'
-}
-
-/** `rest` starts inside the node or edge. */
-function elementRule(
-  rest: readonly string[],
-  keyword: string,
-  here: unknown,
-): SpecRuleId {
-  if (rest.length === 1 && keyword === 'additionalProperties') return 'FL-5'
-  if (rest[0] === 'v' && rest.length > 1) {
-    return rest.length > 2 && here === null ? 'NW-7' : 'NW-6'
-  }
-  return 'FL-6'
-}
-
-/** `rest` starts inside the visualProperties element. */
-function styleRule(
-  rest: readonly string[],
-  keyword: string,
-  here: unknown,
-  mapping: unknown,
-): SpecRuleId {
-  const [block, group, name, field] = rest
-  const mappingType = isObject(mapping) ? mapping['type'] : undefined
-  if (rest.length === 1 && keyword === 'additionalProperties') return 'FL-5'
-  if (block === 'default') {
-    // A key of `default` other than network, node and edge names no group.
-    if (rest.length === 2) return 'ST-1'
-    if (rest.length === 3 && keyword === 'additionalProperties') {
-      return propertyNameRule(name ?? '', group ?? '')
-    }
-    return rest.length > 3 && keyword === 'additionalProperties'
-      ? 'FL-5'
-      : 'ST-3'
-  }
-  if (block === 'nodeMapping' || block === 'edgeMapping') {
-    const mapped = block === 'nodeMapping' ? 'node' : 'edge'
-    // rest: block, name, field...; `group` holds the property name here.
-    if (rest.length === 2 && keyword === 'additionalProperties') {
-      return propertyNameRule(group ?? '', mapped)
-    }
-    if (name === 'type') {
-      return typeof here === 'string' && MAPPING_TYPES.has(here)
-        ? 'ST-5'
-        : 'ST-4'
-    }
-    if (name === 'definition' && field === 'map') {
-      if (rest.length === 4 && keyword !== 'type') {
-        // The map itself: present on a passthrough, or too short.
-        if (mappingType === 'PASSTHROUGH') return 'ST-6'
-        return mappingType === 'DISCRETE' ? 'ST-7' : 'ST-8'
-      }
-      const last = rest[rest.length - 1]
-      if (last === 'vp') return 'ST-3'
-      if (last === 'minVPValue' || last === 'maxVPValue') return 'ST-3'
-    }
-    if (rest.length > 2 && keyword === 'additionalProperties') return 'FL-5'
-    return 'FL-6'
-  }
-  return 'FL-6'
-}
-
-/** `rest` starts inside the bypass. */
-function bypassRule(
-  aspect: string,
-  rest: readonly string[],
-  keyword: string,
-): SpecRuleId {
-  const group = aspect === 'nodeBypasses' ? 'node' : 'edge'
-  if (rest.length === 1 && keyword === 'additionalProperties') return 'FL-5'
-  if (rest[0] !== 'v' || rest.length < 2) return 'FL-6'
-  if (rest.length === 2 && keyword === 'additionalProperties') {
-    return propertyNameRule(rest[1] ?? '', group)
-  }
-  return rest.length > 2 && keyword === 'additionalProperties' ? 'FL-5' : 'ST-3'
+  const own = propertyGroup(tokens[tokens.length - 1] ?? '')
+  const group = blockGroup(tokens)
+  return own !== undefined && group !== undefined && own !== group
+    ? 'ST-2'
+    : 'ST-1'
 }
 
 // --- Rules in code ----------------------------------------------------------

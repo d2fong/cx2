@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/d2fong/cx2/main/spec/core.schema.json",
   "title": "CX2 core document (draft)",
-  "description": "The JSON shape of a valid CX2 core document. Draft of 2026-12-03. Rules the schema cannot state are numbered in core.md: unique ids, references, values against declared types, aliases, one aspect per name, continuous range coverage, discrete keys.",
+  "description": "The JSON shape of a valid CX2 core document. Draft of 2026-12-03. Rules the schema cannot state are numbered in core.md: unique ids, references, values against declared types, aliases, one aspect per name, continuous range coverage, discrete keys. Each subschema that can fail names the rule it breaks as \"(rule <id>)\" at the end of its description, or takes the rule of the subschema around it (core.md section 4, \"Schema rule annotations\"). The top-level array and the descriptor (rule FL-1).",
   "type": "array",
   "minItems": 1,
   "prefixItems": [
@@ -20,10 +20,11 @@
           "type": "boolean"
         }
       },
-      "additionalProperties": false
+      "additionalProperties": { "description": "A key this object does not list (rule FL-5).", "not": {} }
     }
   ],
   "items": {
+    "description": "One aspect entry: an object with one key, whose value is an array (rule FL-2).",
     "type": "object",
     "minProperties": 1,
     "maxProperties": 1,
@@ -33,14 +34,24 @@
         "items": {
           "$ref": "#/$defs/declarations"
         },
-        "maxItems": 1
+        "allOf": [
+          {
+            "description": "The element count of attributeDeclarations (rule FL-4).",
+            "maxItems": 1
+          }
+        ]
       },
       "networkAttributes": {
         "type": "array",
         "items": {
           "$ref": "#/$defs/attributes"
         },
-        "maxItems": 1
+        "allOf": [
+          {
+            "description": "The element count of networkAttributes (rule FL-4).",
+            "maxItems": 1
+          }
+        ]
       },
       "nodes": {
         "type": "array",
@@ -59,8 +70,13 @@
         "items": {
           "$ref": "#/$defs/visualProperties"
         },
-        "minItems": 1,
-        "maxItems": 1
+        "allOf": [
+          {
+            "description": "The element count of visualProperties (rule FL-4).",
+            "minItems": 1,
+            "maxItems": 1
+          }
+        ]
       },
       "nodeBypasses": {
         "type": "array",
@@ -79,12 +95,18 @@
         "items": {
           "$ref": "#/$defs/visualEditorProperties"
         },
-        "maxItems": 1,
-        "minItems": 1
+        "allOf": [
+          {
+            "description": "The element count of visualEditorProperties (rule FL-4).",
+            "maxItems": 1,
+            "minItems": 1
+          }
+        ]
       },
       "status": {
         "type": "array",
         "items": {
+          "description": "A status element reports success (rule FL-7).",
           "type": "object",
           "required": [
             "success"
@@ -100,12 +122,14 @@
     "additionalProperties": {
       "type": "array",
       "items": {
+        "description": "An element of an unknown aspect is an object (rule UA-1).",
         "type": "object"
       }
     }
   },
   "$defs": {
     "attributeType": {
+      "description": "One of the ten column types (rule NW-5).",
       "enum": [
         "string",
         "integer",
@@ -120,6 +144,7 @@
       ]
     },
     "scalar": {
+      "description": "A scalar cell value (rule NW-6).",
       "type": [
         "string",
         "number",
@@ -127,7 +152,7 @@
       ]
     },
     "attributeValue": {
-      "description": "A scalar or a flat list of one scalar type. No null inside a list. The declared type is checked by rule NW-5, not here.",
+      "description": "A cell value: a scalar or a flat list of one scalar type. Code checks it against the declared type (rule NW-6).",
       "anyOf": [
         {
           "$ref": "#/$defs/scalar"
@@ -135,26 +160,52 @@
         {
           "type": "array",
           "items": {
+            "allOf": [
+              {
+                "description": "A list element is not null (rule NW-7).",
+                "not": {
+                  "type": "null"
+                }
+              }
+            ],
             "type": "string"
           }
         },
         {
           "type": "array",
           "items": {
+            "allOf": [
+              {
+                "description": "A list element is not null (rule NW-7).",
+                "not": {
+                  "type": "null"
+                }
+              }
+            ],
             "type": "number"
           }
         },
         {
           "type": "array",
           "items": {
+            "allOf": [
+              {
+                "description": "A list element is not null (rule NW-7).",
+                "not": {
+                  "type": "null"
+                }
+              }
+            ],
             "type": "boolean"
           }
         }
       ]
     },
     "attributes": {
+      "description": "The v object of a node or edge, or a networkAttributes element (rule FL-6).",
       "type": "object",
       "additionalProperties": {
+        "description": "A cell: a value, or null for no value (rule NW-6).",
         "anyOf": [
           {
             "$ref": "#/$defs/attributeValue"
@@ -166,7 +217,7 @@
       }
     },
     "declaration": {
-      "description": "A node or edge column: type d, optional alias a, optional default v. The default matches d.",
+      "description": "A node or edge column: type d, optional alias a, optional default v (rule FL-6).",
       "type": "object",
       "required": [
         "d"
@@ -179,10 +230,18 @@
           "type": "string",
           "minLength": 1
         },
-        "v": true
+        "v": {
+          "description": "A declared default is not null (rule NW-7).",
+          "not": {
+            "type": "null"
+          }
+        }
       },
-      "additionalProperties": false,
-      "oneOf": [
+      "additionalProperties": { "description": "A key this object does not list (rule FL-5).", "not": {} },
+      "allOf": [
+        {
+          "description": "A default matches its declared type. The last branch holds when d is absent or names no type; NW-5 and FL-6 report those (rule NW-11).",
+          "anyOf": [
         {
           "properties": {
             "d": {
@@ -335,10 +394,25 @@
           "required": [
             "d"
           ]
+        },
+        {
+          "not": {
+            "required": [
+              "d"
+            ],
+            "properties": {
+              "d": {
+                "$ref": "#/$defs/attributeType"
+              }
+            }
+          }
+        }
+          ]
         }
       ]
     },
     "networkDeclaration": {
+      "description": "A network column: type d only (rule FL-6).",
       "type": "object",
       "required": [
         "d"
@@ -348,14 +422,26 @@
           "$ref": "#/$defs/attributeType"
         }
       },
-      "additionalProperties": false
+      "additionalProperties": {
+        "description": "An alias or a default on a network column (rule NW-12).",
+        "not": {}
+      }
     },
     "declarations": {
+      "description": "The attributeDeclarations element (rule FL-6).",
       "type": "object",
       "properties": {
         "nodes": {
           "type": "object",
           "additionalProperties": {
+            "allOf": [
+              {
+                "description": "A column declaration is not null (rule NW-7).",
+                "not": {
+                  "type": "null"
+                }
+              }
+            ],
             "$ref": "#/$defs/declaration"
           },
           "properties": {
@@ -365,6 +451,7 @@
                   "$ref": "#/$defs/declaration"
                 },
                 {
+                  "description": "A reserved column takes its required type (rule NW-14).",
                   "properties": {
                     "d": {
                       "const": "string"
@@ -379,6 +466,7 @@
                   "$ref": "#/$defs/declaration"
                 },
                 {
+                  "description": "A reserved column takes its required type (rule NW-14).",
                   "properties": {
                     "d": {
                       "const": "string"
@@ -393,6 +481,7 @@
                   "$ref": "#/$defs/declaration"
                 },
                 {
+                  "description": "A reserved column takes its required type (rule NW-14).",
                   "properties": {
                     "d": {
                       "const": "boolean"
@@ -406,6 +495,14 @@
         "edges": {
           "type": "object",
           "additionalProperties": {
+            "allOf": [
+              {
+                "description": "A column declaration is not null (rule NW-7).",
+                "not": {
+                  "type": "null"
+                }
+              }
+            ],
             "$ref": "#/$defs/declaration"
           },
           "properties": {
@@ -415,6 +512,7 @@
                   "$ref": "#/$defs/declaration"
                 },
                 {
+                  "description": "A reserved column takes its required type (rule NW-14).",
                   "properties": {
                     "d": {
                       "const": "string"
@@ -429,6 +527,7 @@
                   "$ref": "#/$defs/declaration"
                 },
                 {
+                  "description": "A reserved column takes its required type (rule NW-14).",
                   "properties": {
                     "d": {
                       "const": "string"
@@ -443,6 +542,7 @@
                   "$ref": "#/$defs/declaration"
                 },
                 {
+                  "description": "A reserved column takes its required type (rule NW-14).",
                   "properties": {
                     "d": {
                       "const": "boolean"
@@ -457,6 +557,7 @@
                   "$ref": "#/$defs/declaration"
                 },
                 {
+                  "description": "A reserved column takes its required type (rule NW-14).",
                   "properties": {
                     "d": {
                       "const": "string"
@@ -471,6 +572,7 @@
                   "$ref": "#/$defs/declaration"
                 },
                 {
+                  "description": "A reserved column takes its required type (rule NW-14).",
                   "properties": {
                     "d": {
                       "const": "string"
@@ -484,6 +586,14 @@
         "networkAttributes": {
           "type": "object",
           "additionalProperties": {
+            "allOf": [
+              {
+                "description": "A column declaration is not null (rule NW-7).",
+                "not": {
+                  "type": "null"
+                }
+              }
+            ],
             "$ref": "#/$defs/networkDeclaration"
           },
           "properties": {
@@ -493,6 +603,7 @@
                   "$ref": "#/$defs/networkDeclaration"
                 },
                 {
+                  "description": "A reserved column takes its required type (rule NW-14).",
                   "properties": {
                     "d": {
                       "const": "string"
@@ -507,6 +618,7 @@
                   "$ref": "#/$defs/networkDeclaration"
                 },
                 {
+                  "description": "A reserved column takes its required type (rule NW-14).",
                   "properties": {
                     "d": {
                       "const": "string"
@@ -521,6 +633,7 @@
                   "$ref": "#/$defs/networkDeclaration"
                 },
                 {
+                  "description": "A reserved column takes its required type (rule NW-14).",
                   "properties": {
                     "d": {
                       "const": "string"
@@ -535,6 +648,7 @@
                   "$ref": "#/$defs/networkDeclaration"
                 },
                 {
+                  "description": "A reserved column takes its required type (rule NW-14).",
                   "properties": {
                     "d": {
                       "const": "string"
@@ -551,6 +665,7 @@
       }
     },
     "node": {
+      "description": "A node (rule FL-6).",
       "type": "object",
       "required": [
         "id"
@@ -574,7 +689,7 @@
           "type": "number"
         }
       },
-      "additionalProperties": false,
+      "additionalProperties": { "description": "A key this object does not list (rule FL-5).", "not": {} },
       "dependentRequired": {
         "x": [
           "y"
@@ -589,6 +704,7 @@
       }
     },
     "edge": {
+      "description": "An edge (rule FL-6).",
       "type": "object",
       "required": [
         "id",
@@ -615,36 +731,44 @@
           "$ref": "#/$defs/attributes"
         }
       },
-      "additionalProperties": false
+      "additionalProperties": { "description": "A key this object does not list (rule FL-5).", "not": {} }
     },
     "value_color": {
+      "description": "A color value (rule ST-3).",
       "type": "string",
       "pattern": "^#[0-9A-Fa-f]{6}$"
     },
     "value_number": {
+      "description": "A number value (rule ST-3).",
       "type": "number"
     },
     "value_positive": {
+      "description": "A positive number value (rule ST-3).",
       "type": "number",
       "exclusiveMinimum": 0
     },
     "value_nonNegative": {
+      "description": "A non-negative number value (rule ST-3).",
       "type": "number",
       "minimum": 0
     },
     "value_fontSize": {
+      "description": "A font size value (rule ST-3).",
       "type": "integer",
       "exclusiveMinimum": 0
     },
     "value_opacity": {
+      "description": "An opacity value (rule ST-3).",
       "type": "number",
       "minimum": 0,
       "maximum": 1
     },
     "value_string": {
+      "description": "A string value (rule ST-3).",
       "type": "string"
     },
     "value_nodeShape": {
+      "description": "A node shape value (rule ST-3).",
       "enum": [
         "rectangle",
         "diamond",
@@ -658,6 +782,7 @@
       ]
     },
     "value_lineStyle": {
+      "description": "A line style value (rule ST-3).",
       "enum": [
         "solid",
         "dotted",
@@ -665,6 +790,7 @@
       ]
     },
     "value_borderStyle": {
+      "description": "A border style value (rule ST-3).",
       "enum": [
         "solid",
         "dotted",
@@ -673,6 +799,7 @@
       ]
     },
     "value_arrowShape": {
+      "description": "An arrow shape value (rule ST-3).",
       "enum": [
         "triangle",
         "circle",
@@ -690,12 +817,14 @@
       ]
     },
     "value_arrowFill": {
+      "description": "An arrow fill value (rule ST-3).",
       "enum": [
         "filled",
         "hollow"
       ]
     },
     "value_curveStyle": {
+      "description": "A curve style value (rule ST-3).",
       "enum": [
         "straight",
         "segments",
@@ -704,12 +833,14 @@
       ]
     },
     "value_visibility": {
+      "description": "A visibility value (rule ST-3).",
       "enum": [
         "element",
         "none"
       ]
     },
     "value_fontFace": {
+      "description": "A font face value (rule ST-3).",
       "type": "object",
       "required": [
         "FONT_FAMILY",
@@ -740,9 +871,10 @@
           "type": "string"
         }
       },
-      "additionalProperties": false
+      "additionalProperties": { "description": "A key this object does not list (rule FL-5).", "not": {} }
     },
     "value_labelPosition": {
+      "description": "A label position value (rule ST-3).",
       "type": "object",
       "required": [
         "HORIZONTAL_ALIGN",
@@ -796,9 +928,10 @@
           "type": "number"
         }
       },
-      "additionalProperties": false
+      "additionalProperties": { "description": "A key this object does not list (rule FL-5).", "not": {} }
     },
     "value_customGraphics": {
+      "description": "A custom graphics value (rule ST-3).",
       "type": "object",
       "required": [
         "type",
@@ -819,9 +952,10 @@
           "type": "object"
         }
       },
-      "additionalProperties": false
+      "additionalProperties": { "description": "A key this object does not list (rule FL-5).", "not": {} }
     },
     "value_customGraphicsPosition": {
+      "description": "A custom graphics position value (rule ST-3).",
       "type": "object",
       "required": [
         "JUSTIFICATION",
@@ -871,14 +1005,16 @@
           ]
         }
       },
-      "additionalProperties": false
+      "additionalProperties": { "description": "A key this object does not list (rule FL-5).", "not": {} }
     },
     "value_unstated": {
+      "description": "A value of a property whose type core does not state: anything but null (rule NW-7).",
       "not": {
         "type": "null"
       }
     },
     "nodeValues": {
+      "description": "Values of node visual properties (rule FL-6).",
       "type": "object",
       "properties": {
         "NODE_SHAPE": {
@@ -1128,9 +1264,13 @@
           "$ref": "#/$defs/value_imageSize"
         }
       },
-      "additionalProperties": false
+      "additionalProperties": {
+        "description": "A property name this block does not list. A name with another group's prefix (NETWORK_, NODE_, COMPOUND_NODE_, EDGE_) breaks ST-2 instead (rule ST-1).",
+        "not": {}
+      }
     },
     "edgeValues": {
+      "description": "Values of edge visual properties (rule FL-6).",
       "type": "object",
       "properties": {
         "EDGE_WIDTH": {
@@ -1248,18 +1388,26 @@
           "$ref": "#/$defs/value_number"
         }
       },
-      "additionalProperties": false
+      "additionalProperties": {
+        "description": "A property name this block does not list. A name with another group's prefix (NETWORK_, NODE_, COMPOUND_NODE_, EDGE_) breaks ST-2 instead (rule ST-1).",
+        "not": {}
+      }
     },
     "networkValues": {
+      "description": "Values of network visual properties (rule FL-6).",
       "type": "object",
       "properties": {
         "NETWORK_BACKGROUND_COLOR": {
           "$ref": "#/$defs/value_color"
         }
       },
-      "additionalProperties": false
+      "additionalProperties": {
+        "description": "A property name this block does not list. A name with another group's prefix (NETWORK_, NODE_, COMPOUND_NODE_, EDGE_) breaks ST-2 instead (rule ST-1).",
+        "not": {}
+      }
     },
     "passthrough": {
+      "description": "A PASSTHROUGH mapping (rule FL-6).",
       "type": "object",
       "required": [
         "type",
@@ -1282,14 +1430,18 @@
             "type": {
               "$ref": "#/$defs/attributeType"
             },
-            "map": false
+            "map": {
+              "description": "A passthrough mapping has no map (rule ST-6).",
+              "not": {}
+            }
           },
-          "additionalProperties": false
+          "additionalProperties": { "description": "A key this object does not list (rule FL-5).", "not": {} }
         }
       },
-      "additionalProperties": false
+      "additionalProperties": { "description": "A key this object does not list (rule FL-5).", "not": {} }
     },
     "discrete": {
+      "description": "A DISCRETE mapping (rule FL-6).",
       "type": "object",
       "required": [
         "type",
@@ -1323,24 +1475,30 @@
                 ],
                 "properties": {
                   "v": {
-                    "$ref": "#/$defs/scalar"
+                    "type": [
+                      "string",
+                      "number",
+                      "boolean"
+                    ]
                   },
                   "vp": {
+                    "description": "A vp value is not null (rule NW-7).",
                     "not": {
                       "type": "null"
                     }
                   }
                 },
-                "additionalProperties": false
+                "additionalProperties": { "description": "A key this object does not list (rule FL-5).", "not": {} }
               }
             }
           },
-          "additionalProperties": false
+          "additionalProperties": { "description": "A key this object does not list (rule FL-5).", "not": {} }
         }
       },
-      "additionalProperties": false
+      "additionalProperties": { "description": "A key this object does not list (rule FL-5).", "not": {} }
     },
     "continuous": {
+      "description": "A CONTINUOUS mapping (rule FL-6).",
       "type": "object",
       "required": [
         "type",
@@ -1366,16 +1524,21 @@
             },
             "map": {
               "type": "array",
-              "minItems": 2,
+              "allOf": [
+                {
+                  "description": "At least two ranges (rule ST-8).",
+                  "minItems": 2
+                }
+              ],
               "items": {
                 "$ref": "#/$defs/range"
               }
             }
           },
-          "additionalProperties": false
+          "additionalProperties": { "description": "A key this object does not list (rule FL-5).", "not": {} }
         }
       },
-      "additionalProperties": false
+      "additionalProperties": { "description": "A key this object does not list (rule FL-5).", "not": {} }
     },
     "range": {
       "description": "One range of a continuous mapping. The first range has no min; the last has no max (rule ST-8).",
@@ -1394,11 +1557,13 @@
           "type": "boolean"
         },
         "minVPValue": {
+          "description": "A minVPValue is not null (rule NW-7).",
           "not": {
             "type": "null"
           }
         },
         "maxVPValue": {
+          "description": "A maxVPValue is not null (rule NW-7).",
           "not": {
             "type": "null"
           }
@@ -1432,11 +1597,27 @@
           ]
         }
       ],
-      "additionalProperties": false
+      "additionalProperties": { "description": "A key this object does not list (rule FL-5).", "not": {} }
     },
     "mapping_color": {
       "allOf": [
         {
+          "description": "A mapping type is PASSTHROUGH, DISCRETE or CONTINUOUS (rule ST-4).",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "PASSTHROUGH",
+                "DISCRETE",
+                "CONTINUOUS"
+              ]
+            }
+          }
+        },
+        {
+          "description": "The mapping matches the shape of its type (rule FL-6).",
           "oneOf": [
             {
               "$ref": "#/$defs/passthrough"
@@ -1477,6 +1658,22 @@
     "mapping_number": {
       "allOf": [
         {
+          "description": "A mapping type is PASSTHROUGH, DISCRETE or CONTINUOUS (rule ST-4).",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "PASSTHROUGH",
+                "DISCRETE",
+                "CONTINUOUS"
+              ]
+            }
+          }
+        },
+        {
+          "description": "The mapping matches the shape of its type (rule FL-6).",
           "oneOf": [
             {
               "$ref": "#/$defs/passthrough"
@@ -1517,6 +1714,22 @@
     "mapping_positive": {
       "allOf": [
         {
+          "description": "A mapping type is PASSTHROUGH, DISCRETE or CONTINUOUS (rule ST-4).",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "PASSTHROUGH",
+                "DISCRETE",
+                "CONTINUOUS"
+              ]
+            }
+          }
+        },
+        {
+          "description": "The mapping matches the shape of its type (rule FL-6).",
           "oneOf": [
             {
               "$ref": "#/$defs/passthrough"
@@ -1557,6 +1770,22 @@
     "mapping_nonNegative": {
       "allOf": [
         {
+          "description": "A mapping type is PASSTHROUGH, DISCRETE or CONTINUOUS (rule ST-4).",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "PASSTHROUGH",
+                "DISCRETE",
+                "CONTINUOUS"
+              ]
+            }
+          }
+        },
+        {
+          "description": "The mapping matches the shape of its type (rule FL-6).",
           "oneOf": [
             {
               "$ref": "#/$defs/passthrough"
@@ -1597,6 +1826,22 @@
     "mapping_fontSize": {
       "allOf": [
         {
+          "description": "A mapping type is PASSTHROUGH, DISCRETE or CONTINUOUS (rule ST-4).",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "PASSTHROUGH",
+                "DISCRETE",
+                "CONTINUOUS"
+              ]
+            }
+          }
+        },
+        {
+          "description": "The mapping matches the shape of its type (rule FL-6).",
           "oneOf": [
             {
               "$ref": "#/$defs/passthrough"
@@ -1637,6 +1882,22 @@
     "mapping_opacity": {
       "allOf": [
         {
+          "description": "A mapping type is PASSTHROUGH, DISCRETE or CONTINUOUS (rule ST-4).",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "PASSTHROUGH",
+                "DISCRETE",
+                "CONTINUOUS"
+              ]
+            }
+          }
+        },
+        {
+          "description": "The mapping matches the shape of its type (rule FL-6).",
           "oneOf": [
             {
               "$ref": "#/$defs/passthrough"
@@ -1677,6 +1938,22 @@
     "mapping_string": {
       "allOf": [
         {
+          "description": "A mapping type is PASSTHROUGH, DISCRETE or CONTINUOUS (rule ST-4).",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "PASSTHROUGH",
+                "DISCRETE",
+                "CONTINUOUS"
+              ]
+            }
+          }
+        },
+        {
+          "description": "The mapping matches the shape of its type (rule FL-6).",
           "oneOf": [
             {
               "$ref": "#/$defs/passthrough"
@@ -1717,6 +1994,22 @@
     "mapping_nodeShape": {
       "allOf": [
         {
+          "description": "A mapping type is PASSTHROUGH, DISCRETE or CONTINUOUS (rule ST-4).",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "PASSTHROUGH",
+                "DISCRETE",
+                "CONTINUOUS"
+              ]
+            }
+          }
+        },
+        {
+          "description": "The mapping matches the shape of its type (rule FL-6).",
           "oneOf": [
             {
               "$ref": "#/$defs/passthrough"
@@ -1757,6 +2050,22 @@
     "mapping_lineStyle": {
       "allOf": [
         {
+          "description": "A mapping type is PASSTHROUGH, DISCRETE or CONTINUOUS (rule ST-4).",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "PASSTHROUGH",
+                "DISCRETE",
+                "CONTINUOUS"
+              ]
+            }
+          }
+        },
+        {
+          "description": "The mapping matches the shape of its type (rule FL-6).",
           "oneOf": [
             {
               "$ref": "#/$defs/passthrough"
@@ -1797,6 +2106,22 @@
     "mapping_borderStyle": {
       "allOf": [
         {
+          "description": "A mapping type is PASSTHROUGH, DISCRETE or CONTINUOUS (rule ST-4).",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "PASSTHROUGH",
+                "DISCRETE",
+                "CONTINUOUS"
+              ]
+            }
+          }
+        },
+        {
+          "description": "The mapping matches the shape of its type (rule FL-6).",
           "oneOf": [
             {
               "$ref": "#/$defs/passthrough"
@@ -1837,6 +2162,22 @@
     "mapping_arrowShape": {
       "allOf": [
         {
+          "description": "A mapping type is PASSTHROUGH, DISCRETE or CONTINUOUS (rule ST-4).",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "PASSTHROUGH",
+                "DISCRETE",
+                "CONTINUOUS"
+              ]
+            }
+          }
+        },
+        {
+          "description": "The mapping matches the shape of its type (rule FL-6).",
           "oneOf": [
             {
               "$ref": "#/$defs/passthrough"
@@ -1877,6 +2218,22 @@
     "mapping_arrowFill": {
       "allOf": [
         {
+          "description": "A mapping type is PASSTHROUGH, DISCRETE or CONTINUOUS (rule ST-4).",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "PASSTHROUGH",
+                "DISCRETE",
+                "CONTINUOUS"
+              ]
+            }
+          }
+        },
+        {
+          "description": "The mapping matches the shape of its type (rule FL-6).",
           "oneOf": [
             {
               "$ref": "#/$defs/passthrough"
@@ -1917,6 +2274,22 @@
     "mapping_curveStyle": {
       "allOf": [
         {
+          "description": "A mapping type is PASSTHROUGH, DISCRETE or CONTINUOUS (rule ST-4).",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "PASSTHROUGH",
+                "DISCRETE",
+                "CONTINUOUS"
+              ]
+            }
+          }
+        },
+        {
+          "description": "The mapping matches the shape of its type (rule FL-6).",
           "oneOf": [
             {
               "$ref": "#/$defs/passthrough"
@@ -1957,6 +2330,22 @@
     "mapping_visibility": {
       "allOf": [
         {
+          "description": "A mapping type is PASSTHROUGH, DISCRETE or CONTINUOUS (rule ST-4).",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "PASSTHROUGH",
+                "DISCRETE",
+                "CONTINUOUS"
+              ]
+            }
+          }
+        },
+        {
+          "description": "The mapping matches the shape of its type (rule FL-6).",
           "oneOf": [
             {
               "$ref": "#/$defs/passthrough"
@@ -1997,6 +2386,22 @@
     "mapping_fontFace": {
       "allOf": [
         {
+          "description": "A mapping type is PASSTHROUGH, DISCRETE or CONTINUOUS (rule ST-4).",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "PASSTHROUGH",
+                "DISCRETE",
+                "CONTINUOUS"
+              ]
+            }
+          }
+        },
+        {
+          "description": "The mapping matches the shape of its type (rule FL-6).",
           "oneOf": [
             {
               "$ref": "#/$defs/passthrough"
@@ -2037,6 +2442,35 @@
     "steplessMapping_fontFace": {
       "allOf": [
         {
+          "description": "A mapping type is PASSTHROUGH, DISCRETE or CONTINUOUS (rule ST-4).",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "PASSTHROUGH",
+                "DISCRETE",
+                "CONTINUOUS"
+              ]
+            }
+          }
+        },
+        {
+          "description": "This property takes no CONTINUOUS mapping (rule ST-5).",
+          "not": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "CONTINUOUS"
+              }
+            }
+          }
+        },
+        {
+          "description": "The mapping matches the shape of its type (rule FL-6).",
           "oneOf": [
             {
               "$ref": "#/$defs/passthrough"
@@ -2074,6 +2508,22 @@
     "mapping_labelPosition": {
       "allOf": [
         {
+          "description": "A mapping type is PASSTHROUGH, DISCRETE or CONTINUOUS (rule ST-4).",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "PASSTHROUGH",
+                "DISCRETE",
+                "CONTINUOUS"
+              ]
+            }
+          }
+        },
+        {
+          "description": "The mapping matches the shape of its type (rule FL-6).",
           "oneOf": [
             {
               "$ref": "#/$defs/passthrough"
@@ -2114,6 +2564,35 @@
     "steplessMapping_labelPosition": {
       "allOf": [
         {
+          "description": "A mapping type is PASSTHROUGH, DISCRETE or CONTINUOUS (rule ST-4).",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "PASSTHROUGH",
+                "DISCRETE",
+                "CONTINUOUS"
+              ]
+            }
+          }
+        },
+        {
+          "description": "This property takes no CONTINUOUS mapping (rule ST-5).",
+          "not": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "CONTINUOUS"
+              }
+            }
+          }
+        },
+        {
+          "description": "The mapping matches the shape of its type (rule FL-6).",
           "oneOf": [
             {
               "$ref": "#/$defs/passthrough"
@@ -2151,6 +2630,22 @@
     "mapping_customGraphics": {
       "allOf": [
         {
+          "description": "A mapping type is PASSTHROUGH, DISCRETE or CONTINUOUS (rule ST-4).",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "PASSTHROUGH",
+                "DISCRETE",
+                "CONTINUOUS"
+              ]
+            }
+          }
+        },
+        {
+          "description": "The mapping matches the shape of its type (rule FL-6).",
           "oneOf": [
             {
               "$ref": "#/$defs/passthrough"
@@ -2191,6 +2686,35 @@
     "steplessMapping_customGraphics": {
       "allOf": [
         {
+          "description": "A mapping type is PASSTHROUGH, DISCRETE or CONTINUOUS (rule ST-4).",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "PASSTHROUGH",
+                "DISCRETE",
+                "CONTINUOUS"
+              ]
+            }
+          }
+        },
+        {
+          "description": "This property takes no CONTINUOUS mapping (rule ST-5).",
+          "not": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "CONTINUOUS"
+              }
+            }
+          }
+        },
+        {
+          "description": "The mapping matches the shape of its type (rule FL-6).",
           "oneOf": [
             {
               "$ref": "#/$defs/passthrough"
@@ -2228,6 +2752,22 @@
     "mapping_customGraphicsPosition": {
       "allOf": [
         {
+          "description": "A mapping type is PASSTHROUGH, DISCRETE or CONTINUOUS (rule ST-4).",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "PASSTHROUGH",
+                "DISCRETE",
+                "CONTINUOUS"
+              ]
+            }
+          }
+        },
+        {
+          "description": "The mapping matches the shape of its type (rule FL-6).",
           "oneOf": [
             {
               "$ref": "#/$defs/passthrough"
@@ -2268,6 +2808,22 @@
     "mapping_unstated": {
       "allOf": [
         {
+          "description": "A mapping type is PASSTHROUGH, DISCRETE or CONTINUOUS (rule ST-4).",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "PASSTHROUGH",
+                "DISCRETE",
+                "CONTINUOUS"
+              ]
+            }
+          }
+        },
+        {
+          "description": "The mapping matches the shape of its type (rule FL-6).",
           "oneOf": [
             {
               "$ref": "#/$defs/passthrough"
@@ -2306,6 +2862,7 @@
       ]
     },
     "visualProperties": {
+      "description": "The visualProperties element (rule FL-6).",
       "type": "object",
       "properties": {
         "default": {
@@ -2321,7 +2878,10 @@
               "$ref": "#/$defs/edgeValues"
             }
           },
-          "additionalProperties": false
+          "additionalProperties": {
+            "description": "A default key other than network, node and edge (rule ST-1).",
+            "not": {}
+          }
         },
         "nodeMapping": {
           "type": "object",
@@ -2573,7 +3133,10 @@
               "$ref": "#/$defs/steplessMapping_imageSize"
             }
           },
-          "additionalProperties": false
+          "additionalProperties": {
+            "description": "A property name this block does not list. A name with another group's prefix (NETWORK_, NODE_, COMPOUND_NODE_, EDGE_) breaks ST-2 instead (rule ST-1).",
+            "not": {}
+          }
         },
         "edgeMapping": {
           "type": "object",
@@ -2693,12 +3256,16 @@
               "$ref": "#/$defs/mapping_number"
             }
           },
-          "additionalProperties": false
+          "additionalProperties": {
+            "description": "A property name this block does not list. A name with another group's prefix (NETWORK_, NODE_, COMPOUND_NODE_, EDGE_) breaks ST-2 instead (rule ST-1).",
+            "not": {}
+          }
         }
       },
-      "additionalProperties": false
+      "additionalProperties": { "description": "A key this object does not list (rule FL-5).", "not": {} }
     },
     "nodeBypass": {
+      "description": "A node bypass (rule FL-6).",
       "type": "object",
       "required": [
         "id",
@@ -2714,9 +3281,10 @@
           "$ref": "#/$defs/nodeValues"
         }
       },
-      "additionalProperties": false
+      "additionalProperties": { "description": "A key this object does not list (rule FL-5).", "not": {} }
     },
     "edgeBypass": {
+      "description": "An edge bypass (rule FL-6).",
       "type": "object",
       "required": [
         "id",
@@ -2732,9 +3300,10 @@
           "$ref": "#/$defs/edgeValues"
         }
       },
-      "additionalProperties": false
+      "additionalProperties": { "description": "A key this object does not list (rule FL-5).", "not": {} }
     },
     "visualEditorProperties": {
+      "description": "The visualEditorProperties element (rule ST-12).",
       "type": "object",
       "properties": {
         "properties": {
@@ -2772,18 +3341,19 @@
                   "$ref": "#/$defs/tableConfig"
                 }
               },
-              "additionalProperties": false
+              "additionalProperties": { "description": "A key this object does not list (rule FL-5).", "not": {} }
             }
           },
-          "additionalProperties": false
+          "additionalProperties": { "description": "A key this object does not list (rule FL-5).", "not": {} }
         }
       },
-      "additionalProperties": false,
+      "additionalProperties": { "description": "A key this object does not list (rule FL-5).", "not": {} },
       "required": [
         "properties"
       ]
     },
     "value_imageSize": {
+      "description": "An image size value (rule ST-3).",
       "type": "object",
       "required": [
         "WIDTH",
@@ -2799,11 +3369,40 @@
           "minimum": 0
         }
       },
-      "additionalProperties": false
+      "additionalProperties": { "description": "A key this object does not list (rule FL-5).", "not": {} }
     },
     "steplessMapping_imageSize": {
       "allOf": [
         {
+          "description": "A mapping type is PASSTHROUGH, DISCRETE or CONTINUOUS (rule ST-4).",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "PASSTHROUGH",
+                "DISCRETE",
+                "CONTINUOUS"
+              ]
+            }
+          }
+        },
+        {
+          "description": "This property takes no CONTINUOUS mapping (rule ST-5).",
+          "not": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "CONTINUOUS"
+              }
+            }
+          }
+        },
+        {
+          "description": "The mapping matches the shape of its type (rule FL-6).",
           "oneOf": [
             {
               "$ref": "#/$defs/passthrough"
@@ -2839,9 +3438,11 @@
       ]
     },
     "value_boolean": {
+      "description": "A boolean value (rule ST-3).",
       "type": "boolean"
     },
     "value_imagePosition": {
+      "description": "An image position value (rule ST-3).",
       "type": "object",
       "required": [
         "HORIZONTAL_ALIGN",
@@ -2887,9 +3488,10 @@
           "type": "number"
         }
       },
-      "additionalProperties": false
+      "additionalProperties": { "description": "A key this object does not list (rule FL-5).", "not": {} }
     },
     "value_edgeLabelPosition": {
+      "description": "An edge label position value (rule ST-3).",
       "type": "object",
       "required": [
         "JUSTIFICATION",
@@ -2939,11 +3541,40 @@
           ]
         }
       },
-      "additionalProperties": false
+      "additionalProperties": { "description": "A key this object does not list (rule FL-5).", "not": {} }
     },
     "mapping_boolean": {
       "allOf": [
         {
+          "description": "A mapping type is PASSTHROUGH, DISCRETE or CONTINUOUS (rule ST-4).",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "PASSTHROUGH",
+                "DISCRETE",
+                "CONTINUOUS"
+              ]
+            }
+          }
+        },
+        {
+          "description": "This property takes no CONTINUOUS mapping (rule ST-5).",
+          "not": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "CONTINUOUS"
+              }
+            }
+          }
+        },
+        {
+          "description": "The mapping matches the shape of its type (rule FL-6).",
           "oneOf": [
             {
               "$ref": "#/$defs/passthrough"
@@ -2981,6 +3612,35 @@
     "steplessMapping_imagePosition": {
       "allOf": [
         {
+          "description": "A mapping type is PASSTHROUGH, DISCRETE or CONTINUOUS (rule ST-4).",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "PASSTHROUGH",
+                "DISCRETE",
+                "CONTINUOUS"
+              ]
+            }
+          }
+        },
+        {
+          "description": "This property takes no CONTINUOUS mapping (rule ST-5).",
+          "not": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "CONTINUOUS"
+              }
+            }
+          }
+        },
+        {
+          "description": "The mapping matches the shape of its type (rule FL-6).",
           "oneOf": [
             {
               "$ref": "#/$defs/passthrough"
@@ -3018,6 +3678,35 @@
     "steplessMapping_edgeLabelPosition": {
       "allOf": [
         {
+          "description": "A mapping type is PASSTHROUGH, DISCRETE or CONTINUOUS (rule ST-4).",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "PASSTHROUGH",
+                "DISCRETE",
+                "CONTINUOUS"
+              ]
+            }
+          }
+        },
+        {
+          "description": "This property takes no CONTINUOUS mapping (rule ST-5).",
+          "not": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "CONTINUOUS"
+              }
+            }
+          }
+        },
+        {
+          "description": "The mapping matches the shape of its type (rule FL-6).",
           "oneOf": [
             {
               "$ref": "#/$defs/passthrough"
@@ -3053,12 +3742,14 @@
       ]
     },
     "value_edgeStacking": {
+      "description": "An edge stacking value (rule ST-3).",
       "enum": [
         "AUTO_BEND",
         "HAYSTACK"
       ]
     },
     "value_compoundNodeShape": {
+      "description": "A compound node shape value (rule ST-3).",
       "enum": [
         "RECTANGLE",
         "ROUND_RECTANGLE",
@@ -3072,6 +3763,7 @@
       ]
     },
     "value_controlPoints": {
+      "description": "A control points value (rule ST-3).",
       "type": "array",
       "items": {
         "type": "object",
@@ -3091,12 +3783,28 @@
             "type": "number"
           }
         },
-        "additionalProperties": false
+        "additionalProperties": { "description": "A key this object does not list (rule FL-5).", "not": {} }
       }
     },
     "mapping_edgeStacking": {
       "allOf": [
         {
+          "description": "A mapping type is PASSTHROUGH, DISCRETE or CONTINUOUS (rule ST-4).",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "PASSTHROUGH",
+                "DISCRETE",
+                "CONTINUOUS"
+              ]
+            }
+          }
+        },
+        {
+          "description": "The mapping matches the shape of its type (rule FL-6).",
           "oneOf": [
             {
               "$ref": "#/$defs/passthrough"
@@ -3137,6 +3845,22 @@
     "mapping_compoundNodeShape": {
       "allOf": [
         {
+          "description": "A mapping type is PASSTHROUGH, DISCRETE or CONTINUOUS (rule ST-4).",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "PASSTHROUGH",
+                "DISCRETE",
+                "CONTINUOUS"
+              ]
+            }
+          }
+        },
+        {
+          "description": "The mapping matches the shape of its type (rule FL-6).",
           "oneOf": [
             {
               "$ref": "#/$defs/passthrough"
@@ -3177,6 +3901,35 @@
     "steplessMapping_controlPoints": {
       "allOf": [
         {
+          "description": "A mapping type is PASSTHROUGH, DISCRETE or CONTINUOUS (rule ST-4).",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "PASSTHROUGH",
+                "DISCRETE",
+                "CONTINUOUS"
+              ]
+            }
+          }
+        },
+        {
+          "description": "This property takes no CONTINUOUS mapping (rule ST-5).",
+          "not": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "const": "CONTINUOUS"
+              }
+            }
+          }
+        },
+        {
+          "description": "The mapping matches the shape of its type (rule FL-6).",
           "oneOf": [
             {
               "$ref": "#/$defs/passthrough"
@@ -3212,6 +3965,7 @@
       ]
     },
     "tableColumn": {
+      "description": "A table column setting (rule ST-12).",
       "type": "object",
       "required": [
         "attributeName",
@@ -3228,9 +3982,10 @@
           "type": "number"
         }
       },
-      "additionalProperties": false
+      "additionalProperties": { "description": "A key this object does not list (rule FL-5).", "not": {} }
     },
     "tableConfig": {
+      "description": "A table display configuration (rule ST-12).",
       "type": "object",
       "required": [
         "columnConfiguration"
@@ -3252,7 +4007,7 @@
           ]
         }
       },
-      "additionalProperties": false
+      "additionalProperties": { "description": "A key this object does not list (rule FL-5).", "not": {} }
     }
   }
 }
