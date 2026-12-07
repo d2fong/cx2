@@ -514,6 +514,7 @@ export const SPEC_RULES = [
       '- The last entry in the document MUST be `status`, holding exactly one element with `"success": true`.',
       '- No other entry MAY be `status`.',
       '- A writer that fails part-way ends with `"success": false` and an `error`; that document is invalid (`FL-7`).',
+      '- A non-empty `error` with `"success": true` does not affect streamability. Validators report it as an `SD-1` diagnostic with severity `warning` ([`core.md`](core.md) section 1 "Diagnostics"). An empty `error` yields nothing.',
     ],
   },
   {
@@ -535,6 +536,7 @@ export const SPEC_RULES = [
     level: 'MUST',
     text: [
       '- Each `metaData` element MUST name one aspect; within a single `metaData` entry, an aspect name MUST appear at most once:',
+      '- SD-3 applies to the first two `metaData` entries. A third entry breaks `SD-2`; its elements are not checked and state no counts.',
       '- When both pre- and post-metadata name the same aspect, the post-metadata entry replaces the pre-metadata entry.',
       '- Additional keys (such as CX1-era `version`, `idCounter`, `propertyCounter`, `consistencyGroup`) are valid.',
       '- An aspect does not require a `metaData` entry; readers count what they read.',
@@ -547,6 +549,7 @@ export const SPEC_RULES = [
     level: 'MUST',
     text: [
       '- Every `elementCount` MUST equal the actual number of elements the document holds for that aspect (`0` if the aspect is absent).',
+      '- The actual number sums the arrays of every entry with that aspect name. A repeated aspect also breaks `SD-6`; the count still covers every entry.',
       '- `metaData` is derived data: exporters MUST recount on every write.',
       '- A `metaData` element without `elementCount` states no count and cannot violate this rule.',
     ],
@@ -558,6 +561,10 @@ export const SPEC_RULES = [
     level: 'MUST',
     text: [
       '- `attributeDeclarations` MUST precede `networkAttributes`, `nodes`, and `edges` whenever those aspects use declared columns.',
+      '- An aspect uses declared columns when one of its elements has a key that names a declared column of its table:',
+      '  - `networkAttributes`: a key of the element names a column declared under `networkAttributes`.',
+      "  - `nodes`, `edges`: a key of the element's `v` names a column declared under that aspect, or that column's alias `a`.",
+      '- A key that names no declared column does not count; core rules cover it. A document without `attributeDeclarations` cannot break this rule.',
       '- No other ordering is required (`edges` MAY precede `nodes`; bypasses MAY precede their target elements).',
       '- **Exporter advice:** SHOULD write aspects in standard order: descriptor, `metaData`, `attributeDeclarations`, `networkAttributes`, `nodes`, `edges`, `visualProperties`, `nodeBypasses`, `edgeBypasses`, `visualEditorProperties`, other aspects, `status`.',
     ],
