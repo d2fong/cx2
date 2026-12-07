@@ -371,6 +371,7 @@ export const SPEC_RULES = [
       '- Keys compare by code point after escapes are decoded: `"id"` and `"\\u0069d"` are the same key. Validators MUST detect repeats from the text, not the parsed value.',
       '- Key order is not significant for validity. A round trip need not keep key order.',
       '- Each `pattern` in the schema is an ECMA-262 regular expression (JSON Schema 2020-12, section 6.4): `$` matches only at the end of the string, so `"2.0\\n"` does not match `^2\\.[0-9]+$`.',
+      '- A validator in another language MUST give the ECMA-262 result. Python `re` and `java.util.regex` let `$` match before a final `\\n`: anchor with `\\Z` (Python) or `\\z` (Java), or reject a final newline in code.',
       '- Places where arbitrary keys ARE permitted:',
     ],
   },

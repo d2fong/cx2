@@ -7,9 +7,17 @@ import { readFileSync } from 'node:fs'
 import Ajv from 'ajv/dist/2020.js'
 
 const schemaUrl = new URL('../spec/core.schema.json', import.meta.url)
-const validateSchema = new Ajv({ allErrors: true, strict: false }).compile(
-  JSON.parse(readFileSync(schemaUrl, 'utf8')),
-)
+export const coreSchema = JSON.parse(readFileSync(schemaUrl, 'utf8'))
+const validateSchema = new Ajv({ allErrors: true, strict: false }).compile(coreSchema)
+
+/** core.schema.json under ajv. Returns the errors; [] when the value matches. */
+export function ajvSchemaErrors(doc) {
+  if (validateSchema(doc)) return []
+  const errors = validateSchema.errors
+    .filter((e) => !['oneOf', 'anyOf', 'allOf'].includes(e.keyword))
+    .map((e) => `${e.instancePath || '/'} ${e.message}`)
+  return errors.length > 0 ? errors : ['does not match']
+}
 
 const I32_MAX = 2147483647
 const I32_MIN = -2147483648
@@ -213,7 +221,9 @@ function jsonProblems(value) {
  * Returns { valid, doc, problems }. doc is undefined when the text is not JSON.
  */
 // input: the file's bytes, or text that is already decoded.
-export function checkCore(input) {
+// schemaCheck: value => schema errors; ajv by default, tools/schema.mjs in run.mjs.
+// schema in the result is true when the value matches core.schema.json.
+export function checkCore(input, schemaCheck = ajvSchemaErrors) {
   let text = input
   let bom = false
   if (typeof input !== 'string') {
@@ -235,13 +245,8 @@ export function checkCore(input) {
   const json = jsonProblems(doc)
   if (json.lone) problems.push('FL-8: a \\u escape yields a lone surrogate')
   if (json.depth > 64) problems.push(`FL-10: nests ${json.depth} deep, past 64`)
-  if (!validateSchema(doc)) {
-    for (const e of validateSchema.errors) {
-      if (['oneOf', 'anyOf', 'allOf'].includes(e.keyword)) continue
-      problems.push(`schema: ${e.instancePath || '/'} ${e.message}`)
-    }
-    if (problems.length === 0) problems.push('schema: does not match')
-  }
+  const schemaErrors = schemaCheck(doc)
+  for (const e of schemaErrors) problems.push(`schema: ${e}`)
   if (Array.isArray(doc)) problems.push(...checkRules(doc))
-  return { valid: problems.length === 0, doc, problems: [...new Set(problems)] }
+  return { valid: problems.length === 0, schema: schemaErrors.length === 0, doc, problems: [...new Set(problems)] }
 }

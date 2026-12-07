@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "core.schema.json",
+  "$id": "https://raw.githubusercontent.com/d2fong/cx2/main/spec/core.schema.json",
   "title": "CX2 core document (draft)",
   "description": "The JSON shape of a valid CX2 core document. Draft of 2026-12-03. Rules the schema cannot state are numbered in core.md: unique ids, references, values against declared types, aliases, one aspect per name, continuous range coverage, discrete keys.",
   "type": "array",

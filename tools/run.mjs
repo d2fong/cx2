@@ -7,7 +7,8 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 import Ajv from 'ajv/dist/2020.js'
-import { checkCore } from './core.mjs'
+import { checkCore as checkCoreAjv, coreSchema } from './core.mjs'
+import { compileSchema } from './schema.mjs'
 import { checkHcx } from './hcx.mjs'
 import { checkCustomGraphics } from './custom-graphics.mjs'
 import { checkStreamable } from './streamable.mjs'
@@ -34,10 +35,27 @@ const streamResult = (doc) => {
   return { state: result.streamable ? 'streamable' : 'not-streamable', rules: rulesOf(result.problems), problems: result.problems }
 }
 
+// Every core check runs twice: core.schema.json under ajv, and under
+// tools/schema.mjs (no dependencies, ECMA-262 patterns). The two must give
+// the same schema verdict and the same core verdict on every document, so
+// each manifest verdict below holds under both.
+const localSchema = compileSchema(coreSchema)
+const disagreements = []
+let schemaRuns = 0
+const checkCore = (input, file) => {
+  const ajv = checkCoreAjv(input)
+  const local = checkCoreAjv(input, localSchema)
+  schemaRuns++
+  if (ajv.schema !== local.schema || ajv.valid !== local.valid) {
+    disagreements.push(`${file}: ajv says ${ajv.schema ? 'match' : 'no match'}, tools/schema.mjs says ${local.schema ? 'match' : `no match ${localSchema(local.doc).slice(0, 3).join('; ')}`}`)
+  }
+  return ajv
+}
+
 const files = process.argv.slice(2)
 if (files.length > 0) {
   for (const file of files) {
-    const core = checkCore(readFileSync(file))
+    const core = checkCore(readFileSync(file), file)
     const hcx = hcxResult(core.doc)
     console.log(file)
     console.log(`  core: ${core.valid ? 'valid' : 'invalid'}`)
@@ -91,7 +109,7 @@ for (const dir of ['core', 'streamable', 'extensions/hcx', 'extensions/custom-gr
 // failure carries no rule id.
 for (const c of load('core').cases) {
   total++
-  const core = checkCore(read('core', c.file))
+  const core = checkCore(read('core', c.file), c.file)
   const got = core.valid ? 'valid' : 'invalid'
   if (got !== c.expect) failures.push(`${c.file}: core expected ${c.expect}, got ${got} ${core.problems.join('; ')}`)
 }
@@ -100,7 +118,7 @@ for (const c of load('core').cases) {
 for (const c of load('extensions/hcx').cases) {
   total++
   const file = `extensions/hcx/${c.file}`
-  const core = checkCore(read('extensions/hcx', c.file))
+  const core = checkCore(read('extensions/hcx', c.file), file)
   if (!core.valid) failures.push(`${file}: not valid core CX2: ${core.problems.join('; ')}`)
   const hcx = hcxResult(core.doc)
   if (hcx.state !== c.expect || !same(hcx.rules, c.rules ?? [])) {
@@ -112,7 +130,7 @@ for (const c of load('extensions/hcx').cases) {
 for (const c of load('extensions/custom-graphics').cases) {
   total++
   const file = `extensions/custom-graphics/${c.file}`
-  const core = checkCore(read('extensions/custom-graphics', c.file))
+  const core = checkCore(read('extensions/custom-graphics', c.file), file)
   if (!core.valid) failures.push(`${file}: not valid core CX2: ${core.problems.join('; ')}`)
   const graphics = graphicsResult(core.doc)
   if (graphics.state !== c.expect || !same(graphics.rules, c.rules ?? [])) {
@@ -124,7 +142,7 @@ for (const c of load('extensions/custom-graphics').cases) {
 for (const c of load('streamable').cases) {
   total++
   const file = `streamable/${c.file}`
-  const core = checkCore(read('streamable', c.file))
+  const core = checkCore(read('streamable', c.file), file)
   const got = core.valid ? 'valid' : 'invalid'
   if (got !== c.core) failures.push(`${file}: core expected ${c.core}, got ${got} ${core.problems.slice(0, 3).join('; ')}`)
   const stream = streamResult(core.doc)
@@ -137,7 +155,7 @@ for (const c of load('streamable').cases) {
 for (const c of load('real').cases) {
   total++
   const file = `real/${c.file}`
-  const core = checkCore(read('real', c.file))
+  const core = checkCore(read('real', c.file), file)
   const got = core.valid ? 'valid' : 'invalid'
   if (got !== c.core) failures.push(`${file}: core expected ${c.core}, got ${got} ${core.problems.slice(0, 3).join('; ')}`)
   const hcx = hcxResult(core.doc)
@@ -152,6 +170,8 @@ for (const c of load('real').cases) {
   }
 }
 
+for (const d of disagreements) failures.push(d)
 for (const f of failures) console.log(`FAIL ${f}`)
 console.log(`${total} cases, ${failures.length} failures; 5 manifests checked against manifest.schema.json`)
+console.log(`core.schema.json under ajv and tools/schema.mjs: ${schemaRuns} documents, ${disagreements.length} disagreements`)
 process.exit(failures.length === 0 ? 0 : 1)

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "manifest.schema.json",
+  "$id": "https://raw.githubusercontent.com/d2fong/cx2/main/conformance/manifest.schema.json",
   "title": "CX2 conformance manifest",
   "description": "Format of every conformance/**/manifest.json. README.md, section 'Conformance manifests', states what each key means.",
   "type": "object",

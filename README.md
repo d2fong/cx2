@@ -27,7 +27,8 @@ Unofficial draft specification (`0.1.0-draft`) of the **CX2 network file format*
   - `real/`: 5 real-world tool exports (NDEx, Cytoscape Web, Desktop, HCX)
   - `probes/`: 8 unspec'd extension probes (no expected result)
 - `evidence/`: Cytoscape Desktop test runs and fixtures cited by the appendices
-- `tools/`: test runner (`ajv` only) that checks every manifest against `manifest.schema.json` and the spec, and the importer conformance run (`import-run.mjs`)
+- `tools/`: test runner (`ajv` is its one dependency) that checks every manifest against `manifest.schema.json` and the spec, and the importer conformance run (`import-run.mjs`)
+  - `schema.mjs`: a second JSON Schema 2020-12 evaluator with no dependencies. `run.mjs` runs `core.schema.json` under both `ajv` and `schema.mjs` on every case, and fails when the two verdicts differ.
 - `packages/`
   - `validator/`: example validator in TypeScript: every rule, no runtime dependencies, passes all 233 cases
 - `VERSION`: specification version (distinct from a document's `CXVersion`)
@@ -53,7 +54,7 @@ node tools/run.mjs <file.cx2>
 
 ## Implementing a validator
 
-1. Read [`spec/core.md`](spec/core.md) and apply [`spec/core.schema.json`](spec/core.schema.json).
+1. Read [`spec/core.md`](spec/core.md) and apply [`spec/core.schema.json`](spec/core.schema.json). Its `$id` is `https://raw.githubusercontent.com/d2fong/cx2/main/spec/core.schema.json`; every `$ref` is local, so no fetch is needed. Run each `pattern` as an ECMA-262 regular expression (`core.md` `FL-6`).
 2. Implement the programmatic checks listed under *"What the schema does not check"* in `spec/core.md`.
 3. Run every case in `conformance/core/manifest.json` (read files as raw bytes — `ER7.cx2` is malformed JSON and `FL-8` cases test invalid UTF-8 / BOM).
 
@@ -128,5 +129,4 @@ The run takes every case whose core result is `valid`, from every manifest. A ca
 ## Not in this draft
 
 - Extension specifications for `cyWebVisualStyles`, `tableVisualProperties`, and `cySubNetworks`.
-- A stable `$id` URL for `core.schema.json`.
 - Reference implementations (`packages/` is reserved for them).
