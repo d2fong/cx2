@@ -398,7 +398,7 @@
       "file": "cases/N1.cx2",
       "expect": "invalid",
       "rules": [
-        "FL-6"
+        "NW-1"
       ]
     },
     {
@@ -433,7 +433,7 @@
       "file": "cases/IM6.cx2",
       "expect": "invalid",
       "rules": [
-        "FL-6"
+        "NW-13"
       ]
     },
     {
@@ -671,7 +671,7 @@
       "file": "cases/MP2.cx2",
       "expect": "invalid",
       "rules": [
-        "FL-6"
+        "ST-6"
       ]
     },
     {
@@ -1151,6 +1151,87 @@
       "rules": [
         "FL-10"
       ]
+    },
+    {
+      "file": "cases/NW-13-X-ONLY.cx2",
+      "expect": "invalid",
+      "rules": [
+        "NW-13"
+      ],
+      "note": "A node has x and no y."
+    },
+    {
+      "file": "cases/NW-13-Z-NO-Y.cx2",
+      "expect": "invalid",
+      "rules": [
+        "NW-13"
+      ],
+      "note": "A node has x and z and no y."
+    },
+    {
+      "file": "cases/FL-6-REPEATED-KEY.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-6"
+      ],
+      "note": "The node declarations repeat the key name with the same value. The parsed value is valid; only the text shows the repeat. A repeated column name (NW-8) is reported as FL-6."
+    },
+    {
+      "file": "cases/FL-6-REPEATED-KEY-ESCAPED.cx2",
+      "expect": "invalid",
+      "rules": [
+        "FL-6"
+      ],
+      "note": "A node has the key id twice, once spelled with the escape for 0069. Keys compare after escapes are decoded."
+    },
+    {
+      "file": "cases/MN4-DIFFERENT.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-8"
+      ],
+      "note": "MN4 with different values at the bound both neighbours include: 30 and 20 at 1."
+    },
+    {
+      "file": "cases/NW-1-MAX-ID.cx2",
+      "expect": "valid",
+      "targets": [
+        "NW-1",
+        "NW-2",
+        "NW-3"
+      ],
+      "note": "Node ids 2^53 - 1 and -(2^53 - 1); the edge id, s and t use them."
+    },
+    {
+      "file": "cases/NW-1-OVER-MAX-ID.cx2",
+      "expect": "invalid",
+      "rules": [
+        "NW-1"
+      ],
+      "note": "A node id of 2^53."
+    },
+    {
+      "file": "cases/NW-3-SELF-LOOP.cx2",
+      "expect": "valid",
+      "targets": [
+        "NW-3"
+      ]
+    },
+    {
+      "file": "cases/NW-3-PARALLEL-EDGES.cx2",
+      "expect": "valid",
+      "targets": [
+        "NW-3"
+      ],
+      "note": "Two edges from node 0 to node 1 and one back."
+    },
+    {
+      "file": "cases/NW-2-SHARED-ID.cx2",
+      "expect": "valid",
+      "targets": [
+        "NW-2"
+      ],
+      "note": "Nodes 7 and 8, edges 7 and 8."
     }
   ]
 }

@@ -35,6 +35,14 @@
       ]
     },
     {
+      "file": "cases/valid-dag.cx2",
+      "expect": "valid",
+      "targets": [
+        "HCX-4"
+      ],
+      "note": "Node 3 has two parents, nodes 1 and 2. Node 0 is the only root."
+    },
+    {
       "file": "cases/not-hcx-other-schema.cx2",
       "expect": "not-hcx",
       "targets": [

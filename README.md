@@ -1,6 +1,6 @@
 # CX2 Specification
 
-Unofficial draft specification (`0.1.0-draft`) of the **CX2 network file format**: normative rules, JSON Schema 2020-12, and 238 conformance cases. Not written or reviewed by the Cytoscape or NDEx teams.
+Unofficial draft specification (`0.1.0-draft`) of the **CX2 network file format**: normative rules, JSON Schema 2020-12, and 258 conformance cases. Not written or reviewed by the Cytoscape or NDEx teams.
 
 - **Published CX2 page:** <https://cytoscape.org/cx/cx2/specification/cytoscape-exchange-format-specification-(version-2)/>
 - **Licence:** MIT (spec, schema, conformance cases, and tools). Real-world files in `conformance/real/` keep their original terms (`2496d8c5-….cx2` is CC0 / WikiPathways).
@@ -19,10 +19,10 @@ Unofficial draft specification (`0.1.0-draft`) of the **CX2 network file format*
     - `custom-graphics.md`: custom graphics extension (`CG-1` to `CG-5`)
 - `conformance/`: test cases; every folder except `probes/` has a `manifest.json`
   - `manifest.schema.json`: JSON Schema (2020-12) every `manifest.json` matches
-  - `core/`: 140 core cases
+  - `core/`: 159 core cases
   - `streamable/`: 33 streamable cases
   - `extensions/`
-    - `hcx/`: 20 HCX cases
+    - `hcx/`: 21 HCX cases
     - `custom-graphics/`: 40 custom graphics cases
   - `real/`: 5 real-world tool exports (NDEx, Cytoscape Web, Desktop, HCX)
   - `probes/`: 8 unspec'd extension probes (no expected result)
@@ -30,7 +30,7 @@ Unofficial draft specification (`0.1.0-draft`) of the **CX2 network file format*
 - `tools/`: test runner (`ajv` is its one dependency) that checks every manifest against `manifest.schema.json` and the spec, and the importer conformance run (`import-run.mjs`)
   - `schema.mjs`: a second JSON Schema 2020-12 evaluator with no dependencies. `run.mjs` runs `core.schema.json` under both `ajv` and `schema.mjs` on every case, and fails when the two verdicts differ.
 - `packages/`
-  - `validator/`: example validator in TypeScript: every rule, no runtime dependencies, passes all 233 cases
+  - `validator/`: example validator in TypeScript: every rule, no runtime dependencies, passes all 253 cases
 - `VERSION`: specification version (distinct from a document's `CXVersion`)
 
 ---

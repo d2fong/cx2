@@ -3,7 +3,7 @@
 Example validator for the CX2 spec in this repository. It shows one way to implement every rule in `spec/`: core, streamable, HCX and custom graphics.
 
 - TypeScript, no runtime dependencies. Node 22.18 or later runs the `.ts` files directly.
-- Passes all 233 cases in `conformance/` (140 core, 33 streamable, 20 HCX, 40 custom graphics).
+- Passes all 253 cases in `conformance/` (159 core, 33 streamable, 21 HCX, 40 custom graphics).
 - Not normative. Where it and `spec/` disagree, `spec/` wins.
 - Copied from `src/spec/` of cw/cx2, a private TypeScript package for CX2 documents. Its importer (`importSpec`) stays there, because it builds that package's document model.
 

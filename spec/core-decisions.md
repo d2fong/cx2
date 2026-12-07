@@ -24,7 +24,7 @@ who ruled what, which files the rules affect and what is not verified.
 | Q12 | Which column types does a passthrough mapping read? | The table under ST-9, by value type. Two entries differ from `checkMappingRules.ts:36-98` and need a Desktop check (Not verified). |
 | Q11 | Which other objects are closed? | Every object the document defines, including each nested visual property value. FL-6 lists the places left open and why. |
 | Q10 | Is a document whose `status` reports failure valid? | No (FL-7). A missing `status` stays valid in the core, as ruled. |
-| Q9 | Is a bound included by both neighbours invalid? | Only when the two give it different values. Included by neither is invalid (ST-8). The MN4 probe has the same value on both sides and is now valid; it needs a differing-value variant. |
+| Q9 | Is a bound included by both neighbours invalid? | Only when the two give it different values. Included by neither is invalid (ST-8). The MN4 probe has the same value on both sides and is now valid; case `MN4-DIFFERENT` gives the bound two values and is invalid. |
 | Q8b | Does the spec state a fallback value for a property the `default` block omits? | No. The renderer chooses (ST-11). Appendix B lists Desktop's values for reference; it is not filled yet. |
 | Q7 | Which descriptor keys are core? | `CXVersion` and `hasFragments`. The descriptor is closed. `streamable.md` makes `hasFragments: true` not streamable (S-Q1). |
 | Q15 | Is `visualEditorProperties` with no element, or an element without `properties`, invalid? | Yes. The aspect may be absent. When present it holds exactly one element, and `properties` is required. |
@@ -221,20 +221,20 @@ neither does.
 | AI6 | NW-6 | invalid | schema, rule check |
 | A8 | NW-4 | invalid | rule check |
 | A9 | NW-4 | invalid | rule check |
-| IM4 | NW-7 | invalid (was warn) | schema, rule check |
-| IM4-NETWORK | NW-7 | invalid | schema, rule check |
+| IM4 | NW-7 | valid (Q21; was warn) | passes |
+| IM4-NETWORK | NW-7 | valid (Q21) | passes |
 | X-NET-ATTR-COUNT | FL-4 | invalid | schema |
 | X-NAME-NOT-STRING | NW-14 | invalid | schema |
 | X-NAME-NOT-STRING-NAME | NW-14 | invalid | schema |
 | IM5 | FL-6 | invalid | schema |
 | IM5-NODE | FL-6 | invalid | schema |
 | X-ELEMENT-UNKNOWN-KEY | FL-5 | invalid | schema |
-| N1 | FL-6 | invalid | schema |
+| N1 | NW-1 | invalid | schema |
 | N2 | NW-1 | invalid | rule check |
 | N3 | NW-14 | valid | passes |
 | N4 | NW-13 | valid (was reject) | passes |
 | N5 | NW-13 | valid (was reject) | passes |
-| IM6 | FL-6 | invalid | schema |
+| IM6 | NW-13 | invalid | schema |
 | E1 | FL-6 | invalid | schema |
 | E2 | NW-2 | invalid | rule check |
 | E3 | FL-6 | invalid | schema |
@@ -268,11 +268,11 @@ neither does.
 | SD3 | ST-2 | invalid | schema |
 | MC1 | ST-5 | invalid | schema |
 | MC3 | ST-2 | invalid | schema |
-| MP2 | FL-6 | invalid | schema |
+| MP2 | ST-6 | invalid | schema |
 | MD2 | ST-7 | invalid | rule check |
 | MN2 | ST-8 | invalid | rule check |
 | MN3 | ST-8 | invalid | rule check |
-| MN4 | ST-8 | valid when both sides give the same value; else invalid | passes (the probe has the same value) |
+| MN4 | ST-8 | valid when both sides give the same value; else invalid | passes (the probe has the same value; case `MN4-DIFFERENT` has different values and is invalid) |
 | MI1 | ST-9 | valid (was warn) | passes |
 | MI2 | ST-9 | valid (was warn) | passes |
 | MI3 | ST-9 | valid (was warn) | passes |
@@ -311,3 +311,23 @@ neither does.
 
 - 139 of 139 probes match the core status.
 - A row with status "not core" has no expected result.
+- `IM4` and `IM4-NETWORK` hold a null cell and a null network attribute. Ruling Q21 made both valid; the rows said invalid until 2026-12-07.
+- `N1` (a node with no `id`) and `MP2` (a `map` on a passthrough mapping) were listed under FL-6. The schema rejects both, and each breaks a narrower rule: NW-1 and ST-6. `IM6` (a node whose `x` is a string) moved from FL-6 to NW-13 for the same reason.
+
+### Cases with no matrix row
+
+Added 2026-12-07. None has a row in the validator matrix; the example validator in `packages/validator` gives each the result below.
+
+| Case | Rule | Core status |
+| --- | --- | --- |
+| NW-13-X-ONLY | NW-13 | invalid: `x` without `y` |
+| NW-13-Z-NO-Y | NW-13 | invalid: `x` and `z` without `y` |
+| FL-6-REPEATED-KEY | FL-6 | invalid: node declarations repeat `name`. A repeated column name (NW-8) is always a repeated key. |
+| FL-6-REPEATED-KEY-ESCAPED | FL-6 | invalid: a node has `id` twice, once escaped |
+| MN4-DIFFERENT | ST-8 | invalid: both neighbours include a bound, with different values |
+| NW-1-MAX-ID | NW-1 | valid: ids `2^53 - 1` and `-(2^53 - 1)` |
+| NW-1-OVER-MAX-ID | NW-1 | invalid: node id `2^53` |
+| NW-3-SELF-LOOP | NW-3 | valid |
+| NW-3-PARALLEL-EDGES | NW-3 | valid |
+| NW-2-SHARED-ID | NW-2 | valid: a node and an edge share ids 7 and 8 |
+| `extensions/hcx` valid-dag | HCX-4 | valid HCX: a node with two parents |

@@ -1,7 +1,8 @@
 // Checks a document against the core: the schema, then the rules the schema
 // cannot state (core.md, "What the schema does not check").
 // A test tool for the conformance cases. Not a reference implementation.
-// Not checked: a repeated key inside one JSON object (FL-6). JSON.parse hides it.
+// A repeated key inside one JSON object (FL-6) is found by a scan of the text:
+// JSON.parse hides it.
 
 import { readFileSync } from 'node:fs'
 import Ajv from 'ajv/dist/2020.js'
@@ -217,6 +218,46 @@ function jsonProblems(value) {
 }
 
 /**
+ * FL-6 repeated keys, from text JSON.parse accepted. Keys compare after
+ * escapes are decoded. Returns each repeated key once per repeat.
+ */
+function repeatedKeys(text) {
+  const out = []
+  const stack = [] // a Set of keys for an open object, null for an open array
+  let expectKey = false
+  let i = 0
+  while (i < text.length) {
+    const ch = text[i]
+    if (ch === '"') {
+      let j = i + 1
+      while (text[j] !== '"') j += text[j] === '\\' ? 2 : 1
+      if (expectKey) {
+        const key = JSON.parse(text.slice(i, j + 1))
+        const keys = stack[stack.length - 1]
+        if (keys.has(key)) out.push(key)
+        keys.add(key)
+        expectKey = false
+      }
+      i = j + 1
+      continue
+    }
+    if (ch === '{') {
+      stack.push(new Set())
+      expectKey = true
+    } else if (ch === '[') {
+      stack.push(null)
+    } else if (ch === '}' || ch === ']') {
+      stack.pop()
+      expectKey = false
+    } else if (ch === ',') {
+      expectKey = stack[stack.length - 1] !== null
+    }
+    i++
+  }
+  return out
+}
+
+/**
  * Checks CX2 text against the core.
  * Returns { valid, doc, problems }. doc is undefined when the text is not JSON.
  */
@@ -245,6 +286,7 @@ export function checkCore(input, schemaCheck = ajvSchemaErrors) {
   const json = jsonProblems(doc)
   if (json.lone) problems.push('FL-8: a \\u escape yields a lone surrogate')
   if (json.depth > 64) problems.push(`FL-10: nests ${json.depth} deep, past 64`)
+  for (const key of repeatedKeys(text)) problems.push(`FL-6: an object repeats the key ${JSON.stringify(key)}`)
   const schemaErrors = schemaCheck(doc)
   for (const e of schemaErrors) problems.push(`schema: ${e}`)
   if (Array.isArray(doc)) problems.push(...checkRules(doc))
