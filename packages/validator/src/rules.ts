@@ -1,5 +1,5 @@
-// The rule table of the public CX2 spec (github.com/d2fong/cx2), as vendored
-// in test/conformance/spec/ (T194). One entry per `**<ID> — <title>:**`
+// The rule table of the public CX2 spec (github.com/d2fong/cx2): the rules
+// of the pages in spec/. One entry per `**<ID> — <title>:**`
 // block. `text` holds the block's bullet lines verbatim, nested bullets with
 // their indentation; tables, code and prose between them are left out.
 // rules.test.ts re-extracts every block from the markdown and compares.

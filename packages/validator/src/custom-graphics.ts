@@ -1,5 +1,5 @@
-// The custom graphics extension of the spec validator (T201): CG-1..CG-5 of
-// test/conformance/spec/extensions/custom-graphics.md. A custom graphics
+// The custom graphics extension of the spec validator: CG-1..CG-5 of
+// spec/extensions/custom-graphics.md section 3, "Rules". A custom graphics
 // value is the value of NODE_CUSTOMGRAPHICS_1..9 in `default.node`, in a
 // DISCRETE `nodeMapping` map `vp`, or in a `nodeBypasses` element `v`.
 // A PASSTHROUGH mapping holds no value, so it is not checked. Core checks

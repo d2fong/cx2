@@ -1,5 +1,6 @@
-// The byte reader of the spec validator (T196). It checks the rules that need
-// the raw bytes or the source text, before any value is read:
+// The byte reader of the spec validator. It checks the rules of spec/core.md
+// section 4, "The file", that need the raw bytes or the source text, before
+// any value is read:
 //
 // - FL-8: UTF-8 with no byte order mark, and no `\u` escape that yields a
 //   lone surrogate (loneSurrogate).
@@ -10,7 +11,7 @@
 //   so a duplicate is visible only in the text.
 //
 // Values come from native `JSON.parse`. A colon count then shows whether
-// any object repeats a key (colons.ts, T207); only then does one scan of the
+// any object repeats a key (colons.ts); only then does one scan of the
 // bytes track the keys of each open object (findDuplicateKeys).
 
 import {

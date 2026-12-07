@@ -1,4 +1,4 @@
-// The FL-6 fast path (T207). After `JSON.parse` accepts a text, every ':'
+// The fast path for FL-6 unique keys (spec/core.md section 4). After `JSON.parse` accepts a text, every ':'
 // outside a string separates one object member. `JSON.parse` keeps one
 // property per distinct key (escaped or not, `__proto__` included), so the
 // outside-string colon count equals the parsed own-property count exactly

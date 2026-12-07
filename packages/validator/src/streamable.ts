@@ -1,5 +1,5 @@
-// The streamable profile (T199): SD-1..SD-7 of the vendored
-// test/conformance/spec/streamable.md. validateSpec runs these on top of the
+// The streamable profile: SD-1..SD-7 of spec/streamable.md section 3,
+// "Rules". validateSpec runs these on top of the
 // core checks when the profile is 'streamable'. Every check guards the
 // shapes it reads, so it runs on a document the core rejects.
 

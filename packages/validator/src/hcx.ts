@@ -1,5 +1,5 @@
-// The HCX extension of the spec validator (T200): HCX-1..HCX-8 of
-// test/conformance/spec/extensions/hcx.md. The rules apply only to a
+// The HCX extension of the spec validator: HCX-1..HCX-8 of
+// spec/extensions/hcx.md section 3, "Rules". The rules apply only to a
 // document whose network attribute `ndexSchema` is "hierarchy_v0.1" (HCX-1).
 // Columns match by declared name; a node's value is its `v` entry, under the
 // column's alias when it has one, or else the column default.

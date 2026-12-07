@@ -1,5 +1,5 @@
-// The spec validator (T198): checks a CX2 document against the public core
-// spec vendored in test/conformance/spec/core.md. Three stages:
+// The spec validator: checks a CX2 document against the core spec,
+// spec/core.md. Three stages:
 //
 // 1. readSpec (read.ts): FL-8, FL-1, FL-10 and FL-6 repeated keys, from the
 //    bytes.
@@ -11,13 +11,15 @@
 //    One pass per aspect over the arrays. The checks guard every shape, so
 //    they run on a document the schema rejects.
 //
-// The streamable profile (T199) adds SD-1..SD-7 (streamable.ts). It runs
+// The streamable profile adds SD-1..SD-7 of spec/streamable.md
+// (streamable.ts). It runs
 // the core checks without the second metaData aspect, which SD-2 allows.
 // Other aspects in that entry, and FL-2 on the entry, are still checked.
 //
-// Every profile then runs HCX-1..HCX-8 (hcx.ts, T200) and reports the result
-// in `hcx`, apart from `valid`. It then runs CG-1..CG-5 (custom-graphics.ts,
-// T201) and reports the result in `customGraphics`, also apart from `valid`.
+// Every profile then runs HCX-1..HCX-8 of spec/extensions/hcx.md (hcx.ts)
+// and reports the result in `hcx`, apart from `valid`. It then runs
+// CG-1..CG-5 of spec/extensions/custom-graphics.md (custom-graphics.ts) and
+// reports the result in `customGraphics`, also apart from `valid`.
 
 import {
   checkCustomGraphics,
@@ -460,7 +462,7 @@ function checkAliases(
 
 /**
  * NW-4, NW-6, NW-7 and NW-10 over one `v` object or network element. Its
- * path is `base + row + suffix`, built only for a diagnostic (T206).
+ * path is `base + row + suffix`, built only for a diagnostic.
  */
 function checkValues(
   values: Json,
