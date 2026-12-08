@@ -11,7 +11,7 @@ This specification defines the **CX2 core format** for a single network.
 
 **Sources:**
 - "Cytoscape Exchange Format Specification (Version 2)", 2025-07-22, <https://cytoscape.org/cx/cx2/specification/cytoscape-exchange-format-specification-(version-2)/>.
-- "CX2 Visual Styles", 2025-02-10, <https://cytoscape.org/cx/cx2/cx2-visual-styles/>. Section 3 takes the Desktop names, the Desktop value conversions and `nodeImageFit` from it. `core-decisions.md` lists where the spec departs from it.
+- "CX2 Visual Styles", 2025-02-10, <https://cytoscape.org/cx/cx2/cx2-visual-styles/>. Section 3 takes the Desktop names, the Desktop value conversions and `nodeImageFit` from it. `core-decisions.md` lists where the spec departs from it. The page text as read is in [`evidence/visual-styles-page/page.txt`](../evidence/visual-styles-page/page.txt).
 
 **Keywords:**
 - **MUST / MUST NOT** — Validity requirement. Breaking a MUST bullet of any rule in sections 2–5 makes the document invalid.
