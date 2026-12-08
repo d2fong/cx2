@@ -50,7 +50,7 @@ for (const file of cases) {
 
 describe('schema.gen.ts against ajv', () => {
   it('reads every conformance case', () => {
-    assert.equal(cases.length, 243)
+    assert.equal(cases.length, 255)
     // Cases readSpec gives no value for: not UTF-8, or not JSON.
     assert.equal(unreadable, 4)
   })
@@ -62,9 +62,9 @@ describe('schema.gen.ts against ajv', () => {
     )
   })
 
-  it('rejects 83 of the 239 parsed cases', () => {
+  it('rejects 93 of the 251 parsed cases', () => {
     const rejected = verdicts.filter((entry) => entry.generated === 'reject')
-    assert.deepEqual([rejected.length, verdicts.length], [83, 239])
+    assert.deepEqual([rejected.length, verdicts.length], [93, 251])
   })
 
   it('matchesCoreSchema agrees with coreSchemaErrors', () => {
