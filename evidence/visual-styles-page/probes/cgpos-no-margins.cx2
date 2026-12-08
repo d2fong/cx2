@@ -1,0 +1,9 @@
+[
+{"CXVersion":"2.0","hasFragments":false},
+{"metaData":[{"name":"nodes","elementCount":2},{"name":"edges","elementCount":1},{"name":"visualProperties","elementCount":1},{"name":"attributeDeclarations","elementCount":1}]},
+{"attributeDeclarations":[{"nodes":{"n":{"d":"string"}}}]},
+{"nodes":[{"id":0},{"id":1}]},
+{"edges":[{"id":0,"s":0,"t":1}]},
+{"visualProperties":[{"default":{"network":{},"node":{"NODE_CUSTOMGRAPHICS_POSITION_1":{"JUSTIFICATION":"center","ENTITY_ANCHOR":"C","GRAPHICS_ANCHOR":"C"}},"edge":{}}}]},
+{"status":[{"error":"","success":true}]}
+]

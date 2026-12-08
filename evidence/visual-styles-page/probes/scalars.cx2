@@ -1,0 +1,9 @@
+[
+{"CXVersion":"2.0","hasFragments":false},
+{"metaData":[{"name":"nodes","elementCount":2},{"name":"edges","elementCount":1},{"name":"visualProperties","elementCount":1},{"name":"attributeDeclarations","elementCount":1}]},
+{"attributeDeclarations":[{"nodes":{"n":{"d":"string"}}}]},
+{"nodes":[{"id":0},{"id":1}]},
+{"edges":[{"id":0,"s":0,"t":1}]},
+{"visualProperties":[{"default":{"network":{},"node":{"NODE_LABEL_ROTATION":720.0,"NODE_BORDER_WIDTH":0.0,"COMPOUND_NODE_SHAPE":"round-rectangle","NODE_LABEL_BACKGROUND_SHAPE":"ellipse","NODE_BORDER_STYLE":"marquee_dash"},"edge":{"EDGE_LABEL_ROTATION":-720.0,"EDGE_STACKING_DENSITY":2.0,"EDGE_TARGET_ARROW_SHAPE":"vee","EDGE_SOURCE_ARROW_SHAPE":"open_delta","EDGE_LINE_STYLE":"zigzag","EDGE_BEZIER_POINT_DISTANCES":[10.0,-10.0],"EDGE_BEZIER_POINT_WEIGHTS":[0.25,0.75]}}}]},
+{"status":[{"error":"","success":true}]}
+]
