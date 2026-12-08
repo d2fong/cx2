@@ -42,6 +42,8 @@ npm install
 npm test
 ```
 
+CI: `.github/workflows/test.yml` runs `npm ci` and `npm test` at the root, then `npm test` in `packages/validator`, on Node 22 and 24, on every push and pull request to `main`.
+
 Check a single file:
 
 ```bash
