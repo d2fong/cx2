@@ -101,7 +101,7 @@ const KEYS_26: ReadonlySet<string> = new Set(["id","v"])
 const KEYS_27: ReadonlySet<string> = new Set(["attributeName","visible","columnWidth"])
 const KEYS_28: ReadonlySet<string> = new Set(["columnConfiguration","sortColumn","sortDirection"])
 const KEYS_29: ReadonlySet<string> = new Set(["nodeTable","edgeTable"])
-const KEYS_30: ReadonlySet<string> = new Set(["nodeSizeLocked","arrowColorMatchesEdge","nodeCustomGraphicsSizeSync","NETWORK_CENTER_X_LOCATION","NETWORK_CENTER_Y_LOCATION","NETWORK_SCALE_FACTOR","tableDisplayConfiguration"])
+const KEYS_30: ReadonlySet<string> = new Set(["nodeSizeLocked","arrowColorMatchesEdge","nodeCustomGraphicsSizeSync","nodeImageFit","NETWORK_CENTER_X_LOCATION","NETWORK_CENTER_Y_LOCATION","NETWORK_SCALE_FACTOR","tableDisplayConfiguration"])
 const KEYS_31: ReadonlySet<string> = new Set(["properties"])
 const KEYS_32: ReadonlySet<string> = new Set(["attributeDeclarations","networkAttributes","nodes","edges","visualProperties","nodeBypasses","edgeBypasses","visualEditorProperties","status"])
 
@@ -2362,27 +2362,7 @@ function check_109(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function ref__defs_value_unstated(v: unknown, p: string, e: SchemaError[] | null): boolean {
-  let ok = true
-  if (check_11(v, '', null)) {
-    if (e === null) return false
-    e.push({ path: p, keyword: "not", message: "matches a forbidden schema", rule: "NW-7" })
-    ok = false
-  }
-  return ok
-}
-
-function check_110(v: unknown, p: string, e: SchemaError[] | null): boolean {
-  let ok = true
-  if (!ref__defs_value_unstated(v, '', null)) {
-    if (e === null) return false
-    ref__defs_value_unstated(v, p, e)
-    ok = false
-  }
-  return ok
-}
-
-function check_112(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_111(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(v === "chart" || v === "image")) {
     if (e === null) return false
@@ -2392,7 +2372,7 @@ function check_112(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_113(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_112(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(isObject(v))) {
     if (e === null) return false
@@ -2428,9 +2408,9 @@ function ref__defs_value_customGraphics(v: unknown, p: string, e: SchemaError[] 
   }
   if (isObject(v)) {
     if (Object.hasOwn(v, "type")) {
-      if (!check_112(v["type"], '', null)) {
+      if (!check_111(v["type"], '', null)) {
         if (e === null) return false
-        check_112(v["type"], p + "/type", e)
+        check_111(v["type"], p + "/type", e)
         ok = false
       }
     }
@@ -2442,9 +2422,9 @@ function ref__defs_value_customGraphics(v: unknown, p: string, e: SchemaError[] 
       }
     }
     if (Object.hasOwn(v, "properties")) {
-      if (!check_113(v["properties"], '', null)) {
+      if (!check_112(v["properties"], '', null)) {
         if (e === null) return false
-        check_113(v["properties"], p + "/properties", e)
+        check_112(v["properties"], p + "/properties", e)
         ok = false
       }
     }
@@ -2461,7 +2441,7 @@ function ref__defs_value_customGraphics(v: unknown, p: string, e: SchemaError[] 
   return ok
 }
 
-function check_111(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_110(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_customGraphics(v, '', null)) {
     if (e === null) return false
@@ -2471,7 +2451,7 @@ function check_111(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_115(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_114(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(v === "C" || v === "N" || v === "NE" || v === "E" || v === "SE" || v === "S" || v === "SW" || v === "W" || v === "NW")) {
     if (e === null) return false
@@ -2538,16 +2518,16 @@ function ref__defs_value_customGraphicsPosition(v: unknown, p: string, e: Schema
       }
     }
     if (Object.hasOwn(v, "ENTITY_ANCHOR")) {
-      if (!check_115(v["ENTITY_ANCHOR"], '', null)) {
+      if (!check_114(v["ENTITY_ANCHOR"], '', null)) {
         if (e === null) return false
-        check_115(v["ENTITY_ANCHOR"], p + "/ENTITY_ANCHOR", e)
+        check_114(v["ENTITY_ANCHOR"], p + "/ENTITY_ANCHOR", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "GRAPHICS_ANCHOR")) {
-      if (!check_115(v["GRAPHICS_ANCHOR"], '', null)) {
+      if (!check_114(v["GRAPHICS_ANCHOR"], '', null)) {
         if (e === null) return false
-        check_115(v["GRAPHICS_ANCHOR"], p + "/GRAPHICS_ANCHOR", e)
+        check_114(v["GRAPHICS_ANCHOR"], p + "/GRAPHICS_ANCHOR", e)
         ok = false
       }
     }
@@ -2564,7 +2544,7 @@ function ref__defs_value_customGraphicsPosition(v: unknown, p: string, e: Schema
   return ok
 }
 
-function check_114(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_113(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_customGraphicsPosition(v, '', null)) {
     if (e === null) return false
@@ -2584,11 +2564,31 @@ function ref__defs_value_compoundNodeShape(v: unknown, p: string, e: SchemaError
   return ok
 }
 
-function check_116(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_115(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_compoundNodeShape(v, '', null)) {
     if (e === null) return false
     ref__defs_value_compoundNodeShape(v, p, e)
+    ok = false
+  }
+  return ok
+}
+
+function ref__defs_value_unstated(v: unknown, p: string, e: SchemaError[] | null): boolean {
+  let ok = true
+  if (check_11(v, '', null)) {
+    if (e === null) return false
+    e.push({ path: p, keyword: "not", message: "matches a forbidden schema", rule: "NW-7" })
+    ok = false
+  }
+  return ok
+}
+
+function check_116(v: unknown, p: string, e: SchemaError[] | null): boolean {
+  let ok = true
+  if (!ref__defs_value_unstated(v, '', null)) {
+    if (e === null) return false
+    ref__defs_value_unstated(v, p, e)
     ok = false
   }
   return ok
@@ -2933,9 +2933,9 @@ function ref__defs_nodeValues(v: unknown, p: string, e: SchemaError[] | null): b
       }
     }
     if (Object.hasOwn(v, "NODE_Z_LOCATION")) {
-      if (!check_110(v["NODE_Z_LOCATION"], '', null)) {
+      if (!check_109(v["NODE_Z_LOCATION"], '', null)) {
         if (e === null) return false
-        check_110(v["NODE_Z_LOCATION"], p + "/NODE_Z_LOCATION", e)
+        check_109(v["NODE_Z_LOCATION"], p + "/NODE_Z_LOCATION", e)
         ok = false
       }
     }
@@ -2947,128 +2947,128 @@ function ref__defs_nodeValues(v: unknown, p: string, e: SchemaError[] | null): b
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_1")) {
-      if (!check_111(v["NODE_CUSTOMGRAPHICS_1"], '', null)) {
+      if (!check_110(v["NODE_CUSTOMGRAPHICS_1"], '', null)) {
         if (e === null) return false
-        check_111(v["NODE_CUSTOMGRAPHICS_1"], p + "/NODE_CUSTOMGRAPHICS_1", e)
+        check_110(v["NODE_CUSTOMGRAPHICS_1"], p + "/NODE_CUSTOMGRAPHICS_1", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_2")) {
-      if (!check_111(v["NODE_CUSTOMGRAPHICS_2"], '', null)) {
+      if (!check_110(v["NODE_CUSTOMGRAPHICS_2"], '', null)) {
         if (e === null) return false
-        check_111(v["NODE_CUSTOMGRAPHICS_2"], p + "/NODE_CUSTOMGRAPHICS_2", e)
+        check_110(v["NODE_CUSTOMGRAPHICS_2"], p + "/NODE_CUSTOMGRAPHICS_2", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_3")) {
-      if (!check_111(v["NODE_CUSTOMGRAPHICS_3"], '', null)) {
+      if (!check_110(v["NODE_CUSTOMGRAPHICS_3"], '', null)) {
         if (e === null) return false
-        check_111(v["NODE_CUSTOMGRAPHICS_3"], p + "/NODE_CUSTOMGRAPHICS_3", e)
+        check_110(v["NODE_CUSTOMGRAPHICS_3"], p + "/NODE_CUSTOMGRAPHICS_3", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_4")) {
-      if (!check_111(v["NODE_CUSTOMGRAPHICS_4"], '', null)) {
+      if (!check_110(v["NODE_CUSTOMGRAPHICS_4"], '', null)) {
         if (e === null) return false
-        check_111(v["NODE_CUSTOMGRAPHICS_4"], p + "/NODE_CUSTOMGRAPHICS_4", e)
+        check_110(v["NODE_CUSTOMGRAPHICS_4"], p + "/NODE_CUSTOMGRAPHICS_4", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_5")) {
-      if (!check_111(v["NODE_CUSTOMGRAPHICS_5"], '', null)) {
+      if (!check_110(v["NODE_CUSTOMGRAPHICS_5"], '', null)) {
         if (e === null) return false
-        check_111(v["NODE_CUSTOMGRAPHICS_5"], p + "/NODE_CUSTOMGRAPHICS_5", e)
+        check_110(v["NODE_CUSTOMGRAPHICS_5"], p + "/NODE_CUSTOMGRAPHICS_5", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_6")) {
-      if (!check_111(v["NODE_CUSTOMGRAPHICS_6"], '', null)) {
+      if (!check_110(v["NODE_CUSTOMGRAPHICS_6"], '', null)) {
         if (e === null) return false
-        check_111(v["NODE_CUSTOMGRAPHICS_6"], p + "/NODE_CUSTOMGRAPHICS_6", e)
+        check_110(v["NODE_CUSTOMGRAPHICS_6"], p + "/NODE_CUSTOMGRAPHICS_6", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_7")) {
-      if (!check_111(v["NODE_CUSTOMGRAPHICS_7"], '', null)) {
+      if (!check_110(v["NODE_CUSTOMGRAPHICS_7"], '', null)) {
         if (e === null) return false
-        check_111(v["NODE_CUSTOMGRAPHICS_7"], p + "/NODE_CUSTOMGRAPHICS_7", e)
+        check_110(v["NODE_CUSTOMGRAPHICS_7"], p + "/NODE_CUSTOMGRAPHICS_7", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_8")) {
-      if (!check_111(v["NODE_CUSTOMGRAPHICS_8"], '', null)) {
+      if (!check_110(v["NODE_CUSTOMGRAPHICS_8"], '', null)) {
         if (e === null) return false
-        check_111(v["NODE_CUSTOMGRAPHICS_8"], p + "/NODE_CUSTOMGRAPHICS_8", e)
+        check_110(v["NODE_CUSTOMGRAPHICS_8"], p + "/NODE_CUSTOMGRAPHICS_8", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_9")) {
-      if (!check_111(v["NODE_CUSTOMGRAPHICS_9"], '', null)) {
+      if (!check_110(v["NODE_CUSTOMGRAPHICS_9"], '', null)) {
         if (e === null) return false
-        check_111(v["NODE_CUSTOMGRAPHICS_9"], p + "/NODE_CUSTOMGRAPHICS_9", e)
+        check_110(v["NODE_CUSTOMGRAPHICS_9"], p + "/NODE_CUSTOMGRAPHICS_9", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_POSITION_1")) {
-      if (!check_114(v["NODE_CUSTOMGRAPHICS_POSITION_1"], '', null)) {
+      if (!check_113(v["NODE_CUSTOMGRAPHICS_POSITION_1"], '', null)) {
         if (e === null) return false
-        check_114(v["NODE_CUSTOMGRAPHICS_POSITION_1"], p + "/NODE_CUSTOMGRAPHICS_POSITION_1", e)
+        check_113(v["NODE_CUSTOMGRAPHICS_POSITION_1"], p + "/NODE_CUSTOMGRAPHICS_POSITION_1", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_POSITION_2")) {
-      if (!check_114(v["NODE_CUSTOMGRAPHICS_POSITION_2"], '', null)) {
+      if (!check_113(v["NODE_CUSTOMGRAPHICS_POSITION_2"], '', null)) {
         if (e === null) return false
-        check_114(v["NODE_CUSTOMGRAPHICS_POSITION_2"], p + "/NODE_CUSTOMGRAPHICS_POSITION_2", e)
+        check_113(v["NODE_CUSTOMGRAPHICS_POSITION_2"], p + "/NODE_CUSTOMGRAPHICS_POSITION_2", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_POSITION_3")) {
-      if (!check_114(v["NODE_CUSTOMGRAPHICS_POSITION_3"], '', null)) {
+      if (!check_113(v["NODE_CUSTOMGRAPHICS_POSITION_3"], '', null)) {
         if (e === null) return false
-        check_114(v["NODE_CUSTOMGRAPHICS_POSITION_3"], p + "/NODE_CUSTOMGRAPHICS_POSITION_3", e)
+        check_113(v["NODE_CUSTOMGRAPHICS_POSITION_3"], p + "/NODE_CUSTOMGRAPHICS_POSITION_3", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_POSITION_4")) {
-      if (!check_114(v["NODE_CUSTOMGRAPHICS_POSITION_4"], '', null)) {
+      if (!check_113(v["NODE_CUSTOMGRAPHICS_POSITION_4"], '', null)) {
         if (e === null) return false
-        check_114(v["NODE_CUSTOMGRAPHICS_POSITION_4"], p + "/NODE_CUSTOMGRAPHICS_POSITION_4", e)
+        check_113(v["NODE_CUSTOMGRAPHICS_POSITION_4"], p + "/NODE_CUSTOMGRAPHICS_POSITION_4", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_POSITION_5")) {
-      if (!check_114(v["NODE_CUSTOMGRAPHICS_POSITION_5"], '', null)) {
+      if (!check_113(v["NODE_CUSTOMGRAPHICS_POSITION_5"], '', null)) {
         if (e === null) return false
-        check_114(v["NODE_CUSTOMGRAPHICS_POSITION_5"], p + "/NODE_CUSTOMGRAPHICS_POSITION_5", e)
+        check_113(v["NODE_CUSTOMGRAPHICS_POSITION_5"], p + "/NODE_CUSTOMGRAPHICS_POSITION_5", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_POSITION_6")) {
-      if (!check_114(v["NODE_CUSTOMGRAPHICS_POSITION_6"], '', null)) {
+      if (!check_113(v["NODE_CUSTOMGRAPHICS_POSITION_6"], '', null)) {
         if (e === null) return false
-        check_114(v["NODE_CUSTOMGRAPHICS_POSITION_6"], p + "/NODE_CUSTOMGRAPHICS_POSITION_6", e)
+        check_113(v["NODE_CUSTOMGRAPHICS_POSITION_6"], p + "/NODE_CUSTOMGRAPHICS_POSITION_6", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_POSITION_7")) {
-      if (!check_114(v["NODE_CUSTOMGRAPHICS_POSITION_7"], '', null)) {
+      if (!check_113(v["NODE_CUSTOMGRAPHICS_POSITION_7"], '', null)) {
         if (e === null) return false
-        check_114(v["NODE_CUSTOMGRAPHICS_POSITION_7"], p + "/NODE_CUSTOMGRAPHICS_POSITION_7", e)
+        check_113(v["NODE_CUSTOMGRAPHICS_POSITION_7"], p + "/NODE_CUSTOMGRAPHICS_POSITION_7", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_POSITION_8")) {
-      if (!check_114(v["NODE_CUSTOMGRAPHICS_POSITION_8"], '', null)) {
+      if (!check_113(v["NODE_CUSTOMGRAPHICS_POSITION_8"], '', null)) {
         if (e === null) return false
-        check_114(v["NODE_CUSTOMGRAPHICS_POSITION_8"], p + "/NODE_CUSTOMGRAPHICS_POSITION_8", e)
+        check_113(v["NODE_CUSTOMGRAPHICS_POSITION_8"], p + "/NODE_CUSTOMGRAPHICS_POSITION_8", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_POSITION_9")) {
-      if (!check_114(v["NODE_CUSTOMGRAPHICS_POSITION_9"], '', null)) {
+      if (!check_113(v["NODE_CUSTOMGRAPHICS_POSITION_9"], '', null)) {
         if (e === null) return false
-        check_114(v["NODE_CUSTOMGRAPHICS_POSITION_9"], p + "/NODE_CUSTOMGRAPHICS_POSITION_9", e)
+        check_113(v["NODE_CUSTOMGRAPHICS_POSITION_9"], p + "/NODE_CUSTOMGRAPHICS_POSITION_9", e)
         ok = false
       }
     }
@@ -3136,16 +3136,16 @@ function ref__defs_nodeValues(v: unknown, p: string, e: SchemaError[] | null): b
       }
     }
     if (Object.hasOwn(v, "COMPOUND_NODE_PADDING")) {
-      if (!check_110(v["COMPOUND_NODE_PADDING"], '', null)) {
+      if (!check_97(v["COMPOUND_NODE_PADDING"], '', null)) {
         if (e === null) return false
-        check_110(v["COMPOUND_NODE_PADDING"], p + "/COMPOUND_NODE_PADDING", e)
+        check_97(v["COMPOUND_NODE_PADDING"], p + "/COMPOUND_NODE_PADDING", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "COMPOUND_NODE_SHAPE")) {
-      if (!check_116(v["COMPOUND_NODE_SHAPE"], '', null)) {
+      if (!check_115(v["COMPOUND_NODE_SHAPE"], '', null)) {
         if (e === null) return false
-        check_116(v["COMPOUND_NODE_SHAPE"], p + "/COMPOUND_NODE_SHAPE", e)
+        check_115(v["COMPOUND_NODE_SHAPE"], p + "/COMPOUND_NODE_SHAPE", e)
         ok = false
       }
     }
@@ -3157,9 +3157,9 @@ function ref__defs_nodeValues(v: unknown, p: string, e: SchemaError[] | null): b
       }
     }
     if (Object.hasOwn(v, "NODE_LABEL_BACKGROUND_SHAPE")) {
-      if (!check_110(v["NODE_LABEL_BACKGROUND_SHAPE"], '', null)) {
+      if (!check_116(v["NODE_LABEL_BACKGROUND_SHAPE"], '', null)) {
         if (e === null) return false
-        check_110(v["NODE_LABEL_BACKGROUND_SHAPE"], p + "/NODE_LABEL_BACKGROUND_SHAPE", e)
+        check_116(v["NODE_LABEL_BACKGROUND_SHAPE"], p + "/NODE_LABEL_BACKGROUND_SHAPE", e)
         ok = false
       }
     }
@@ -3171,16 +3171,16 @@ function ref__defs_nodeValues(v: unknown, p: string, e: SchemaError[] | null): b
       }
     }
     if (Object.hasOwn(v, "NODE_X_LOCATION")) {
-      if (!check_110(v["NODE_X_LOCATION"], '', null)) {
+      if (!check_109(v["NODE_X_LOCATION"], '', null)) {
         if (e === null) return false
-        check_110(v["NODE_X_LOCATION"], p + "/NODE_X_LOCATION", e)
+        check_109(v["NODE_X_LOCATION"], p + "/NODE_X_LOCATION", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_Y_LOCATION")) {
-      if (!check_110(v["NODE_Y_LOCATION"], '', null)) {
+      if (!check_109(v["NODE_Y_LOCATION"], '', null)) {
         if (e === null) return false
-        check_110(v["NODE_Y_LOCATION"], p + "/NODE_Y_LOCATION", e)
+        check_109(v["NODE_Y_LOCATION"], p + "/NODE_Y_LOCATION", e)
         ok = false
       }
     }
@@ -3621,16 +3621,16 @@ function ref__defs_value_edgeLabelPosition(v: unknown, p: string, e: SchemaError
       }
     }
     if (Object.hasOwn(v, "EDGE_ANCHOR")) {
-      if (!check_115(v["EDGE_ANCHOR"], '', null)) {
+      if (!check_114(v["EDGE_ANCHOR"], '', null)) {
         if (e === null) return false
-        check_115(v["EDGE_ANCHOR"], p + "/EDGE_ANCHOR", e)
+        check_114(v["EDGE_ANCHOR"], p + "/EDGE_ANCHOR", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "LABEL_ANCHOR")) {
-      if (!check_115(v["LABEL_ANCHOR"], '', null)) {
+      if (!check_114(v["LABEL_ANCHOR"], '', null)) {
         if (e === null) return false
-        check_115(v["LABEL_ANCHOR"], p + "/LABEL_ANCHOR", e)
+        check_114(v["LABEL_ANCHOR"], p + "/LABEL_ANCHOR", e)
         ok = false
       }
     }
@@ -3847,9 +3847,9 @@ function ref__defs_edgeValues(v: unknown, p: string, e: SchemaError[] | null): b
       }
     }
     if (Object.hasOwn(v, "EDGE_SELECTED_PAINT")) {
-      if (!check_110(v["EDGE_SELECTED_PAINT"], '', null)) {
+      if (!check_89(v["EDGE_SELECTED_PAINT"], '', null)) {
         if (e === null) return false
-        check_110(v["EDGE_SELECTED_PAINT"], p + "/EDGE_SELECTED_PAINT", e)
+        check_89(v["EDGE_SELECTED_PAINT"], p + "/EDGE_SELECTED_PAINT", e)
         ok = false
       }
     }
@@ -3882,9 +3882,9 @@ function ref__defs_edgeValues(v: unknown, p: string, e: SchemaError[] | null): b
       }
     }
     if (Object.hasOwn(v, "EDGE_LABEL_BACKGROUND_SHAPE")) {
-      if (!check_110(v["EDGE_LABEL_BACKGROUND_SHAPE"], '', null)) {
+      if (!check_116(v["EDGE_LABEL_BACKGROUND_SHAPE"], '', null)) {
         if (e === null) return false
-        check_110(v["EDGE_LABEL_BACKGROUND_SHAPE"], p + "/EDGE_LABEL_BACKGROUND_SHAPE", e)
+        check_116(v["EDGE_LABEL_BACKGROUND_SHAPE"], p + "/EDGE_LABEL_BACKGROUND_SHAPE", e)
         ok = false
       }
     }
@@ -3896,9 +3896,9 @@ function ref__defs_edgeValues(v: unknown, p: string, e: SchemaError[] | null): b
       }
     }
     if (Object.hasOwn(v, "EDGE_SELECTED")) {
-      if (!check_110(v["EDGE_SELECTED"], '', null)) {
+      if (!check_117(v["EDGE_SELECTED"], '', null)) {
         if (e === null) return false
-        check_110(v["EDGE_SELECTED"], p + "/EDGE_SELECTED", e)
+        check_117(v["EDGE_SELECTED"], p + "/EDGE_SELECTED", e)
         ok = false
       }
     }
@@ -6129,9 +6129,9 @@ function check_228(v: unknown, p: string, e: SchemaError[] | null): boolean {
 
 function check_239(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
-  if (!ref__defs_value_unstated(v, '', null)) {
+  if (!ref__defs_value_customGraphics(v, '', null)) {
     if (e === null) return false
-    ref__defs_value_unstated(v, p, e)
+    ref__defs_value_customGraphics(v, p, e)
     ok = false
   }
   return ok
@@ -6207,16 +6207,21 @@ function check_235(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function ref__defs_mapping_unstated(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function ref__defs_steplessMapping_customGraphics(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!check_133(v, '', null)) {
     if (e === null) return false
     check_133(v, p, e)
     ok = false
   }
-  if (!check_135(v, '', null)) {
+  if (!check_213(v, '', null)) {
     if (e === null) return false
-    check_135(v, p, e)
+    check_213(v, p, e)
+    ok = false
+  }
+  if (!check_216(v, '', null)) {
+    if (e === null) return false
+    check_216(v, p, e)
     ok = false
   }
   if (!check_235(v, '', null)) {
@@ -6229,9 +6234,9 @@ function ref__defs_mapping_unstated(v: unknown, p: string, e: SchemaError[] | nu
 
 function check_234(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
-  if (!ref__defs_mapping_unstated(v, '', null)) {
+  if (!ref__defs_steplessMapping_customGraphics(v, '', null)) {
     if (e === null) return false
-    ref__defs_mapping_unstated(v, p, e)
+    ref__defs_steplessMapping_customGraphics(v, p, e)
     ok = false
   }
   return ok
@@ -6239,9 +6244,9 @@ function check_234(v: unknown, p: string, e: SchemaError[] | null): boolean {
 
 function check_245(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
-  if (!ref__defs_value_customGraphics(v, '', null)) {
+  if (!ref__defs_value_customGraphicsPosition(v, '', null)) {
     if (e === null) return false
-    ref__defs_value_customGraphics(v, p, e)
+    ref__defs_value_customGraphicsPosition(v, p, e)
     ok = false
   }
   return ok
@@ -6317,21 +6322,16 @@ function check_241(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function ref__defs_steplessMapping_customGraphics(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function ref__defs_mapping_customGraphicsPosition(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!check_133(v, '', null)) {
     if (e === null) return false
     check_133(v, p, e)
     ok = false
   }
-  if (!check_213(v, '', null)) {
+  if (!check_135(v, '', null)) {
     if (e === null) return false
-    check_213(v, p, e)
-    ok = false
-  }
-  if (!check_216(v, '', null)) {
-    if (e === null) return false
-    check_216(v, p, e)
+    check_135(v, p, e)
     ok = false
   }
   if (!check_241(v, '', null)) {
@@ -6344,9 +6344,9 @@ function ref__defs_steplessMapping_customGraphics(v: unknown, p: string, e: Sche
 
 function check_240(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
-  if (!ref__defs_steplessMapping_customGraphics(v, '', null)) {
+  if (!ref__defs_mapping_customGraphicsPosition(v, '', null)) {
     if (e === null) return false
-    ref__defs_steplessMapping_customGraphics(v, p, e)
+    ref__defs_mapping_customGraphicsPosition(v, p, e)
     ok = false
   }
   return ok
@@ -6354,9 +6354,9 @@ function check_240(v: unknown, p: string, e: SchemaError[] | null): boolean {
 
 function check_251(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
-  if (!ref__defs_value_customGraphicsPosition(v, '', null)) {
+  if (!ref__defs_value_compoundNodeShape(v, '', null)) {
     if (e === null) return false
-    ref__defs_value_customGraphicsPosition(v, p, e)
+    ref__defs_value_compoundNodeShape(v, p, e)
     ok = false
   }
   return ok
@@ -6432,7 +6432,7 @@ function check_247(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function ref__defs_mapping_customGraphicsPosition(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function ref__defs_mapping_compoundNodeShape(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!check_133(v, '', null)) {
     if (e === null) return false
@@ -6454,9 +6454,9 @@ function ref__defs_mapping_customGraphicsPosition(v: unknown, p: string, e: Sche
 
 function check_246(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
-  if (!ref__defs_mapping_customGraphicsPosition(v, '', null)) {
+  if (!ref__defs_mapping_compoundNodeShape(v, '', null)) {
     if (e === null) return false
-    ref__defs_mapping_customGraphicsPosition(v, p, e)
+    ref__defs_mapping_compoundNodeShape(v, p, e)
     ok = false
   }
   return ok
@@ -6464,9 +6464,9 @@ function check_246(v: unknown, p: string, e: SchemaError[] | null): boolean {
 
 function check_257(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
-  if (!ref__defs_value_compoundNodeShape(v, '', null)) {
+  if (!ref__defs_value_unstated(v, '', null)) {
     if (e === null) return false
-    ref__defs_value_compoundNodeShape(v, p, e)
+    ref__defs_value_unstated(v, p, e)
     ok = false
   }
   return ok
@@ -6542,7 +6542,7 @@ function check_253(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function ref__defs_mapping_compoundNodeShape(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function ref__defs_mapping_unstated(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!check_133(v, '', null)) {
     if (e === null) return false
@@ -6564,9 +6564,9 @@ function ref__defs_mapping_compoundNodeShape(v: unknown, p: string, e: SchemaErr
 
 function check_252(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
-  if (!ref__defs_mapping_compoundNodeShape(v, '', null)) {
+  if (!ref__defs_mapping_unstated(v, '', null)) {
     if (e === null) return false
-    ref__defs_mapping_compoundNodeShape(v, p, e)
+    ref__defs_mapping_unstated(v, p, e)
     ok = false
   }
   return ok
@@ -7059,9 +7059,9 @@ function check_131(v: unknown, p: string, e: SchemaError[] | null): boolean {
       }
     }
     if (Object.hasOwn(v, "NODE_Z_LOCATION")) {
-      if (!check_234(v["NODE_Z_LOCATION"], '', null)) {
+      if (!check_228(v["NODE_Z_LOCATION"], '', null)) {
         if (e === null) return false
-        check_234(v["NODE_Z_LOCATION"], p + "/NODE_Z_LOCATION", e)
+        check_228(v["NODE_Z_LOCATION"], p + "/NODE_Z_LOCATION", e)
         ok = false
       }
     }
@@ -7073,128 +7073,128 @@ function check_131(v: unknown, p: string, e: SchemaError[] | null): boolean {
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_1")) {
-      if (!check_240(v["NODE_CUSTOMGRAPHICS_1"], '', null)) {
+      if (!check_234(v["NODE_CUSTOMGRAPHICS_1"], '', null)) {
         if (e === null) return false
-        check_240(v["NODE_CUSTOMGRAPHICS_1"], p + "/NODE_CUSTOMGRAPHICS_1", e)
+        check_234(v["NODE_CUSTOMGRAPHICS_1"], p + "/NODE_CUSTOMGRAPHICS_1", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_2")) {
-      if (!check_240(v["NODE_CUSTOMGRAPHICS_2"], '', null)) {
+      if (!check_234(v["NODE_CUSTOMGRAPHICS_2"], '', null)) {
         if (e === null) return false
-        check_240(v["NODE_CUSTOMGRAPHICS_2"], p + "/NODE_CUSTOMGRAPHICS_2", e)
+        check_234(v["NODE_CUSTOMGRAPHICS_2"], p + "/NODE_CUSTOMGRAPHICS_2", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_3")) {
-      if (!check_240(v["NODE_CUSTOMGRAPHICS_3"], '', null)) {
+      if (!check_234(v["NODE_CUSTOMGRAPHICS_3"], '', null)) {
         if (e === null) return false
-        check_240(v["NODE_CUSTOMGRAPHICS_3"], p + "/NODE_CUSTOMGRAPHICS_3", e)
+        check_234(v["NODE_CUSTOMGRAPHICS_3"], p + "/NODE_CUSTOMGRAPHICS_3", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_4")) {
-      if (!check_240(v["NODE_CUSTOMGRAPHICS_4"], '', null)) {
+      if (!check_234(v["NODE_CUSTOMGRAPHICS_4"], '', null)) {
         if (e === null) return false
-        check_240(v["NODE_CUSTOMGRAPHICS_4"], p + "/NODE_CUSTOMGRAPHICS_4", e)
+        check_234(v["NODE_CUSTOMGRAPHICS_4"], p + "/NODE_CUSTOMGRAPHICS_4", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_5")) {
-      if (!check_240(v["NODE_CUSTOMGRAPHICS_5"], '', null)) {
+      if (!check_234(v["NODE_CUSTOMGRAPHICS_5"], '', null)) {
         if (e === null) return false
-        check_240(v["NODE_CUSTOMGRAPHICS_5"], p + "/NODE_CUSTOMGRAPHICS_5", e)
+        check_234(v["NODE_CUSTOMGRAPHICS_5"], p + "/NODE_CUSTOMGRAPHICS_5", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_6")) {
-      if (!check_240(v["NODE_CUSTOMGRAPHICS_6"], '', null)) {
+      if (!check_234(v["NODE_CUSTOMGRAPHICS_6"], '', null)) {
         if (e === null) return false
-        check_240(v["NODE_CUSTOMGRAPHICS_6"], p + "/NODE_CUSTOMGRAPHICS_6", e)
+        check_234(v["NODE_CUSTOMGRAPHICS_6"], p + "/NODE_CUSTOMGRAPHICS_6", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_7")) {
-      if (!check_240(v["NODE_CUSTOMGRAPHICS_7"], '', null)) {
+      if (!check_234(v["NODE_CUSTOMGRAPHICS_7"], '', null)) {
         if (e === null) return false
-        check_240(v["NODE_CUSTOMGRAPHICS_7"], p + "/NODE_CUSTOMGRAPHICS_7", e)
+        check_234(v["NODE_CUSTOMGRAPHICS_7"], p + "/NODE_CUSTOMGRAPHICS_7", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_8")) {
-      if (!check_240(v["NODE_CUSTOMGRAPHICS_8"], '', null)) {
+      if (!check_234(v["NODE_CUSTOMGRAPHICS_8"], '', null)) {
         if (e === null) return false
-        check_240(v["NODE_CUSTOMGRAPHICS_8"], p + "/NODE_CUSTOMGRAPHICS_8", e)
+        check_234(v["NODE_CUSTOMGRAPHICS_8"], p + "/NODE_CUSTOMGRAPHICS_8", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_9")) {
-      if (!check_240(v["NODE_CUSTOMGRAPHICS_9"], '', null)) {
+      if (!check_234(v["NODE_CUSTOMGRAPHICS_9"], '', null)) {
         if (e === null) return false
-        check_240(v["NODE_CUSTOMGRAPHICS_9"], p + "/NODE_CUSTOMGRAPHICS_9", e)
+        check_234(v["NODE_CUSTOMGRAPHICS_9"], p + "/NODE_CUSTOMGRAPHICS_9", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_POSITION_1")) {
-      if (!check_246(v["NODE_CUSTOMGRAPHICS_POSITION_1"], '', null)) {
+      if (!check_240(v["NODE_CUSTOMGRAPHICS_POSITION_1"], '', null)) {
         if (e === null) return false
-        check_246(v["NODE_CUSTOMGRAPHICS_POSITION_1"], p + "/NODE_CUSTOMGRAPHICS_POSITION_1", e)
+        check_240(v["NODE_CUSTOMGRAPHICS_POSITION_1"], p + "/NODE_CUSTOMGRAPHICS_POSITION_1", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_POSITION_2")) {
-      if (!check_246(v["NODE_CUSTOMGRAPHICS_POSITION_2"], '', null)) {
+      if (!check_240(v["NODE_CUSTOMGRAPHICS_POSITION_2"], '', null)) {
         if (e === null) return false
-        check_246(v["NODE_CUSTOMGRAPHICS_POSITION_2"], p + "/NODE_CUSTOMGRAPHICS_POSITION_2", e)
+        check_240(v["NODE_CUSTOMGRAPHICS_POSITION_2"], p + "/NODE_CUSTOMGRAPHICS_POSITION_2", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_POSITION_3")) {
-      if (!check_246(v["NODE_CUSTOMGRAPHICS_POSITION_3"], '', null)) {
+      if (!check_240(v["NODE_CUSTOMGRAPHICS_POSITION_3"], '', null)) {
         if (e === null) return false
-        check_246(v["NODE_CUSTOMGRAPHICS_POSITION_3"], p + "/NODE_CUSTOMGRAPHICS_POSITION_3", e)
+        check_240(v["NODE_CUSTOMGRAPHICS_POSITION_3"], p + "/NODE_CUSTOMGRAPHICS_POSITION_3", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_POSITION_4")) {
-      if (!check_246(v["NODE_CUSTOMGRAPHICS_POSITION_4"], '', null)) {
+      if (!check_240(v["NODE_CUSTOMGRAPHICS_POSITION_4"], '', null)) {
         if (e === null) return false
-        check_246(v["NODE_CUSTOMGRAPHICS_POSITION_4"], p + "/NODE_CUSTOMGRAPHICS_POSITION_4", e)
+        check_240(v["NODE_CUSTOMGRAPHICS_POSITION_4"], p + "/NODE_CUSTOMGRAPHICS_POSITION_4", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_POSITION_5")) {
-      if (!check_246(v["NODE_CUSTOMGRAPHICS_POSITION_5"], '', null)) {
+      if (!check_240(v["NODE_CUSTOMGRAPHICS_POSITION_5"], '', null)) {
         if (e === null) return false
-        check_246(v["NODE_CUSTOMGRAPHICS_POSITION_5"], p + "/NODE_CUSTOMGRAPHICS_POSITION_5", e)
+        check_240(v["NODE_CUSTOMGRAPHICS_POSITION_5"], p + "/NODE_CUSTOMGRAPHICS_POSITION_5", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_POSITION_6")) {
-      if (!check_246(v["NODE_CUSTOMGRAPHICS_POSITION_6"], '', null)) {
+      if (!check_240(v["NODE_CUSTOMGRAPHICS_POSITION_6"], '', null)) {
         if (e === null) return false
-        check_246(v["NODE_CUSTOMGRAPHICS_POSITION_6"], p + "/NODE_CUSTOMGRAPHICS_POSITION_6", e)
+        check_240(v["NODE_CUSTOMGRAPHICS_POSITION_6"], p + "/NODE_CUSTOMGRAPHICS_POSITION_6", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_POSITION_7")) {
-      if (!check_246(v["NODE_CUSTOMGRAPHICS_POSITION_7"], '', null)) {
+      if (!check_240(v["NODE_CUSTOMGRAPHICS_POSITION_7"], '', null)) {
         if (e === null) return false
-        check_246(v["NODE_CUSTOMGRAPHICS_POSITION_7"], p + "/NODE_CUSTOMGRAPHICS_POSITION_7", e)
+        check_240(v["NODE_CUSTOMGRAPHICS_POSITION_7"], p + "/NODE_CUSTOMGRAPHICS_POSITION_7", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_POSITION_8")) {
-      if (!check_246(v["NODE_CUSTOMGRAPHICS_POSITION_8"], '', null)) {
+      if (!check_240(v["NODE_CUSTOMGRAPHICS_POSITION_8"], '', null)) {
         if (e === null) return false
-        check_246(v["NODE_CUSTOMGRAPHICS_POSITION_8"], p + "/NODE_CUSTOMGRAPHICS_POSITION_8", e)
+        check_240(v["NODE_CUSTOMGRAPHICS_POSITION_8"], p + "/NODE_CUSTOMGRAPHICS_POSITION_8", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_POSITION_9")) {
-      if (!check_246(v["NODE_CUSTOMGRAPHICS_POSITION_9"], '', null)) {
+      if (!check_240(v["NODE_CUSTOMGRAPHICS_POSITION_9"], '', null)) {
         if (e === null) return false
-        check_246(v["NODE_CUSTOMGRAPHICS_POSITION_9"], p + "/NODE_CUSTOMGRAPHICS_POSITION_9", e)
+        check_240(v["NODE_CUSTOMGRAPHICS_POSITION_9"], p + "/NODE_CUSTOMGRAPHICS_POSITION_9", e)
         ok = false
       }
     }
@@ -7262,16 +7262,16 @@ function check_131(v: unknown, p: string, e: SchemaError[] | null): boolean {
       }
     }
     if (Object.hasOwn(v, "COMPOUND_NODE_PADDING")) {
-      if (!check_234(v["COMPOUND_NODE_PADDING"], '', null)) {
+      if (!check_194(v["COMPOUND_NODE_PADDING"], '', null)) {
         if (e === null) return false
-        check_234(v["COMPOUND_NODE_PADDING"], p + "/COMPOUND_NODE_PADDING", e)
+        check_194(v["COMPOUND_NODE_PADDING"], p + "/COMPOUND_NODE_PADDING", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "COMPOUND_NODE_SHAPE")) {
-      if (!check_252(v["COMPOUND_NODE_SHAPE"], '', null)) {
+      if (!check_246(v["COMPOUND_NODE_SHAPE"], '', null)) {
         if (e === null) return false
-        check_252(v["COMPOUND_NODE_SHAPE"], p + "/COMPOUND_NODE_SHAPE", e)
+        check_246(v["COMPOUND_NODE_SHAPE"], p + "/COMPOUND_NODE_SHAPE", e)
         ok = false
       }
     }
@@ -7283,9 +7283,9 @@ function check_131(v: unknown, p: string, e: SchemaError[] | null): boolean {
       }
     }
     if (Object.hasOwn(v, "NODE_LABEL_BACKGROUND_SHAPE")) {
-      if (!check_234(v["NODE_LABEL_BACKGROUND_SHAPE"], '', null)) {
+      if (!check_252(v["NODE_LABEL_BACKGROUND_SHAPE"], '', null)) {
         if (e === null) return false
-        check_234(v["NODE_LABEL_BACKGROUND_SHAPE"], p + "/NODE_LABEL_BACKGROUND_SHAPE", e)
+        check_252(v["NODE_LABEL_BACKGROUND_SHAPE"], p + "/NODE_LABEL_BACKGROUND_SHAPE", e)
         ok = false
       }
     }
@@ -7297,16 +7297,16 @@ function check_131(v: unknown, p: string, e: SchemaError[] | null): boolean {
       }
     }
     if (Object.hasOwn(v, "NODE_X_LOCATION")) {
-      if (!check_234(v["NODE_X_LOCATION"], '', null)) {
+      if (!check_228(v["NODE_X_LOCATION"], '', null)) {
         if (e === null) return false
-        check_234(v["NODE_X_LOCATION"], p + "/NODE_X_LOCATION", e)
+        check_228(v["NODE_X_LOCATION"], p + "/NODE_X_LOCATION", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_Y_LOCATION")) {
-      if (!check_234(v["NODE_Y_LOCATION"], '', null)) {
+      if (!check_228(v["NODE_Y_LOCATION"], '', null)) {
         if (e === null) return false
-        check_234(v["NODE_Y_LOCATION"], p + "/NODE_Y_LOCATION", e)
+        check_228(v["NODE_Y_LOCATION"], p + "/NODE_Y_LOCATION", e)
         ok = false
       }
     }
@@ -8462,9 +8462,9 @@ function check_276(v: unknown, p: string, e: SchemaError[] | null): boolean {
       }
     }
     if (Object.hasOwn(v, "EDGE_SELECTED_PAINT")) {
-      if (!check_234(v["EDGE_SELECTED_PAINT"], '', null)) {
+      if (!check_164(v["EDGE_SELECTED_PAINT"], '', null)) {
         if (e === null) return false
-        check_234(v["EDGE_SELECTED_PAINT"], p + "/EDGE_SELECTED_PAINT", e)
+        check_164(v["EDGE_SELECTED_PAINT"], p + "/EDGE_SELECTED_PAINT", e)
         ok = false
       }
     }
@@ -8497,9 +8497,9 @@ function check_276(v: unknown, p: string, e: SchemaError[] | null): boolean {
       }
     }
     if (Object.hasOwn(v, "EDGE_LABEL_BACKGROUND_SHAPE")) {
-      if (!check_234(v["EDGE_LABEL_BACKGROUND_SHAPE"], '', null)) {
+      if (!check_252(v["EDGE_LABEL_BACKGROUND_SHAPE"], '', null)) {
         if (e === null) return false
-        check_234(v["EDGE_LABEL_BACKGROUND_SHAPE"], p + "/EDGE_LABEL_BACKGROUND_SHAPE", e)
+        check_252(v["EDGE_LABEL_BACKGROUND_SHAPE"], p + "/EDGE_LABEL_BACKGROUND_SHAPE", e)
         ok = false
       }
     }
@@ -8511,9 +8511,9 @@ function check_276(v: unknown, p: string, e: SchemaError[] | null): boolean {
       }
     }
     if (Object.hasOwn(v, "EDGE_SELECTED")) {
-      if (!check_234(v["EDGE_SELECTED"], '', null)) {
+      if (!check_258(v["EDGE_SELECTED"], '', null)) {
         if (e === null) return false
-        check_234(v["EDGE_SELECTED"], p + "/EDGE_SELECTED", e)
+        check_258(v["EDGE_SELECTED"], p + "/EDGE_SELECTED", e)
         ok = false
       }
     }
@@ -9077,6 +9077,13 @@ function check_326(v: unknown, p: string, e: SchemaError[] | null): boolean {
       if (!check_327(v["nodeCustomGraphicsSizeSync"], '', null)) {
         if (e === null) return false
         check_327(v["nodeCustomGraphicsSizeSync"], p + "/nodeCustomGraphicsSizeSync", e)
+        ok = false
+      }
+    }
+    if (Object.hasOwn(v, "nodeImageFit")) {
+      if (!check_327(v["nodeImageFit"], '', null)) {
+        if (e === null) return false
+        check_327(v["nodeImageFit"], p + "/nodeImageFit", e)
         ok = false
       }
     }

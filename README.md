@@ -92,6 +92,7 @@ Every `manifest.json` matches [`conformance/manifest.schema.json`](conformance/m
 - `expect` is the result of the manifest's page only. Every `hcx` and `custom-graphics` case is valid core CX2. A `streamable` case states its core result in `core`.
 - A `streamable` path that starts with `../core/cases` reuses a core case.
 - In `real`, an absent key is the page's passing or not-applicable result: `hcx` absent is `not-hcx`, `customGraphics` absent is `none`, `streamable` absent is `streamable`.
+- In `real`, a core-invalid file is `not-streamable` (`streamable.md`: a streamable document meets `core.md`). It lists `streamableRules` only for the `SD-*` rules it also breaks.
 - `conformance/probes/` has no manifest and no expected result.
 
 **`rules` and `targets`:**

@@ -1075,7 +1075,7 @@
           "$ref": "#/$defs/value_positive"
         },
         "NODE_Z_LOCATION": {
-          "$ref": "#/$defs/value_unstated"
+          "$ref": "#/$defs/value_number"
         },
         "NODE_SELECTED_PAINT": {
           "$ref": "#/$defs/value_color"
@@ -1162,7 +1162,7 @@
           "$ref": "#/$defs/value_nonNegative"
         },
         "COMPOUND_NODE_PADDING": {
-          "$ref": "#/$defs/value_unstated"
+          "$ref": "#/$defs/value_nonNegative"
         },
         "COMPOUND_NODE_SHAPE": {
           "$ref": "#/$defs/value_compoundNodeShape"
@@ -1177,10 +1177,10 @@
           "$ref": "#/$defs/value_boolean"
         },
         "NODE_X_LOCATION": {
-          "$ref": "#/$defs/value_unstated"
+          "$ref": "#/$defs/value_number"
         },
         "NODE_Y_LOCATION": {
-          "$ref": "#/$defs/value_unstated"
+          "$ref": "#/$defs/value_number"
         },
         "NODE_IMAGE_1": {
           "$ref": "#/$defs/value_string"
@@ -1343,7 +1343,7 @@
           "$ref": "#/$defs/value_number"
         },
         "EDGE_SELECTED_PAINT": {
-          "$ref": "#/$defs/value_unstated"
+          "$ref": "#/$defs/value_color"
         },
         "EDGE_CONTROL_POINTS": {
           "$ref": "#/$defs/value_controlPoints"
@@ -1364,7 +1364,7 @@
           "$ref": "#/$defs/value_edgeLabelPosition"
         },
         "EDGE_SELECTED": {
-          "$ref": "#/$defs/value_unstated"
+          "$ref": "#/$defs/value_boolean"
         },
         "EDGE_SOURCE_ARROW_SELECTED_PAINT": {
           "$ref": "#/$defs/value_color"
@@ -2944,7 +2944,7 @@
               "$ref": "#/$defs/mapping_positive"
             },
             "NODE_Z_LOCATION": {
-              "$ref": "#/$defs/mapping_unstated"
+              "$ref": "#/$defs/mapping_number"
             },
             "NODE_SELECTED_PAINT": {
               "$ref": "#/$defs/mapping_color"
@@ -3031,7 +3031,7 @@
               "$ref": "#/$defs/mapping_nonNegative"
             },
             "COMPOUND_NODE_PADDING": {
-              "$ref": "#/$defs/mapping_unstated"
+              "$ref": "#/$defs/mapping_nonNegative"
             },
             "COMPOUND_NODE_SHAPE": {
               "$ref": "#/$defs/mapping_compoundNodeShape"
@@ -3046,10 +3046,10 @@
               "$ref": "#/$defs/mapping_boolean"
             },
             "NODE_X_LOCATION": {
-              "$ref": "#/$defs/mapping_unstated"
+              "$ref": "#/$defs/mapping_number"
             },
             "NODE_Y_LOCATION": {
-              "$ref": "#/$defs/mapping_unstated"
+              "$ref": "#/$defs/mapping_number"
             },
             "NODE_IMAGE_1": {
               "$ref": "#/$defs/mapping_string"
@@ -3211,7 +3211,7 @@
               "$ref": "#/$defs/mapping_number"
             },
             "EDGE_SELECTED_PAINT": {
-              "$ref": "#/$defs/mapping_unstated"
+              "$ref": "#/$defs/mapping_color"
             },
             "EDGE_CONTROL_POINTS": {
               "$ref": "#/$defs/steplessMapping_controlPoints"
@@ -3232,7 +3232,7 @@
               "$ref": "#/$defs/steplessMapping_edgeLabelPosition"
             },
             "EDGE_SELECTED": {
-              "$ref": "#/$defs/mapping_unstated"
+              "$ref": "#/$defs/mapping_boolean"
             },
             "EDGE_SOURCE_ARROW_SELECTED_PAINT": {
               "$ref": "#/$defs/mapping_color"
@@ -3316,6 +3316,9 @@
               "type": "boolean"
             },
             "nodeCustomGraphicsSizeSync": {
+              "type": "boolean"
+            },
+            "nodeImageFit": {
               "type": "boolean"
             },
             "NETWORK_CENTER_X_LOCATION": {

@@ -8,6 +8,7 @@ who ruled what, which files the rules affect and what is not verified.
 
 | # | Question | Ruling (Dylan, 2026-12-03) |
 | --- | --- | --- |
+| Q25 | Which value types do the six "any (not read)" rows take that the "CX2 Visual Styles" page types? (Dylan, 2026-12-08) | `COMPOUND_NODE_PADDING` number, 0 or more. `NODE_X_LOCATION`, `NODE_Y_LOCATION`, `NODE_Z_LOCATION` number. `EDGE_SELECTED` boolean. `EDGE_SELECTED_PAINT` colour. `EDGE_STACKING` and `NODE_BORDER_WIDTH` keep the spec's types. `EDGE_SELECTED` takes P and D mappings, as `NODE_SELECTED` and every other boolean (agent choice, not ruled). |
 | Q24 | Is a numeric string a valid default for a number column? | No. The published example `"v": "0.0"` on a `double` is invalid (NW-11). NDEx fails to cast it when an element uses the default (`AttributeDeclaredAspect.java:142-164`, from source, not run). |
 | Q23 | Is `EDGE_BEND` a visual property name? | No. The published bypass example is invalid (ST-1). `EDGE_CONTROL_POINTS` carries bends. Not loaded in Desktop or Cytoscape Web. |
 | Q22 | What may an unknown aspect hold? | An array of objects. Each object has any structure. A scalar, null or array element is invalid (UA-1). An exporter SHOULD give the elements the same keys. NDEx and Desktop were read from source, not run. |
@@ -18,7 +19,7 @@ who ruled what, which files the rules affect and what is not verified.
 | Q17 | May `attributeDeclarations` declare columns for another aspect? | Yes. The element takes any other key, with an object as its value. The core does not read inside it. This follows the published page. |
 | Q16 | Must an element use the alias when its column has one? | Yes. The column name is then invalid as a key in `v` (NW-10). This follows the published page. No tool read rejects the name. |
 | Q1 | Which `CXVersion` values are valid? | Any `2.x`. The schema pattern is `^2\.[0-9]+$`. |
-| Q8 | The value type of the properties with none. | 20 rows take the type every fixture value has. 8 rows are "any (not read)": real NDEx files hold off-type values there. `EDGE_STACKING`, `COMPOUND_NODE_SHAPE`, `EDGE_CONTROL_POINTS` and the edge label anchors come from Desktop's source (cytoscape-api and cytoscape-impl 3.10.4, ndex-object-model 2.5.7), read 2026-12-03. |
+| Q8 | The value type of the properties with none. | 20 rows take the type every fixture value has. 8 rows were "any (not read)": real NDEx files hold off-type values there. Q25 typed 6 of them; 2 remain (`NODE_LABEL_BACKGROUND_SHAPE`, `EDGE_LABEL_BACKGROUND_SHAPE`). `EDGE_STACKING`, `COMPOUND_NODE_SHAPE`, `EDGE_CONTROL_POINTS` and the edge label anchors come from Desktop's source (cytoscape-api and cytoscape-impl 3.10.4, ndex-object-model 2.5.7), read 2026-12-03. |
 | Q13 | Is there a range for node and edge ids? | -(2^53 - 1) to 2^53 - 1, as for `long` (NW-1). The schema enforces it. |
 | Q12 | Which column types does a passthrough mapping read? | The table under ST-9, by value type. Two entries differ from `checkMappingRules.ts:36-98` and need a Desktop check (Not verified). |
 | Q11 | Which other objects are closed? | Every object the document defines, including each nested visual property value. FL-6 lists the places left open and why. |
@@ -77,6 +78,32 @@ Compared on 2026-12-03 with "Cytoscape Exchange Format Specification (Version
 | 17 | The text encoding. Now FL-8: UTF-8, no byte order mark (Q20). |
 | 18 | A media type. None is registered. A note in section 4 says so. |
 
+## Differences from the CX2 Visual Styles page
+
+Compared on 2026-12-08 with "CX2 Visual Styles", 2025-02-10,
+<https://cytoscape.org/cx/cx2/cx2-visual-styles/>. Section 3 of `core.md`
+takes the page's Desktop names, Desktop value conversions and `nodeImageFit`.
+
+| Property | Page | Spec | Ruling |
+| --- | --- | --- | --- |
+| `EDGE_STACKING` | `none`, `AUTO_BEND` | `AUTO_BEND`, `HAYSTACK` | Keep the spec (Q25). |
+| `NODE_BORDER_WIDTH` | number above 0 | number, 0 or more | Keep the spec (Q25). |
+| `COMPOUND_NODE_PADDING` | number, 0 or more | was any (not read) | Number, 0 or more (Q25). |
+| `NODE_X_LOCATION`, `NODE_Y_LOCATION`, `NODE_Z_LOCATION` | number | was any (not read) | Number (Q25). |
+| `EDGE_SELECTED` | boolean | was any (not read) | Boolean (Q25). |
+| `EDGE_SELECTED_PAINT` | colour | was any (not read) | Colour (Q25). |
+| `EDGE_BEZIER_POINT_DISTANCES`, `EDGE_BEZIER_POINT_WEIGHTS`, `EDGE_SEGMENT_DISTANCES`, `EDGE_SEGMENT_WEIGHTS` | properties, arrays of numbers, Desktop name `EDGE_BEND` | not in the table (ST-1) | Under verification. |
+| `EDGE_SOURCE_ARROW_SHAPE`, `EDGE_TARGET_ARROW_SHAPE` | text lists 13 values; schema lists 8, with `vee` | 13 values, no `vee` | Under verification. |
+| `COMPOUND_NODE_SHAPE` | text lists 9 lower-case shapes; schema lists `rectangle`, `round-rectangle` | 9 upper-case names | Under verification. |
+| `NODE_LABEL_ROTATION`, `EDGE_LABEL_ROTATION` | -360 to 360 | number | Under verification. |
+| `EDGE_STACKING_DENSITY` | 0 to 1 | number | Under verification. |
+| `NODE_LABEL_BACKGROUND_SHAPE`, `EDGE_LABEL_BACKGROUND_SHAPE` | `none`, `rectangle`, `round-rectangle` | any (not read) | Under verification. |
+| `NODE_CUSTOMGRAPHICS_POSITION_<i>` | `MARGIN_X`, `MARGIN_Y` optional | all 5 keys required | Under verification. |
+| `NODE_BORDER_STYLE`, `EDGE_LINE_STYLE` | Desktop-only values (`marquee_dash`, `zigzag` and others) | not listed | Under verification: what Desktop writes for them. |
+| `EDGE_CURVE_STYLE` | Desktop name `EDGE_BEND` | Desktop name column copies the page | Under verification. |
+| `NODE_LABEL_FONT_FACE` | `FONT_NAME` not listed | `FONT_NAME` optional | Keep the spec; the page lists it for `EDGE_LABEL_FONT_FACE`. |
+| `nodeImageFit` | an editor property | was not listed; the element was closed | Added as a switch (ST-12). Its default and Desktop's handling are not verified. |
+
 ## Real files this draft makes invalid
 
 Checked 2026-12-03 with a scratch script that applies the schema (ajv 8,
@@ -91,6 +118,21 @@ repo.
 - 13 files in `evidence/fixtures/cx2` and `evidence/fixtures/hcx` break NW-10: they declare an alias and give the column by name. `small-network.valid.cx2` declares `interaction` with alias `i` and writes `interaction`. The NDEx downloads use the alias throughout.
 - `evidence/fixtures/cx2/with-groups.valid.cx2` breaks NW-14: it declares network `version` as `integer`.
 - `large-network.valid.cx2`, `medium-network.valid.cx2` and `with-visual-style.valid.cx2` in `evidence/fixtures/cx2` break the closed `visualProperties` element: it holds `properties`, `mappings` and `dependencies`.
+
+The Q25 types (2026-12-08) make these files invalid (ST-3). Searched: every file under `conformance/`, and `test/fixtures` of the `cx2` TypeScript package. The git-ignored large fixtures there were not searched.
+
+| File | Values |
+| --- | --- |
+| `conformance/real/2496d8c5-5c74-11ec-b3be-0ac135e8bacf.cx2` | `COMPOUND_NODE_PADDING` `"10.0"`, `EDGE_SELECTED` `"false"`, `NODE_X_LOCATION`, `NODE_Y_LOCATION` `"0.0"`, `NODE_Z_LOCATION` `"0.0"` in the default, and 41 more `NODE_Z_LOCATION` strings (`"28672.0"`, `"32768.0"`) |
+| `conformance/real/cfb7d52e-a2f2-11ed-9a1f-005056ae23aa.cx2` | `COMPOUND_NODE_PADDING` `"10.0"`, `EDGE_SELECTED` `"false"`, `NODE_X_LOCATION`, `NODE_Y_LOCATION`, `NODE_Z_LOCATION` `"0.0"` |
+| `conformance/real/Small_HCX_Example.cx2` | `COMPOUND_NODE_PADDING` `"10.0"`, `EDGE_SELECTED` `"false"` |
+| `conformance/real/multi-style.cx2` (Cytoscape Web export) | `EDGE_SELECTED_PAINT` `"red"`, three times |
+| `evidence/fixtures/cx2/images.valid.cx2`, `svg-passthrough.valid.cx2` | `COMPOUND_NODE_PADDING` `"10.0"`, `EDGE_SELECTED` `"false"` |
+| `cx2` package `test/fixtures/ndex`: `1366ba85-…hcx.valid.cx2`, `88521140-….valid.cx2`, `a5bf5dc8-….valid.cx2`, `d3030388-….valid.filters.cx2` | `COMPOUND_NODE_PADDING` `"10.0"`, `EDGE_SELECTED` `"false"` |
+| `cx2` package `test/fixtures/ndex`: `a9763574-….valid.cx2`, `cfb7d52e-…hcx.valid.cx2`, `2496d8c5-….valid.cx2` | As the two NDEx files above |
+| `cx2` package `test/fixtures/cytoscape-web/multi-style.cx2` | `EDGE_SELECTED_PAINT` `"red"` |
+
+The four `conformance/real` files now expect core `invalid`, and so not streamable. `conformance/core/cases/ST-3-*` hold one invalid and one boundary-valid case per typed property.
 
 ## Not verified
 

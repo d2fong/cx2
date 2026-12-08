@@ -309,7 +309,7 @@ export const SPEC_RULES = [
     text: [
       '- Every switch value MUST be a boolean (`true` or `false`; `"true"` is invalid):',
       '- Overridden defaults, mappings, and bypasses remain valid in the document and MUST be preserved on export.',
-      '- **Exporter advice:** SHOULD write all three switches.',
+      '- **Exporter advice:** SHOULD write `nodeSizeLocked`, `arrowColorMatchesEdge` and `nodeCustomGraphicsSizeSync`.',
     ],
   },
   {

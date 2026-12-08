@@ -199,7 +199,7 @@
       ]
     },
     "realCase": {
-      "description": "A file written by a real tool. It has one result per page and no 'expect'. An absent key is the page's result for a file the page does not apply to or that passes: hcx absent is not-hcx, customGraphics absent is none, streamable absent is streamable.",
+      "description": "A file written by a real tool. It has one result per page and no 'expect'. An absent key is the page's result for a file the page does not apply to or that passes: hcx absent is not-hcx, customGraphics absent is none, streamable absent is streamable. A core-valid file that is not streamable lists the SD rules it breaks; a core-invalid file is not streamable and may list none.",
       "type": "object",
       "required": ["file", "source", "core"],
       "additionalProperties": false,
@@ -216,9 +216,10 @@
       },
       "dependentRequired": {
         "hcxRules": ["hcx"],
-        "streamable": ["streamableRules"],
         "streamableRules": ["streamable"]
-      }
+      },
+      "if": { "required": ["streamable"], "properties": { "core": { "const": "valid" } } },
+      "then": { "required": ["streamableRules"] }
     }
   }
 }

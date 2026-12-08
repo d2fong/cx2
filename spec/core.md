@@ -9,6 +9,10 @@ This specification defines the **CX2 core format** for a single network.
 - [`core.schema.json`](core.schema.json) — JSON Schema (2020-12) for document shape.
 - [`core-decisions.md`](core-decisions.md) — Non-normative rationale and open questions.
 
+**Sources:**
+- "Cytoscape Exchange Format Specification (Version 2)", 2025-07-22, <https://cytoscape.org/cx/cx2/specification/cytoscape-exchange-format-specification-(version-2)/>.
+- "CX2 Visual Styles", 2025-02-10, <https://cytoscape.org/cx/cx2/cx2-visual-styles/>. Section 3 takes the Desktop names, the Desktop value conversions and `nodeImageFit` from it. `core-decisions.md` lists where the spec departs from it.
+
 **Keywords:**
 - **MUST / MUST NOT** — Validity requirement. Breaking a MUST bullet of any rule in sections 2–5 makes the document invalid.
 - **SHOULD / SHOULD NOT** — Exporter recommendation (does not affect validity).
@@ -251,81 +255,91 @@ A style defines how the network, nodes, and edges are drawn using three mechanis
 
 Mappings legend: **P** = passthrough, **D** = discrete, **C** = continuous. `<i>` is a slot from `1` to `9` (118 names total).
 
-| Name | Group | Value type | Mappings |
-| --- | --- | --- | --- |
-| `NETWORK_BACKGROUND_COLOR` | network | colour | none |
-| `NODE_SHAPE` | node | node shape | P, D, C |
-| `NODE_BACKGROUND_COLOR` | node | colour | P, D, C |
-| `NODE_BORDER_COLOR` | node | colour | P, D, C |
-| `NODE_LABEL_COLOR` | node | colour | P, D, C |
-| `NODE_LABEL_BACKGROUND_COLOR` | node | colour | P, D, C |
-| `NODE_WIDTH` | node | number above 0 | P, D, C |
-| `NODE_HEIGHT` | node | number above 0 | P, D, C |
-| `NODE_BACKGROUND_OPACITY` | node | number, 0 to 1 | P, D, C |
-| `NODE_BORDER_OPACITY` | node | number, 0 to 1 | P, D, C |
-| `NODE_LABEL_OPACITY` | node | number, 0 to 1 | P, D, C |
-| `NODE_VISIBILITY` | node | visibility | P, D, C |
-| `NODE_BORDER_STYLE` | node | border style | P, D, C |
-| `NODE_BORDER_WIDTH` | node | number, 0 or more | P, D, C |
-| `NODE_LABEL` | node | string | P, D, C |
-| `NODE_LABEL_FONT_SIZE` | node | whole number above 0 | P, D, C |
-| `NODE_LABEL_FONT_FACE` | node | font face | P, D |
-| `NODE_LABEL_POSITION` | node | label position | P, D |
-| `NODE_LABEL_ROTATION` | node | number | P, D, C |
-| `NODE_LABEL_MAX_WIDTH` | node | number above 0 | P, D, C |
-| `NODE_Z_LOCATION` | node | any (not read) | P, D, C |
-| `NODE_SELECTED_PAINT` | node | colour | P, D, C |
-| `NODE_CUSTOMGRAPHICS_<i>` | node | custom graphics | P, D |
-| `NODE_CUSTOMGRAPHICS_POSITION_<i>` | node | custom graphics position | P, D, C |
-| `NODE_CUSTOMGRAPHICS_SIZE_<i>` | node | number, 0 or more | P, D, C |
-| `COMPOUND_NODE_PADDING` | node | any (not read) | P, D, C |
-| `COMPOUND_NODE_SHAPE` | node | compound node shape | P, D, C |
-| `NODE_LABEL_BACKGROUND_OPACITY` | node | number, 0 to 1 | P, D, C |
-| `NODE_LABEL_BACKGROUND_SHAPE` | node | any (not read) | P, D, C |
-| `NODE_SELECTED` | node | boolean | P, D |
-| `NODE_X_LOCATION` | node | any (not read) | P, D, C |
-| `NODE_Y_LOCATION` | node | any (not read) | P, D, C |
-| `NODE_IMAGE_<i>` | node | string | P, D, C |
-| `NODE_IMAGE_<i>_POSITION` | node | image position | P, D |
-| `NODE_IMAGE_<i>_SIZE` | node | image size | P, D |
-| `EDGE_WIDTH` | edge | number above 0 | P, D, C |
-| `EDGE_LINE_COLOR` | edge | colour | P, D, C |
-| `EDGE_SOURCE_ARROW_COLOR` | edge | colour | P, D, C |
-| `EDGE_TARGET_ARROW_COLOR` | edge | colour | P, D, C |
-| `EDGE_LABEL_COLOR` | edge | colour | P, D, C |
-| `EDGE_LABEL_BACKGROUND_COLOR` | edge | colour | P, D, C |
-| `EDGE_OPACITY` | edge | number, 0 to 1 | P, D, C |
-| `EDGE_LABEL_OPACITY` | edge | number, 0 to 1 | P, D, C |
-| `EDGE_CURVE_STYLE` | edge | curve style | P, D, C |
-| `EDGE_LINE_STYLE` | edge | line style | P, D, C |
-| `EDGE_SOURCE_ARROW_SHAPE` | edge | arrow shape | P, D, C |
-| `EDGE_TARGET_ARROW_SHAPE` | edge | arrow shape | P, D, C |
-| `EDGE_SOURCE_ARROW_FILL` | edge | arrow fill | P, D, C |
-| `EDGE_TARGET_ARROW_FILL` | edge | arrow fill | P, D, C |
-| `EDGE_SOURCE_ARROW_SIZE` | edge | number, 0 or more | P, D, C |
-| `EDGE_TARGET_ARROW_SIZE` | edge | number, 0 or more | P, D, C |
-| `EDGE_VISIBILITY` | edge | visibility | P, D, C |
-| `EDGE_LABEL` | edge | string | P, D, C |
-| `EDGE_LABEL_FONT_SIZE` | edge | whole number above 0 | P, D, C |
-| `EDGE_LABEL_FONT_FACE` | edge | font face | P, D |
-| `EDGE_LABEL_ROTATION` | edge | number | P, D, C |
-| `EDGE_LABEL_MAX_WIDTH` | edge | number above 0 | P, D, C |
-| `EDGE_Z_LOCATION` | edge | number | P, D, C |
-| `EDGE_SELECTED_PAINT` | edge | any (not read) | P, D, C |
-| `EDGE_CONTROL_POINTS` | edge | control points | P, D |
-| `EDGE_CURVED` | edge | boolean | P, D |
-| `EDGE_LABEL_AUTOROTATE` | edge | boolean | P, D |
-| `EDGE_LABEL_BACKGROUND_OPACITY` | edge | number, 0 to 1 | P, D, C |
-| `EDGE_LABEL_BACKGROUND_SHAPE` | edge | any (not read) | P, D, C |
-| `EDGE_LABEL_POSITION` | edge | edge label position | P, D |
-| `EDGE_SELECTED` | edge | any (not read) | P, D, C |
-| `EDGE_SOURCE_ARROW_SELECTED_PAINT` | edge | colour | P, D, C |
-| `EDGE_TARGET_ARROW_SELECTED_PAINT` | edge | colour | P, D, C |
-| `EDGE_STACKING` | edge | edge stacking | P, D, C |
-| `EDGE_STACKING_DENSITY` | edge | number | P, D, C |
-| `EDGE_STROKE_SELECTED_PAINT` | edge | colour | P, D, C |
-| `EDGE_TOOLTIP` | edge | string | P, D, C |
-| `EDGE_Z_ORDER` | edge | number | P, D, C |
+The Desktop name column is informative. It gives the name Cytoscape Desktop uses for the property, from the page "CX2 Visual Styles" (listed under Sources at the top of this page). "—" means the page gives none. Desktop value conversions are listed after the table.
+
+| Name | Group | Value type | Mappings | Desktop name |
+| --- | --- | --- | --- | --- |
+| `NETWORK_BACKGROUND_COLOR` | network | colour | none | `NETWORK_BACKGROUND_PAINT` |
+| `NODE_SHAPE` | node | node shape | P, D, C | `NODE_SHAPE` |
+| `NODE_BACKGROUND_COLOR` | node | colour | P, D, C | `NODE_FILL_COLOR` |
+| `NODE_BORDER_COLOR` | node | colour | P, D, C | `NODE_BORDER_PAINT` |
+| `NODE_LABEL_COLOR` | node | colour | P, D, C | `NODE_LABEL_COLOR` |
+| `NODE_LABEL_BACKGROUND_COLOR` | node | colour | P, D, C | `NODE_LABEL_BACKGROUND_COLOR` |
+| `NODE_WIDTH` | node | number above 0 | P, D, C | `NODE_WIDTH` |
+| `NODE_HEIGHT` | node | number above 0 | P, D, C | `NODE_HEIGHT` |
+| `NODE_BACKGROUND_OPACITY` | node | number, 0 to 1 | P, D, C | `NODE_TRANSPARENCY` |
+| `NODE_BORDER_OPACITY` | node | number, 0 to 1 | P, D, C | `NODE_BORDER_TRANSPARENCY` |
+| `NODE_LABEL_OPACITY` | node | number, 0 to 1 | P, D, C | `NODE_LABEL_TRANSPARENCY` |
+| `NODE_VISIBILITY` | node | visibility | P, D, C | `NODE_VISIBLE` |
+| `NODE_BORDER_STYLE` | node | border style | P, D, C | `NODE_BORDER_LINE_TYPE` |
+| `NODE_BORDER_WIDTH` | node | number, 0 or more | P, D, C | `NODE_BORDER_WIDTH` |
+| `NODE_LABEL` | node | string | P, D, C | `NODE_LABEL` |
+| `NODE_LABEL_FONT_SIZE` | node | whole number above 0 | P, D, C | `NODE_LABEL_FONT_SIZE` |
+| `NODE_LABEL_FONT_FACE` | node | font face | P, D | `NODE_LABEL_FONT_FACE` |
+| `NODE_LABEL_POSITION` | node | label position | P, D | `NODE_LABEL_POSITION` |
+| `NODE_LABEL_ROTATION` | node | number | P, D, C | `NODE_LABEL_ROTATION` |
+| `NODE_LABEL_MAX_WIDTH` | node | number above 0 | P, D, C | `NODE_LABEL_WIDTH` |
+| `NODE_Z_LOCATION` | node | number | P, D, C | `NODE_Z_ORDER` |
+| `NODE_SELECTED_PAINT` | node | colour | P, D, C | `NODE_SELECTED_PAINT` |
+| `NODE_CUSTOMGRAPHICS_<i>` | node | custom graphics | P, D | `NODE_CUSTOMGRAPHICS_<i>` |
+| `NODE_CUSTOMGRAPHICS_POSITION_<i>` | node | custom graphics position | P, D, C | `NODE_CUSTOMGRAPHICS_POSITION_<i>` |
+| `NODE_CUSTOMGRAPHICS_SIZE_<i>` | node | number, 0 or more | P, D, C | `NODE_CUSTOMGRAPHICS_SIZE_<i>` |
+| `COMPOUND_NODE_PADDING` | node | number, 0 or more | P, D, C | `COMPOUND_NODE_PADDING` |
+| `COMPOUND_NODE_SHAPE` | node | compound node shape | P, D, C | `COMPOUND_NODE_SHAPE` |
+| `NODE_LABEL_BACKGROUND_OPACITY` | node | number, 0 to 1 | P, D, C | `NODE_LABEL_BACKGROUND_TRANSPARENCY` |
+| `NODE_LABEL_BACKGROUND_SHAPE` | node | any (not read) | P, D, C | `NODE_LABEL_BACKGROUND_SHAPE` |
+| `NODE_SELECTED` | node | boolean | P, D | — |
+| `NODE_X_LOCATION` | node | number | P, D, C | `NODE_X_LOCATION` |
+| `NODE_Y_LOCATION` | node | number | P, D, C | `NODE_Y_LOCATION` |
+| `NODE_IMAGE_<i>` | node | string | P, D, C | — |
+| `NODE_IMAGE_<i>_POSITION` | node | image position | P, D | — |
+| `NODE_IMAGE_<i>_SIZE` | node | image size | P, D | — |
+| `EDGE_WIDTH` | edge | number above 0 | P, D, C | `EDGE_WIDTH` |
+| `EDGE_LINE_COLOR` | edge | colour | P, D, C | `EDGE_UNSELECTED_PAINT` |
+| `EDGE_SOURCE_ARROW_COLOR` | edge | colour | P, D, C | `EDGE_SOURCE_ARROW_UNSELECTED_PAINT` |
+| `EDGE_TARGET_ARROW_COLOR` | edge | colour | P, D, C | `EDGE_TARGET_ARROW_UNSELECTED_PAINT` |
+| `EDGE_LABEL_COLOR` | edge | colour | P, D, C | `EDGE_LABEL_COLOR` |
+| `EDGE_LABEL_BACKGROUND_COLOR` | edge | colour | P, D, C | `EDGE_LABEL_BACKGROUND_COLOR` |
+| `EDGE_OPACITY` | edge | number, 0 to 1 | P, D, C | `EDGE_TRANSPARENCY` |
+| `EDGE_LABEL_OPACITY` | edge | number, 0 to 1 | P, D, C | `EDGE_LABEL_TRANSPARENCY` |
+| `EDGE_CURVE_STYLE` | edge | curve style | P, D, C | `EDGE_BEND` (as the page states; under verification) |
+| `EDGE_LINE_STYLE` | edge | line style | P, D, C | `EDGE_LINE_TYPE` |
+| `EDGE_SOURCE_ARROW_SHAPE` | edge | arrow shape | P, D, C | `EDGE_SOURCE_ARROW_SHAPE` |
+| `EDGE_TARGET_ARROW_SHAPE` | edge | arrow shape | P, D, C | `EDGE_TARGET_ARROW_SHAPE` |
+| `EDGE_SOURCE_ARROW_FILL` | edge | arrow fill | P, D, C | — |
+| `EDGE_TARGET_ARROW_FILL` | edge | arrow fill | P, D, C | — |
+| `EDGE_SOURCE_ARROW_SIZE` | edge | number, 0 or more | P, D, C | `EDGE_SOURCE_ARROW_SIZE` |
+| `EDGE_TARGET_ARROW_SIZE` | edge | number, 0 or more | P, D, C | `EDGE_TARGET_ARROW_SIZE` |
+| `EDGE_VISIBILITY` | edge | visibility | P, D, C | `EDGE_VISIBLE` |
+| `EDGE_LABEL` | edge | string | P, D, C | `EDGE_LABEL` |
+| `EDGE_LABEL_FONT_SIZE` | edge | whole number above 0 | P, D, C | `EDGE_LABEL_FONT_SIZE` |
+| `EDGE_LABEL_FONT_FACE` | edge | font face | P, D | `EDGE_LABEL_FONT_FACE` |
+| `EDGE_LABEL_ROTATION` | edge | number | P, D, C | `EDGE_LABEL_ROTATION` |
+| `EDGE_LABEL_MAX_WIDTH` | edge | number above 0 | P, D, C | `EDGE_LABEL_WIDTH` |
+| `EDGE_Z_LOCATION` | edge | number | P, D, C | — |
+| `EDGE_SELECTED_PAINT` | edge | colour | P, D, C | `EDGE_SELECTED_PAINT` |
+| `EDGE_CONTROL_POINTS` | edge | control points | P, D | — |
+| `EDGE_CURVED` | edge | boolean | P, D | `EDGE_CURVED` |
+| `EDGE_LABEL_AUTOROTATE` | edge | boolean | P, D | `EDGE_LABEL_AUTOROTATE` |
+| `EDGE_LABEL_BACKGROUND_OPACITY` | edge | number, 0 to 1 | P, D, C | `EDGE_LABEL_BACKGROUND_TRANSPARENCY` |
+| `EDGE_LABEL_BACKGROUND_SHAPE` | edge | any (not read) | P, D, C | `EDGE_LABEL_BACKGROUND_SHAPE` |
+| `EDGE_LABEL_POSITION` | edge | edge label position | P, D | `EDGE_LABEL_POSITION` |
+| `EDGE_SELECTED` | edge | boolean | P, D | `EDGE_SELECTED` |
+| `EDGE_SOURCE_ARROW_SELECTED_PAINT` | edge | colour | P, D, C | `EDGE_SOURCE_ARROW_SELECTED_PAINT` |
+| `EDGE_TARGET_ARROW_SELECTED_PAINT` | edge | colour | P, D, C | `EDGE_TARGET_ARROW_SELECTED_PAINT` |
+| `EDGE_STACKING` | edge | edge stacking | P, D, C | `EDGE_STACKING` |
+| `EDGE_STACKING_DENSITY` | edge | number | P, D, C | `EDGE_STACKING_DENSITY` |
+| `EDGE_STROKE_SELECTED_PAINT` | edge | colour | P, D, C | `EDGE_STROKE_SELECTED_PAINT` |
+| `EDGE_TOOLTIP` | edge | string | P, D, C | — |
+| `EDGE_Z_ORDER` | edge | number | P, D, C | `EDGE_Z_ORDER` |
+
+**Desktop value conversions** (informative, from the page). CX2 values are as the table above states; Desktop stores these properties in another form:
+
+| CX2 | Desktop |
+| --- | --- |
+| Opacity, a number from 0 to 1 (`NODE_BACKGROUND_OPACITY`, `NODE_BORDER_OPACITY`, `NODE_LABEL_OPACITY`, `NODE_LABEL_BACKGROUND_OPACITY`, `EDGE_OPACITY`, `EDGE_LABEL_OPACITY`, `EDGE_LABEL_BACKGROUND_OPACITY`) | Transparency, an integer from 0 to 255. 0 is transparent in both. |
+| `NODE_VISIBILITY`, `EDGE_VISIBILITY`: `element`, `none` | `NODE_VISIBLE`, `EDGE_VISIBLE`: `true`, `false` |
+| `NODE_BORDER_STYLE`: `dashed`, `dotted` | `NODE_BORDER_LINE_TYPE`: `long_dash`, `dot`. The page states this for the border only, not for `EDGE_LINE_STYLE`. |
 
 ### Value types
 
@@ -529,7 +543,7 @@ A mapping computes a node or edge property from one column of that element's tab
 
 ### Editor switches
 
-`visualEditorProperties` holds three switches and four view settings.
+`visualEditorProperties` holds four switches and four view settings.
 
 **ST-12 — Editor switches and view settings:**
 - Every switch value MUST be a boolean (`true` or `false`; `"true"` is invalid):
@@ -539,9 +553,10 @@ A mapping computes a node or edge property from one column of that element's tab
 | `nodeSizeLocked` | Node width equals height (`NODE_WIDTH` is not drawn). | `false` |
 | `arrowColorMatchesEdge` | Both arrow colors match edge line color (`EDGE_SOURCE_ARROW_COLOR` and `EDGE_TARGET_ARROW_COLOR` are not drawn). | `false` |
 | `nodeCustomGraphicsSizeSync` | Each custom graphic matches its node size (`NODE_CUSTOMGRAPHICS_SIZE_<i>` is not read). | `true` |
+| `nodeImageFit` | Images fit within node boundaries in Cytoscape Desktop (the page's wording; Desktop's handling is not verified). | not stated |
 
 - Overridden defaults, mappings, and bypasses remain valid in the document and MUST be preserved on export.
-- **Exporter advice:** SHOULD write all three switches.
+- **Exporter advice:** SHOULD write `nodeSizeLocked`, `arrowColorMatchesEdge` and `nodeCustomGraphicsSizeSync`.
 
 **View settings** (importers MAY ignore these):
 

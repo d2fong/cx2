@@ -787,6 +787,102 @@
       ]
     },
     {
+      "file": "cases/ST-3-COMPOUND-NODE-PADDING.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-3"
+      ],
+      "note": "COMPOUND_NODE_PADDING -1: the type is number, 0 or more."
+    },
+    {
+      "file": "cases/ST-3-COMPOUND-NODE-PADDING-ZERO.cx2",
+      "expect": "valid",
+      "targets": [
+        "ST-3"
+      ],
+      "note": "COMPOUND_NODE_PADDING 0, the lower bound."
+    },
+    {
+      "file": "cases/ST-3-NODE-X-LOCATION.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-3"
+      ],
+      "note": "NODE_X_LOCATION \"0.0\", as NDEx files write it: a string is not a number."
+    },
+    {
+      "file": "cases/ST-3-NODE-X-LOCATION-NEGATIVE.cx2",
+      "expect": "valid",
+      "targets": [
+        "ST-3"
+      ],
+      "note": "NODE_X_LOCATION -12.5: a number has no range."
+    },
+    {
+      "file": "cases/ST-3-NODE-Y-LOCATION.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-3"
+      ],
+      "note": "NODE_Y_LOCATION \"0.0\": a string is not a number."
+    },
+    {
+      "file": "cases/ST-3-NODE-Y-LOCATION-NEGATIVE.cx2",
+      "expect": "valid",
+      "targets": [
+        "ST-3"
+      ],
+      "note": "NODE_Y_LOCATION -12.5: a number has no range."
+    },
+    {
+      "file": "cases/ST-3-NODE-Z-LOCATION.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-3"
+      ],
+      "note": "NODE_Z_LOCATION \"28672.0\", as an NDEx bypass writes it: a string is not a number."
+    },
+    {
+      "file": "cases/ST-3-NODE-Z-LOCATION-NEGATIVE.cx2",
+      "expect": "valid",
+      "targets": [
+        "ST-3"
+      ],
+      "note": "NODE_Z_LOCATION -1: a number has no range."
+    },
+    {
+      "file": "cases/ST-3-EDGE-SELECTED.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-3"
+      ],
+      "note": "EDGE_SELECTED \"false\", as NDEx files write it: a string is not a boolean."
+    },
+    {
+      "file": "cases/ST-3-EDGE-SELECTED-FALSE.cx2",
+      "expect": "valid",
+      "targets": [
+        "ST-3"
+      ],
+      "note": "EDGE_SELECTED false."
+    },
+    {
+      "file": "cases/ST-3-EDGE-SELECTED-PAINT.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-3"
+      ],
+      "note": "EDGE_SELECTED_PAINT \"red\", as a Cytoscape Web export writes it: a colour is #RRGGBB."
+    },
+    {
+      "file": "cases/ST-3-EDGE-SELECTED-PAINT-LOWER.cx2",
+      "expect": "valid",
+      "targets": [
+        "ST-3"
+      ],
+      "note": "EDGE_SELECTED_PAINT #ff0000: lower-case hex digits are valid."
+    },
+    {
       "file": "cases/VP9.cx2",
       "expect": "invalid",
       "rules": [
