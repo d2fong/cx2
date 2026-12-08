@@ -349,7 +349,7 @@ The Desktop name column is informative. It gives the name Cytoscape Desktop uses
 
 | Value type | Allowed values |
 | --- | --- |
-| colour | `#RRGGBB` string (six hex digits, either case). |
+| colour | `#RRGGBB` string (six hex digits, either case), or a CSS named colour (below). |
 | number | Finite JSON number (`"10.0"` is invalid). |
 | number above 0; number, 0 or more; number, 0 to 1 | Finite number in that range. |
 | whole number above 0 | Positive integer. |
@@ -367,6 +367,16 @@ The Desktop name column is informative. It gives the name Cytoscape Desktop uses
 | compound node shape | `RECTANGLE`, `ROUND_RECTANGLE`, `TRIANGLE`, `PARALLELOGRAM`, `DIAMOND`, `ELLIPSE`, `HEXAGON`, `OCTAGON`, `VEE` (uppercase with underscores; `round-rectangle` is invalid) |
 | control points | Array of control-point objects (below); `[]` is valid. |
 | object value types | Structured objects defined in the tables below (no unknown keys permitted). |
+
+**Named colours:**
+- A colour MAY be one of the 148 named colours of CSS Color Module Level 4, §6.1 (<https://www.w3.org/TR/css-color-4/#named-colors>), such as `red` or `rebeccapurple`.
+- The name MUST be lowercase. `Red` and `RED` are invalid.
+- A name means the sRGB value CSS Color 4 gives it: `red` is `#FF0000`. Continuous mappings interpolate that value.
+- `transparent`, `currentcolor`, `#RGB`, `#RRGGBBAA`, `rgb()` and `hsl()` are invalid. Opacity has its own properties.
+- **Importer advice:** SHOULD read a name in any case, as cytoscape.js does (`colorname2tuple` lowercases it).
+- **Exporter advice:** SHOULD write `#RRGGBB`. Whether Cytoscape Desktop reads a named colour is not determined.
+- Cytoscape Web writes `EDGE_SELECTED_PAINT: "red"` (`conformance/real/multi-style.cx2`).
+- Custom graphics colours stay `#RRGGBB` only (`extensions/custom-graphics.md` CG-3).
 
 **Font face:**
 

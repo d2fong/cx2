@@ -739,10 +739,11 @@
     },
     {
       "file": "cases/VP2.cx2",
-      "expect": "invalid",
-      "rules": [
+      "expect": "valid",
+      "targets": [
         "ST-3"
-      ]
+      ],
+      "note": "NODE_BACKGROUND_COLOR \"red\": a CSS named colour is valid (Q26)."
     },
     {
       "file": "cases/VP3.cx2",
@@ -868,11 +869,11 @@
     },
     {
       "file": "cases/ST-3-EDGE-SELECTED-PAINT.cx2",
-      "expect": "invalid",
-      "rules": [
+      "expect": "valid",
+      "targets": [
         "ST-3"
       ],
-      "note": "EDGE_SELECTED_PAINT \"red\", as a Cytoscape Web export writes it: a colour is #RRGGBB."
+      "note": "EDGE_SELECTED_PAINT \"red\", as a Cytoscape Web export writes it: a CSS named colour."
     },
     {
       "file": "cases/ST-3-EDGE-SELECTED-PAINT-LOWER.cx2",
@@ -881,6 +882,38 @@
         "ST-3"
       ],
       "note": "EDGE_SELECTED_PAINT #ff0000: lower-case hex digits are valid."
+    },
+    {
+      "file": "cases/ST-3-COLOR-NAME-UPPERCASE.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-3"
+      ],
+      "note": "EDGE_SELECTED_PAINT \"Red\": a named colour is lowercase."
+    },
+    {
+      "file": "cases/ST-3-COLOR-NAME-UNKNOWN.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-3"
+      ],
+      "note": "EDGE_SELECTED_PAINT \"reddish\": not a CSS Color 4 named colour."
+    },
+    {
+      "file": "cases/ST-3-COLOR-TRANSPARENT.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-3"
+      ],
+      "note": "EDGE_SELECTED_PAINT \"transparent\": a CSS keyword, not a named colour."
+    },
+    {
+      "file": "cases/ST-3-COLOR-NAME-REBECCAPURPLE.cx2",
+      "expect": "valid",
+      "targets": [
+        "ST-3"
+      ],
+      "note": "EDGE_SELECTED_PAINT \"rebeccapurple\": the CSS Color 4 name that cytoscape.js 3.34 lacks."
     },
     {
       "file": "cases/VP9.cx2",

@@ -8,6 +8,7 @@ who ruled what, which files the rules affect and what is not verified.
 
 | # | Question | Ruling (Dylan, 2026-12-03) |
 | --- | --- | --- |
+| Q26 | Is a CSS named colour a valid colour? (Dylan, 2026-12-08) | Yes. Any of the 148 CSS Color 4 names. Lowercase only, `transparent` excluded, and custom graphics colours stay `#RRGGBB` (agent choices, not ruled). Cytoscape Web writes `"red"`; cytoscape.js reads names in any case. Desktop not run. |
 | Q25 | Which value types do the six "any (not read)" rows take that the "CX2 Visual Styles" page types? (Dylan, 2026-12-08) | `COMPOUND_NODE_PADDING` number, 0 or more. `NODE_X_LOCATION`, `NODE_Y_LOCATION`, `NODE_Z_LOCATION` number. `EDGE_SELECTED` boolean. `EDGE_SELECTED_PAINT` colour. `EDGE_STACKING` and `NODE_BORDER_WIDTH` keep the spec's types. `EDGE_SELECTED` takes P and D mappings, as `NODE_SELECTED` and every other boolean (agent choice, not ruled). |
 | Q24 | Is a numeric string a valid default for a number column? | No. The published example `"v": "0.0"` on a `double` is invalid (NW-11). NDEx fails to cast it when an element uses the default (`AttributeDeclaredAspect.java:142-164`, from source, not run). |
 | Q23 | Is `EDGE_BEND` a visual property name? | No. The published bypass example is invalid (ST-1). `EDGE_CONTROL_POINTS` carries bends. Not loaded in Desktop or Cytoscape Web. |
