@@ -667,11 +667,32 @@
     "node": {
       "description": "A node (rule FL-6).",
       "type": "object",
-      "required": [
-        "id"
+      "allOf": [
+        {
+          "description": "A node has an id (rule NW-1).",
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "description": "A node's coordinates: y with x, x and y with z (rule NW-13).",
+          "dependentRequired": {
+            "x": [
+              "y"
+            ],
+            "y": [
+              "x"
+            ],
+            "z": [
+              "x",
+              "y"
+            ]
+          }
+        }
       ],
       "properties": {
         "id": {
+          "description": "A node id (rule NW-1).",
           "type": "integer",
           "minimum": -9007199254740991,
           "maximum": 9007199254740991
@@ -680,28 +701,19 @@
           "$ref": "#/$defs/attributes"
         },
         "x": {
+          "description": "A coordinate (rule NW-13).",
           "type": "number"
         },
         "y": {
+          "description": "A coordinate (rule NW-13).",
           "type": "number"
         },
         "z": {
+          "description": "A coordinate (rule NW-13).",
           "type": "number"
         }
       },
-      "additionalProperties": { "description": "A key this object does not list (rule FL-5).", "not": {} },
-      "dependentRequired": {
-        "x": [
-          "y"
-        ],
-        "y": [
-          "x"
-        ],
-        "z": [
-          "x",
-          "y"
-        ]
-      }
+      "additionalProperties": { "description": "A key this object does not list (rule FL-5).", "not": {} }
     },
     "edge": {
       "description": "An edge (rule FL-6).",

@@ -1568,25 +1568,70 @@ function check_64(v: unknown, p: string, e: SchemaError[] | null): boolean {
 
 function check_80(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
-  if (!(Number.isInteger(v))) {
-    if (e === null) return false
-    e.push({ path: p, keyword: "type", message: "not integer", rule: "FL-6" })
-    ok = false
-  }
-  if (typeof v === 'number' && v < -9007199254740991) {
-    if (e === null) return false
-    e.push({ path: p, keyword: "minimum", message: "below -9007199254740991", rule: "FL-6" })
-    ok = false
-  }
-  if (typeof v === 'number' && v > 9007199254740991) {
-    if (e === null) return false
-    e.push({ path: p, keyword: "maximum", message: "above 9007199254740991", rule: "FL-6" })
-    ok = false
+  if (isObject(v)) {
+    if (!Object.hasOwn(v, "id")) {
+      if (e === null) return false
+      e.push({ path: p, keyword: "required", message: "no id", rule: "NW-1" })
+      ok = false
+    }
   }
   return ok
 }
 
 function check_81(v: unknown, p: string, e: SchemaError[] | null): boolean {
+  let ok = true
+  if (isObject(v)) {
+    if (Object.hasOwn(v, "x")) {
+      if (!Object.hasOwn(v, "y")) {
+        if (e === null) return false
+        e.push({ path: p, keyword: "dependentRequired", message: "x without y", rule: "NW-13" })
+        ok = false
+      }
+    }
+    if (Object.hasOwn(v, "y")) {
+      if (!Object.hasOwn(v, "x")) {
+        if (e === null) return false
+        e.push({ path: p, keyword: "dependentRequired", message: "y without x", rule: "NW-13" })
+        ok = false
+      }
+    }
+    if (Object.hasOwn(v, "z")) {
+      if (!Object.hasOwn(v, "x")) {
+        if (e === null) return false
+        e.push({ path: p, keyword: "dependentRequired", message: "z without x", rule: "NW-13" })
+        ok = false
+      }
+      if (!Object.hasOwn(v, "y")) {
+        if (e === null) return false
+        e.push({ path: p, keyword: "dependentRequired", message: "z without y", rule: "NW-13" })
+        ok = false
+      }
+    }
+  }
+  return ok
+}
+
+function check_82(v: unknown, p: string, e: SchemaError[] | null): boolean {
+  let ok = true
+  if (!(Number.isInteger(v))) {
+    if (e === null) return false
+    e.push({ path: p, keyword: "type", message: "not integer", rule: "NW-1" })
+    ok = false
+  }
+  if (typeof v === 'number' && v < -9007199254740991) {
+    if (e === null) return false
+    e.push({ path: p, keyword: "minimum", message: "below -9007199254740991", rule: "NW-1" })
+    ok = false
+  }
+  if (typeof v === 'number' && v > 9007199254740991) {
+    if (e === null) return false
+    e.push({ path: p, keyword: "maximum", message: "above 9007199254740991", rule: "NW-1" })
+    ok = false
+  }
+  return ok
+}
+
+function check_83(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_attributes(v, '', null)) {
     if (e === null) return false
@@ -1596,11 +1641,11 @@ function check_81(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_82(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_84(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(typeof v === 'number')) {
     if (e === null) return false
-    e.push({ path: p, keyword: "type", message: "not number", rule: "FL-6" })
+    e.push({ path: p, keyword: "type", message: "not number", rule: "NW-13" })
     ok = false
   }
   return ok
@@ -1613,46 +1658,49 @@ function ref__defs_node(v: unknown, p: string, e: SchemaError[] | null): boolean
     e.push({ path: p, keyword: "type", message: "not object", rule: "FL-6" })
     ok = false
   }
-  if (isObject(v)) {
-    if (!Object.hasOwn(v, "id")) {
-      if (e === null) return false
-      e.push({ path: p, keyword: "required", message: "no id", rule: "FL-6" })
-      ok = false
-    }
+  if (!check_80(v, '', null)) {
+    if (e === null) return false
+    check_80(v, p, e)
+    ok = false
+  }
+  if (!check_81(v, '', null)) {
+    if (e === null) return false
+    check_81(v, p, e)
+    ok = false
   }
   if (isObject(v)) {
     if (Object.hasOwn(v, "id")) {
-      if (!check_80(v["id"], '', null)) {
+      if (!check_82(v["id"], '', null)) {
         if (e === null) return false
-        check_80(v["id"], p + "/id", e)
+        check_82(v["id"], p + "/id", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "v")) {
-      if (!check_81(v["v"], '', null)) {
+      if (!check_83(v["v"], '', null)) {
         if (e === null) return false
-        check_81(v["v"], p + "/v", e)
+        check_83(v["v"], p + "/v", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "x")) {
-      if (!check_82(v["x"], '', null)) {
+      if (!check_84(v["x"], '', null)) {
         if (e === null) return false
-        check_82(v["x"], p + "/x", e)
+        check_84(v["x"], p + "/x", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "y")) {
-      if (!check_82(v["y"], '', null)) {
+      if (!check_84(v["y"], '', null)) {
         if (e === null) return false
-        check_82(v["y"], p + "/y", e)
+        check_84(v["y"], p + "/y", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "z")) {
-      if (!check_82(v["z"], '', null)) {
+      if (!check_84(v["z"], '', null)) {
         if (e === null) return false
-        check_82(v["z"], p + "/z", e)
+        check_84(v["z"], p + "/z", e)
         ok = false
       }
     }
@@ -1662,34 +1710,6 @@ function ref__defs_node(v: unknown, p: string, e: SchemaError[] | null): boolean
       if (!KEYS_7.has(k) && !check_4(v[k], '', null)) {
         if (e === null) return false
         check_4(v[k], p + pointer(k), e)
-        ok = false
-      }
-    }
-  }
-  if (isObject(v)) {
-    if (Object.hasOwn(v, "x")) {
-      if (!Object.hasOwn(v, "y")) {
-        if (e === null) return false
-        e.push({ path: p, keyword: "dependentRequired", message: "x without y", rule: "FL-6" })
-        ok = false
-      }
-    }
-    if (Object.hasOwn(v, "y")) {
-      if (!Object.hasOwn(v, "x")) {
-        if (e === null) return false
-        e.push({ path: p, keyword: "dependentRequired", message: "y without x", rule: "FL-6" })
-        ok = false
-      }
-    }
-    if (Object.hasOwn(v, "z")) {
-      if (!Object.hasOwn(v, "x")) {
-        if (e === null) return false
-        e.push({ path: p, keyword: "dependentRequired", message: "z without x", rule: "FL-6" })
-        ok = false
-      }
-      if (!Object.hasOwn(v, "y")) {
-        if (e === null) return false
-        e.push({ path: p, keyword: "dependentRequired", message: "z without y", rule: "FL-6" })
         ok = false
       }
     }
@@ -1726,6 +1746,26 @@ function check_78(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
+function check_87(v: unknown, p: string, e: SchemaError[] | null): boolean {
+  let ok = true
+  if (!(Number.isInteger(v))) {
+    if (e === null) return false
+    e.push({ path: p, keyword: "type", message: "not integer", rule: "FL-6" })
+    ok = false
+  }
+  if (typeof v === 'number' && v < -9007199254740991) {
+    if (e === null) return false
+    e.push({ path: p, keyword: "minimum", message: "below -9007199254740991", rule: "FL-6" })
+    ok = false
+  }
+  if (typeof v === 'number' && v > 9007199254740991) {
+    if (e === null) return false
+    e.push({ path: p, keyword: "maximum", message: "above 9007199254740991", rule: "FL-6" })
+    ok = false
+  }
+  return ok
+}
+
 function ref__defs_edge(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(isObject(v))) {
@@ -1752,30 +1792,30 @@ function ref__defs_edge(v: unknown, p: string, e: SchemaError[] | null): boolean
   }
   if (isObject(v)) {
     if (Object.hasOwn(v, "id")) {
-      if (!check_80(v["id"], '', null)) {
+      if (!check_87(v["id"], '', null)) {
         if (e === null) return false
-        check_80(v["id"], p + "/id", e)
+        check_87(v["id"], p + "/id", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "s")) {
-      if (!check_80(v["s"], '', null)) {
+      if (!check_87(v["s"], '', null)) {
         if (e === null) return false
-        check_80(v["s"], p + "/s", e)
+        check_87(v["s"], p + "/s", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "t")) {
-      if (!check_80(v["t"], '', null)) {
+      if (!check_87(v["t"], '', null)) {
         if (e === null) return false
-        check_80(v["t"], p + "/t", e)
+        check_87(v["t"], p + "/t", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "v")) {
-      if (!check_81(v["v"], '', null)) {
+      if (!check_83(v["v"], '', null)) {
         if (e === null) return false
-        check_81(v["v"], p + "/v", e)
+        check_83(v["v"], p + "/v", e)
         ok = false
       }
     }
@@ -1792,7 +1832,7 @@ function ref__defs_edge(v: unknown, p: string, e: SchemaError[] | null): boolean
   return ok
 }
 
-function check_84(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_86(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_edge(v, '', null)) {
     if (e === null) return false
@@ -1802,7 +1842,7 @@ function check_84(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_83(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_85(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(Array.isArray(v))) {
     if (e === null) return false
@@ -1811,9 +1851,9 @@ function check_83(v: unknown, p: string, e: SchemaError[] | null): boolean {
   }
   if (Array.isArray(v)) {
     for (let i = 0; i < v.length; i++) {
-      if (!check_84(v[i], '', null)) {
+      if (!check_86(v[i], '', null)) {
         if (e === null) return false
-        check_84(v[i], p + '/' + i, e)
+        check_86(v[i], p + '/' + i, e)
         ok = false
       }
     }
@@ -1836,7 +1876,7 @@ function ref__defs_value_color(v: unknown, p: string, e: SchemaError[] | null): 
   return ok
 }
 
-function check_89(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_92(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_color(v, '', null)) {
     if (e === null) return false
@@ -1846,7 +1886,7 @@ function check_89(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_90(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_93(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (pass(v, '', null)) {
     if (e === null) return false
@@ -1865,18 +1905,18 @@ function ref__defs_networkValues(v: unknown, p: string, e: SchemaError[] | null)
   }
   if (isObject(v)) {
     if (Object.hasOwn(v, "NETWORK_BACKGROUND_COLOR")) {
-      if (!check_89(v["NETWORK_BACKGROUND_COLOR"], '', null)) {
+      if (!check_92(v["NETWORK_BACKGROUND_COLOR"], '', null)) {
         if (e === null) return false
-        check_89(v["NETWORK_BACKGROUND_COLOR"], p + "/NETWORK_BACKGROUND_COLOR", e)
+        check_92(v["NETWORK_BACKGROUND_COLOR"], p + "/NETWORK_BACKGROUND_COLOR", e)
         ok = false
       }
     }
   }
   if (isObject(v)) {
     for (const k of Object.keys(v)) {
-      if (!KEYS_9.has(k) && !check_90(v[k], '', null)) {
+      if (!KEYS_9.has(k) && !check_93(v[k], '', null)) {
         if (e === null) return false
-        check_90(v[k], p + pointer(k), e)
+        check_93(v[k], p + pointer(k), e)
         ok = false
       }
     }
@@ -1884,7 +1924,7 @@ function ref__defs_networkValues(v: unknown, p: string, e: SchemaError[] | null)
   return ok
 }
 
-function check_88(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_91(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_networkValues(v, '', null)) {
     if (e === null) return false
@@ -1904,7 +1944,7 @@ function ref__defs_value_nodeShape(v: unknown, p: string, e: SchemaError[] | nul
   return ok
 }
 
-function check_92(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_95(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_nodeShape(v, '', null)) {
     if (e === null) return false
@@ -1929,7 +1969,7 @@ function ref__defs_value_positive(v: unknown, p: string, e: SchemaError[] | null
   return ok
 }
 
-function check_93(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_96(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_positive(v, '', null)) {
     if (e === null) return false
@@ -1959,7 +1999,7 @@ function ref__defs_value_opacity(v: unknown, p: string, e: SchemaError[] | null)
   return ok
 }
 
-function check_94(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_97(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_opacity(v, '', null)) {
     if (e === null) return false
@@ -1979,7 +2019,7 @@ function ref__defs_value_visibility(v: unknown, p: string, e: SchemaError[] | nu
   return ok
 }
 
-function check_95(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_98(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_visibility(v, '', null)) {
     if (e === null) return false
@@ -1999,7 +2039,7 @@ function ref__defs_value_borderStyle(v: unknown, p: string, e: SchemaError[] | n
   return ok
 }
 
-function check_96(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_99(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_borderStyle(v, '', null)) {
     if (e === null) return false
@@ -2024,7 +2064,7 @@ function ref__defs_value_nonNegative(v: unknown, p: string, e: SchemaError[] | n
   return ok
 }
 
-function check_97(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_100(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_nonNegative(v, '', null)) {
     if (e === null) return false
@@ -2044,7 +2084,7 @@ function ref__defs_value_string(v: unknown, p: string, e: SchemaError[] | null):
   return ok
 }
 
-function check_98(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_101(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_string(v, '', null)) {
     if (e === null) return false
@@ -2069,7 +2109,7 @@ function ref__defs_value_fontSize(v: unknown, p: string, e: SchemaError[] | null
   return ok
 }
 
-function check_99(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_102(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_fontSize(v, '', null)) {
     if (e === null) return false
@@ -2079,7 +2119,7 @@ function check_99(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_101(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_104(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(v === "serif" || v === "sans-serif" || v === "monospace")) {
     if (e === null) return false
@@ -2089,7 +2129,7 @@ function check_101(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_102(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_105(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(v === "normal" || v === "italic")) {
     if (e === null) return false
@@ -2099,7 +2139,7 @@ function check_102(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_103(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_106(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(v === "normal" || v === "bold")) {
     if (e === null) return false
@@ -2109,7 +2149,7 @@ function check_103(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_104(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_107(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(typeof v === 'string')) {
     if (e === null) return false
@@ -2145,30 +2185,30 @@ function ref__defs_value_fontFace(v: unknown, p: string, e: SchemaError[] | null
   }
   if (isObject(v)) {
     if (Object.hasOwn(v, "FONT_FAMILY")) {
-      if (!check_101(v["FONT_FAMILY"], '', null)) {
+      if (!check_104(v["FONT_FAMILY"], '', null)) {
         if (e === null) return false
-        check_101(v["FONT_FAMILY"], p + "/FONT_FAMILY", e)
+        check_104(v["FONT_FAMILY"], p + "/FONT_FAMILY", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "FONT_STYLE")) {
-      if (!check_102(v["FONT_STYLE"], '', null)) {
+      if (!check_105(v["FONT_STYLE"], '', null)) {
         if (e === null) return false
-        check_102(v["FONT_STYLE"], p + "/FONT_STYLE", e)
+        check_105(v["FONT_STYLE"], p + "/FONT_STYLE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "FONT_WEIGHT")) {
-      if (!check_103(v["FONT_WEIGHT"], '', null)) {
+      if (!check_106(v["FONT_WEIGHT"], '', null)) {
         if (e === null) return false
-        check_103(v["FONT_WEIGHT"], p + "/FONT_WEIGHT", e)
+        check_106(v["FONT_WEIGHT"], p + "/FONT_WEIGHT", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "FONT_NAME")) {
-      if (!check_104(v["FONT_NAME"], '', null)) {
+      if (!check_107(v["FONT_NAME"], '', null)) {
         if (e === null) return false
-        check_104(v["FONT_NAME"], p + "/FONT_NAME", e)
+        check_107(v["FONT_NAME"], p + "/FONT_NAME", e)
         ok = false
       }
     }
@@ -2185,7 +2225,7 @@ function ref__defs_value_fontFace(v: unknown, p: string, e: SchemaError[] | null
   return ok
 }
 
-function check_100(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_103(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_fontFace(v, '', null)) {
     if (e === null) return false
@@ -2195,7 +2235,7 @@ function check_100(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_106(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_109(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(v === "left" || v === "center" || v === "right")) {
     if (e === null) return false
@@ -2205,7 +2245,7 @@ function check_106(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_107(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_110(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(v === "top" || v === "center" || v === "bottom")) {
     if (e === null) return false
@@ -2215,7 +2255,7 @@ function check_107(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_108(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_111(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(typeof v === 'number')) {
     if (e === null) return false
@@ -2271,51 +2311,51 @@ function ref__defs_value_labelPosition(v: unknown, p: string, e: SchemaError[] |
   }
   if (isObject(v)) {
     if (Object.hasOwn(v, "HORIZONTAL_ALIGN")) {
-      if (!check_106(v["HORIZONTAL_ALIGN"], '', null)) {
+      if (!check_109(v["HORIZONTAL_ALIGN"], '', null)) {
         if (e === null) return false
-        check_106(v["HORIZONTAL_ALIGN"], p + "/HORIZONTAL_ALIGN", e)
+        check_109(v["HORIZONTAL_ALIGN"], p + "/HORIZONTAL_ALIGN", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "VERTICAL_ALIGN")) {
-      if (!check_107(v["VERTICAL_ALIGN"], '', null)) {
+      if (!check_110(v["VERTICAL_ALIGN"], '', null)) {
         if (e === null) return false
-        check_107(v["VERTICAL_ALIGN"], p + "/VERTICAL_ALIGN", e)
+        check_110(v["VERTICAL_ALIGN"], p + "/VERTICAL_ALIGN", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "HORIZONTAL_ANCHOR")) {
-      if (!check_106(v["HORIZONTAL_ANCHOR"], '', null)) {
+      if (!check_109(v["HORIZONTAL_ANCHOR"], '', null)) {
         if (e === null) return false
-        check_106(v["HORIZONTAL_ANCHOR"], p + "/HORIZONTAL_ANCHOR", e)
+        check_109(v["HORIZONTAL_ANCHOR"], p + "/HORIZONTAL_ANCHOR", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "VERTICAL_ANCHOR")) {
-      if (!check_107(v["VERTICAL_ANCHOR"], '', null)) {
+      if (!check_110(v["VERTICAL_ANCHOR"], '', null)) {
         if (e === null) return false
-        check_107(v["VERTICAL_ANCHOR"], p + "/VERTICAL_ANCHOR", e)
+        check_110(v["VERTICAL_ANCHOR"], p + "/VERTICAL_ANCHOR", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "JUSTIFICATION")) {
-      if (!check_106(v["JUSTIFICATION"], '', null)) {
+      if (!check_109(v["JUSTIFICATION"], '', null)) {
         if (e === null) return false
-        check_106(v["JUSTIFICATION"], p + "/JUSTIFICATION", e)
+        check_109(v["JUSTIFICATION"], p + "/JUSTIFICATION", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "MARGIN_X")) {
-      if (!check_108(v["MARGIN_X"], '', null)) {
+      if (!check_111(v["MARGIN_X"], '', null)) {
         if (e === null) return false
-        check_108(v["MARGIN_X"], p + "/MARGIN_X", e)
+        check_111(v["MARGIN_X"], p + "/MARGIN_X", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "MARGIN_Y")) {
-      if (!check_108(v["MARGIN_Y"], '', null)) {
+      if (!check_111(v["MARGIN_Y"], '', null)) {
         if (e === null) return false
-        check_108(v["MARGIN_Y"], p + "/MARGIN_Y", e)
+        check_111(v["MARGIN_Y"], p + "/MARGIN_Y", e)
         ok = false
       }
     }
@@ -2332,7 +2372,7 @@ function ref__defs_value_labelPosition(v: unknown, p: string, e: SchemaError[] |
   return ok
 }
 
-function check_105(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_108(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_labelPosition(v, '', null)) {
     if (e === null) return false
@@ -2352,7 +2392,7 @@ function ref__defs_value_number(v: unknown, p: string, e: SchemaError[] | null):
   return ok
 }
 
-function check_109(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_112(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_number(v, '', null)) {
     if (e === null) return false
@@ -2362,7 +2402,7 @@ function check_109(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_111(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_114(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(v === "chart" || v === "image")) {
     if (e === null) return false
@@ -2372,7 +2412,7 @@ function check_111(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_112(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_115(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(isObject(v))) {
     if (e === null) return false
@@ -2408,23 +2448,23 @@ function ref__defs_value_customGraphics(v: unknown, p: string, e: SchemaError[] 
   }
   if (isObject(v)) {
     if (Object.hasOwn(v, "type")) {
-      if (!check_111(v["type"], '', null)) {
+      if (!check_114(v["type"], '', null)) {
         if (e === null) return false
-        check_111(v["type"], p + "/type", e)
+        check_114(v["type"], p + "/type", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "name")) {
-      if (!check_104(v["name"], '', null)) {
+      if (!check_107(v["name"], '', null)) {
         if (e === null) return false
-        check_104(v["name"], p + "/name", e)
+        check_107(v["name"], p + "/name", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "properties")) {
-      if (!check_112(v["properties"], '', null)) {
+      if (!check_115(v["properties"], '', null)) {
         if (e === null) return false
-        check_112(v["properties"], p + "/properties", e)
+        check_115(v["properties"], p + "/properties", e)
         ok = false
       }
     }
@@ -2441,7 +2481,7 @@ function ref__defs_value_customGraphics(v: unknown, p: string, e: SchemaError[] 
   return ok
 }
 
-function check_110(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_113(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_customGraphics(v, '', null)) {
     if (e === null) return false
@@ -2451,7 +2491,7 @@ function check_110(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_114(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_117(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(v === "C" || v === "N" || v === "NE" || v === "E" || v === "SE" || v === "S" || v === "SW" || v === "W" || v === "NW")) {
     if (e === null) return false
@@ -2497,37 +2537,37 @@ function ref__defs_value_customGraphicsPosition(v: unknown, p: string, e: Schema
   }
   if (isObject(v)) {
     if (Object.hasOwn(v, "JUSTIFICATION")) {
-      if (!check_106(v["JUSTIFICATION"], '', null)) {
+      if (!check_109(v["JUSTIFICATION"], '', null)) {
         if (e === null) return false
-        check_106(v["JUSTIFICATION"], p + "/JUSTIFICATION", e)
+        check_109(v["JUSTIFICATION"], p + "/JUSTIFICATION", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "MARGIN_X")) {
-      if (!check_108(v["MARGIN_X"], '', null)) {
+      if (!check_111(v["MARGIN_X"], '', null)) {
         if (e === null) return false
-        check_108(v["MARGIN_X"], p + "/MARGIN_X", e)
+        check_111(v["MARGIN_X"], p + "/MARGIN_X", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "MARGIN_Y")) {
-      if (!check_108(v["MARGIN_Y"], '', null)) {
+      if (!check_111(v["MARGIN_Y"], '', null)) {
         if (e === null) return false
-        check_108(v["MARGIN_Y"], p + "/MARGIN_Y", e)
+        check_111(v["MARGIN_Y"], p + "/MARGIN_Y", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "ENTITY_ANCHOR")) {
-      if (!check_114(v["ENTITY_ANCHOR"], '', null)) {
+      if (!check_117(v["ENTITY_ANCHOR"], '', null)) {
         if (e === null) return false
-        check_114(v["ENTITY_ANCHOR"], p + "/ENTITY_ANCHOR", e)
+        check_117(v["ENTITY_ANCHOR"], p + "/ENTITY_ANCHOR", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "GRAPHICS_ANCHOR")) {
-      if (!check_114(v["GRAPHICS_ANCHOR"], '', null)) {
+      if (!check_117(v["GRAPHICS_ANCHOR"], '', null)) {
         if (e === null) return false
-        check_114(v["GRAPHICS_ANCHOR"], p + "/GRAPHICS_ANCHOR", e)
+        check_117(v["GRAPHICS_ANCHOR"], p + "/GRAPHICS_ANCHOR", e)
         ok = false
       }
     }
@@ -2544,7 +2584,7 @@ function ref__defs_value_customGraphicsPosition(v: unknown, p: string, e: Schema
   return ok
 }
 
-function check_113(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_116(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_customGraphicsPosition(v, '', null)) {
     if (e === null) return false
@@ -2564,7 +2604,7 @@ function ref__defs_value_compoundNodeShape(v: unknown, p: string, e: SchemaError
   return ok
 }
 
-function check_115(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_118(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_compoundNodeShape(v, '', null)) {
     if (e === null) return false
@@ -2584,7 +2624,7 @@ function ref__defs_value_unstated(v: unknown, p: string, e: SchemaError[] | null
   return ok
 }
 
-function check_116(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_119(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_unstated(v, '', null)) {
     if (e === null) return false
@@ -2604,7 +2644,7 @@ function ref__defs_value_boolean(v: unknown, p: string, e: SchemaError[] | null)
   return ok
 }
 
-function check_117(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_120(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_boolean(v, '', null)) {
     if (e === null) return false
@@ -2655,44 +2695,44 @@ function ref__defs_value_imagePosition(v: unknown, p: string, e: SchemaError[] |
   }
   if (isObject(v)) {
     if (Object.hasOwn(v, "HORIZONTAL_ALIGN")) {
-      if (!check_106(v["HORIZONTAL_ALIGN"], '', null)) {
+      if (!check_109(v["HORIZONTAL_ALIGN"], '', null)) {
         if (e === null) return false
-        check_106(v["HORIZONTAL_ALIGN"], p + "/HORIZONTAL_ALIGN", e)
+        check_109(v["HORIZONTAL_ALIGN"], p + "/HORIZONTAL_ALIGN", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "VERTICAL_ALIGN")) {
-      if (!check_107(v["VERTICAL_ALIGN"], '', null)) {
+      if (!check_110(v["VERTICAL_ALIGN"], '', null)) {
         if (e === null) return false
-        check_107(v["VERTICAL_ALIGN"], p + "/VERTICAL_ALIGN", e)
+        check_110(v["VERTICAL_ALIGN"], p + "/VERTICAL_ALIGN", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "HORIZONTAL_ANCHOR")) {
-      if (!check_106(v["HORIZONTAL_ANCHOR"], '', null)) {
+      if (!check_109(v["HORIZONTAL_ANCHOR"], '', null)) {
         if (e === null) return false
-        check_106(v["HORIZONTAL_ANCHOR"], p + "/HORIZONTAL_ANCHOR", e)
+        check_109(v["HORIZONTAL_ANCHOR"], p + "/HORIZONTAL_ANCHOR", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "VERTICAL_ANCHOR")) {
-      if (!check_107(v["VERTICAL_ANCHOR"], '', null)) {
+      if (!check_110(v["VERTICAL_ANCHOR"], '', null)) {
         if (e === null) return false
-        check_107(v["VERTICAL_ANCHOR"], p + "/VERTICAL_ANCHOR", e)
+        check_110(v["VERTICAL_ANCHOR"], p + "/VERTICAL_ANCHOR", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "MARGIN_X")) {
-      if (!check_108(v["MARGIN_X"], '', null)) {
+      if (!check_111(v["MARGIN_X"], '', null)) {
         if (e === null) return false
-        check_108(v["MARGIN_X"], p + "/MARGIN_X", e)
+        check_111(v["MARGIN_X"], p + "/MARGIN_X", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "MARGIN_Y")) {
-      if (!check_108(v["MARGIN_Y"], '', null)) {
+      if (!check_111(v["MARGIN_Y"], '', null)) {
         if (e === null) return false
-        check_108(v["MARGIN_Y"], p + "/MARGIN_Y", e)
+        check_111(v["MARGIN_Y"], p + "/MARGIN_Y", e)
         ok = false
       }
     }
@@ -2709,7 +2749,7 @@ function ref__defs_value_imagePosition(v: unknown, p: string, e: SchemaError[] |
   return ok
 }
 
-function check_118(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_121(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_imagePosition(v, '', null)) {
     if (e === null) return false
@@ -2719,7 +2759,7 @@ function check_118(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_120(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_123(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(typeof v === 'number')) {
     if (e === null) return false
@@ -2755,16 +2795,16 @@ function ref__defs_value_imageSize(v: unknown, p: string, e: SchemaError[] | nul
   }
   if (isObject(v)) {
     if (Object.hasOwn(v, "WIDTH")) {
-      if (!check_120(v["WIDTH"], '', null)) {
+      if (!check_123(v["WIDTH"], '', null)) {
         if (e === null) return false
-        check_120(v["WIDTH"], p + "/WIDTH", e)
+        check_123(v["WIDTH"], p + "/WIDTH", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "HEIGHT")) {
-      if (!check_120(v["HEIGHT"], '', null)) {
+      if (!check_123(v["HEIGHT"], '', null)) {
         if (e === null) return false
-        check_120(v["HEIGHT"], p + "/HEIGHT", e)
+        check_123(v["HEIGHT"], p + "/HEIGHT", e)
         ok = false
       }
     }
@@ -2781,7 +2821,7 @@ function ref__defs_value_imageSize(v: unknown, p: string, e: SchemaError[] | nul
   return ok
 }
 
-function check_119(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_122(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_imageSize(v, '', null)) {
     if (e === null) return false
@@ -2800,585 +2840,585 @@ function ref__defs_nodeValues(v: unknown, p: string, e: SchemaError[] | null): b
   }
   if (isObject(v)) {
     if (Object.hasOwn(v, "NODE_SHAPE")) {
-      if (!check_92(v["NODE_SHAPE"], '', null)) {
+      if (!check_95(v["NODE_SHAPE"], '', null)) {
         if (e === null) return false
-        check_92(v["NODE_SHAPE"], p + "/NODE_SHAPE", e)
+        check_95(v["NODE_SHAPE"], p + "/NODE_SHAPE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_BACKGROUND_COLOR")) {
-      if (!check_89(v["NODE_BACKGROUND_COLOR"], '', null)) {
+      if (!check_92(v["NODE_BACKGROUND_COLOR"], '', null)) {
         if (e === null) return false
-        check_89(v["NODE_BACKGROUND_COLOR"], p + "/NODE_BACKGROUND_COLOR", e)
+        check_92(v["NODE_BACKGROUND_COLOR"], p + "/NODE_BACKGROUND_COLOR", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_BORDER_COLOR")) {
-      if (!check_89(v["NODE_BORDER_COLOR"], '', null)) {
+      if (!check_92(v["NODE_BORDER_COLOR"], '', null)) {
         if (e === null) return false
-        check_89(v["NODE_BORDER_COLOR"], p + "/NODE_BORDER_COLOR", e)
+        check_92(v["NODE_BORDER_COLOR"], p + "/NODE_BORDER_COLOR", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_LABEL_COLOR")) {
-      if (!check_89(v["NODE_LABEL_COLOR"], '', null)) {
+      if (!check_92(v["NODE_LABEL_COLOR"], '', null)) {
         if (e === null) return false
-        check_89(v["NODE_LABEL_COLOR"], p + "/NODE_LABEL_COLOR", e)
+        check_92(v["NODE_LABEL_COLOR"], p + "/NODE_LABEL_COLOR", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_LABEL_BACKGROUND_COLOR")) {
-      if (!check_89(v["NODE_LABEL_BACKGROUND_COLOR"], '', null)) {
+      if (!check_92(v["NODE_LABEL_BACKGROUND_COLOR"], '', null)) {
         if (e === null) return false
-        check_89(v["NODE_LABEL_BACKGROUND_COLOR"], p + "/NODE_LABEL_BACKGROUND_COLOR", e)
+        check_92(v["NODE_LABEL_BACKGROUND_COLOR"], p + "/NODE_LABEL_BACKGROUND_COLOR", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_WIDTH")) {
-      if (!check_93(v["NODE_WIDTH"], '', null)) {
+      if (!check_96(v["NODE_WIDTH"], '', null)) {
         if (e === null) return false
-        check_93(v["NODE_WIDTH"], p + "/NODE_WIDTH", e)
+        check_96(v["NODE_WIDTH"], p + "/NODE_WIDTH", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_HEIGHT")) {
-      if (!check_93(v["NODE_HEIGHT"], '', null)) {
+      if (!check_96(v["NODE_HEIGHT"], '', null)) {
         if (e === null) return false
-        check_93(v["NODE_HEIGHT"], p + "/NODE_HEIGHT", e)
+        check_96(v["NODE_HEIGHT"], p + "/NODE_HEIGHT", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_BACKGROUND_OPACITY")) {
-      if (!check_94(v["NODE_BACKGROUND_OPACITY"], '', null)) {
+      if (!check_97(v["NODE_BACKGROUND_OPACITY"], '', null)) {
         if (e === null) return false
-        check_94(v["NODE_BACKGROUND_OPACITY"], p + "/NODE_BACKGROUND_OPACITY", e)
+        check_97(v["NODE_BACKGROUND_OPACITY"], p + "/NODE_BACKGROUND_OPACITY", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_BORDER_OPACITY")) {
-      if (!check_94(v["NODE_BORDER_OPACITY"], '', null)) {
+      if (!check_97(v["NODE_BORDER_OPACITY"], '', null)) {
         if (e === null) return false
-        check_94(v["NODE_BORDER_OPACITY"], p + "/NODE_BORDER_OPACITY", e)
+        check_97(v["NODE_BORDER_OPACITY"], p + "/NODE_BORDER_OPACITY", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_LABEL_OPACITY")) {
-      if (!check_94(v["NODE_LABEL_OPACITY"], '', null)) {
+      if (!check_97(v["NODE_LABEL_OPACITY"], '', null)) {
         if (e === null) return false
-        check_94(v["NODE_LABEL_OPACITY"], p + "/NODE_LABEL_OPACITY", e)
+        check_97(v["NODE_LABEL_OPACITY"], p + "/NODE_LABEL_OPACITY", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_VISIBILITY")) {
-      if (!check_95(v["NODE_VISIBILITY"], '', null)) {
+      if (!check_98(v["NODE_VISIBILITY"], '', null)) {
         if (e === null) return false
-        check_95(v["NODE_VISIBILITY"], p + "/NODE_VISIBILITY", e)
+        check_98(v["NODE_VISIBILITY"], p + "/NODE_VISIBILITY", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_BORDER_STYLE")) {
-      if (!check_96(v["NODE_BORDER_STYLE"], '', null)) {
+      if (!check_99(v["NODE_BORDER_STYLE"], '', null)) {
         if (e === null) return false
-        check_96(v["NODE_BORDER_STYLE"], p + "/NODE_BORDER_STYLE", e)
+        check_99(v["NODE_BORDER_STYLE"], p + "/NODE_BORDER_STYLE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_BORDER_WIDTH")) {
-      if (!check_97(v["NODE_BORDER_WIDTH"], '', null)) {
+      if (!check_100(v["NODE_BORDER_WIDTH"], '', null)) {
         if (e === null) return false
-        check_97(v["NODE_BORDER_WIDTH"], p + "/NODE_BORDER_WIDTH", e)
+        check_100(v["NODE_BORDER_WIDTH"], p + "/NODE_BORDER_WIDTH", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_LABEL")) {
-      if (!check_98(v["NODE_LABEL"], '', null)) {
+      if (!check_101(v["NODE_LABEL"], '', null)) {
         if (e === null) return false
-        check_98(v["NODE_LABEL"], p + "/NODE_LABEL", e)
+        check_101(v["NODE_LABEL"], p + "/NODE_LABEL", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_LABEL_FONT_SIZE")) {
-      if (!check_99(v["NODE_LABEL_FONT_SIZE"], '', null)) {
+      if (!check_102(v["NODE_LABEL_FONT_SIZE"], '', null)) {
         if (e === null) return false
-        check_99(v["NODE_LABEL_FONT_SIZE"], p + "/NODE_LABEL_FONT_SIZE", e)
+        check_102(v["NODE_LABEL_FONT_SIZE"], p + "/NODE_LABEL_FONT_SIZE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_LABEL_FONT_FACE")) {
-      if (!check_100(v["NODE_LABEL_FONT_FACE"], '', null)) {
+      if (!check_103(v["NODE_LABEL_FONT_FACE"], '', null)) {
         if (e === null) return false
-        check_100(v["NODE_LABEL_FONT_FACE"], p + "/NODE_LABEL_FONT_FACE", e)
+        check_103(v["NODE_LABEL_FONT_FACE"], p + "/NODE_LABEL_FONT_FACE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_LABEL_POSITION")) {
-      if (!check_105(v["NODE_LABEL_POSITION"], '', null)) {
+      if (!check_108(v["NODE_LABEL_POSITION"], '', null)) {
         if (e === null) return false
-        check_105(v["NODE_LABEL_POSITION"], p + "/NODE_LABEL_POSITION", e)
+        check_108(v["NODE_LABEL_POSITION"], p + "/NODE_LABEL_POSITION", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_LABEL_ROTATION")) {
-      if (!check_109(v["NODE_LABEL_ROTATION"], '', null)) {
+      if (!check_112(v["NODE_LABEL_ROTATION"], '', null)) {
         if (e === null) return false
-        check_109(v["NODE_LABEL_ROTATION"], p + "/NODE_LABEL_ROTATION", e)
+        check_112(v["NODE_LABEL_ROTATION"], p + "/NODE_LABEL_ROTATION", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_LABEL_MAX_WIDTH")) {
-      if (!check_93(v["NODE_LABEL_MAX_WIDTH"], '', null)) {
+      if (!check_96(v["NODE_LABEL_MAX_WIDTH"], '', null)) {
         if (e === null) return false
-        check_93(v["NODE_LABEL_MAX_WIDTH"], p + "/NODE_LABEL_MAX_WIDTH", e)
+        check_96(v["NODE_LABEL_MAX_WIDTH"], p + "/NODE_LABEL_MAX_WIDTH", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_Z_LOCATION")) {
-      if (!check_109(v["NODE_Z_LOCATION"], '', null)) {
+      if (!check_112(v["NODE_Z_LOCATION"], '', null)) {
         if (e === null) return false
-        check_109(v["NODE_Z_LOCATION"], p + "/NODE_Z_LOCATION", e)
+        check_112(v["NODE_Z_LOCATION"], p + "/NODE_Z_LOCATION", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_SELECTED_PAINT")) {
-      if (!check_89(v["NODE_SELECTED_PAINT"], '', null)) {
+      if (!check_92(v["NODE_SELECTED_PAINT"], '', null)) {
         if (e === null) return false
-        check_89(v["NODE_SELECTED_PAINT"], p + "/NODE_SELECTED_PAINT", e)
+        check_92(v["NODE_SELECTED_PAINT"], p + "/NODE_SELECTED_PAINT", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_1")) {
-      if (!check_110(v["NODE_CUSTOMGRAPHICS_1"], '', null)) {
+      if (!check_113(v["NODE_CUSTOMGRAPHICS_1"], '', null)) {
         if (e === null) return false
-        check_110(v["NODE_CUSTOMGRAPHICS_1"], p + "/NODE_CUSTOMGRAPHICS_1", e)
+        check_113(v["NODE_CUSTOMGRAPHICS_1"], p + "/NODE_CUSTOMGRAPHICS_1", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_2")) {
-      if (!check_110(v["NODE_CUSTOMGRAPHICS_2"], '', null)) {
+      if (!check_113(v["NODE_CUSTOMGRAPHICS_2"], '', null)) {
         if (e === null) return false
-        check_110(v["NODE_CUSTOMGRAPHICS_2"], p + "/NODE_CUSTOMGRAPHICS_2", e)
+        check_113(v["NODE_CUSTOMGRAPHICS_2"], p + "/NODE_CUSTOMGRAPHICS_2", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_3")) {
-      if (!check_110(v["NODE_CUSTOMGRAPHICS_3"], '', null)) {
+      if (!check_113(v["NODE_CUSTOMGRAPHICS_3"], '', null)) {
         if (e === null) return false
-        check_110(v["NODE_CUSTOMGRAPHICS_3"], p + "/NODE_CUSTOMGRAPHICS_3", e)
+        check_113(v["NODE_CUSTOMGRAPHICS_3"], p + "/NODE_CUSTOMGRAPHICS_3", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_4")) {
-      if (!check_110(v["NODE_CUSTOMGRAPHICS_4"], '', null)) {
+      if (!check_113(v["NODE_CUSTOMGRAPHICS_4"], '', null)) {
         if (e === null) return false
-        check_110(v["NODE_CUSTOMGRAPHICS_4"], p + "/NODE_CUSTOMGRAPHICS_4", e)
+        check_113(v["NODE_CUSTOMGRAPHICS_4"], p + "/NODE_CUSTOMGRAPHICS_4", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_5")) {
-      if (!check_110(v["NODE_CUSTOMGRAPHICS_5"], '', null)) {
+      if (!check_113(v["NODE_CUSTOMGRAPHICS_5"], '', null)) {
         if (e === null) return false
-        check_110(v["NODE_CUSTOMGRAPHICS_5"], p + "/NODE_CUSTOMGRAPHICS_5", e)
+        check_113(v["NODE_CUSTOMGRAPHICS_5"], p + "/NODE_CUSTOMGRAPHICS_5", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_6")) {
-      if (!check_110(v["NODE_CUSTOMGRAPHICS_6"], '', null)) {
+      if (!check_113(v["NODE_CUSTOMGRAPHICS_6"], '', null)) {
         if (e === null) return false
-        check_110(v["NODE_CUSTOMGRAPHICS_6"], p + "/NODE_CUSTOMGRAPHICS_6", e)
+        check_113(v["NODE_CUSTOMGRAPHICS_6"], p + "/NODE_CUSTOMGRAPHICS_6", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_7")) {
-      if (!check_110(v["NODE_CUSTOMGRAPHICS_7"], '', null)) {
+      if (!check_113(v["NODE_CUSTOMGRAPHICS_7"], '', null)) {
         if (e === null) return false
-        check_110(v["NODE_CUSTOMGRAPHICS_7"], p + "/NODE_CUSTOMGRAPHICS_7", e)
+        check_113(v["NODE_CUSTOMGRAPHICS_7"], p + "/NODE_CUSTOMGRAPHICS_7", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_8")) {
-      if (!check_110(v["NODE_CUSTOMGRAPHICS_8"], '', null)) {
+      if (!check_113(v["NODE_CUSTOMGRAPHICS_8"], '', null)) {
         if (e === null) return false
-        check_110(v["NODE_CUSTOMGRAPHICS_8"], p + "/NODE_CUSTOMGRAPHICS_8", e)
+        check_113(v["NODE_CUSTOMGRAPHICS_8"], p + "/NODE_CUSTOMGRAPHICS_8", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_9")) {
-      if (!check_110(v["NODE_CUSTOMGRAPHICS_9"], '', null)) {
+      if (!check_113(v["NODE_CUSTOMGRAPHICS_9"], '', null)) {
         if (e === null) return false
-        check_110(v["NODE_CUSTOMGRAPHICS_9"], p + "/NODE_CUSTOMGRAPHICS_9", e)
+        check_113(v["NODE_CUSTOMGRAPHICS_9"], p + "/NODE_CUSTOMGRAPHICS_9", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_POSITION_1")) {
-      if (!check_113(v["NODE_CUSTOMGRAPHICS_POSITION_1"], '', null)) {
+      if (!check_116(v["NODE_CUSTOMGRAPHICS_POSITION_1"], '', null)) {
         if (e === null) return false
-        check_113(v["NODE_CUSTOMGRAPHICS_POSITION_1"], p + "/NODE_CUSTOMGRAPHICS_POSITION_1", e)
+        check_116(v["NODE_CUSTOMGRAPHICS_POSITION_1"], p + "/NODE_CUSTOMGRAPHICS_POSITION_1", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_POSITION_2")) {
-      if (!check_113(v["NODE_CUSTOMGRAPHICS_POSITION_2"], '', null)) {
+      if (!check_116(v["NODE_CUSTOMGRAPHICS_POSITION_2"], '', null)) {
         if (e === null) return false
-        check_113(v["NODE_CUSTOMGRAPHICS_POSITION_2"], p + "/NODE_CUSTOMGRAPHICS_POSITION_2", e)
+        check_116(v["NODE_CUSTOMGRAPHICS_POSITION_2"], p + "/NODE_CUSTOMGRAPHICS_POSITION_2", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_POSITION_3")) {
-      if (!check_113(v["NODE_CUSTOMGRAPHICS_POSITION_3"], '', null)) {
+      if (!check_116(v["NODE_CUSTOMGRAPHICS_POSITION_3"], '', null)) {
         if (e === null) return false
-        check_113(v["NODE_CUSTOMGRAPHICS_POSITION_3"], p + "/NODE_CUSTOMGRAPHICS_POSITION_3", e)
+        check_116(v["NODE_CUSTOMGRAPHICS_POSITION_3"], p + "/NODE_CUSTOMGRAPHICS_POSITION_3", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_POSITION_4")) {
-      if (!check_113(v["NODE_CUSTOMGRAPHICS_POSITION_4"], '', null)) {
+      if (!check_116(v["NODE_CUSTOMGRAPHICS_POSITION_4"], '', null)) {
         if (e === null) return false
-        check_113(v["NODE_CUSTOMGRAPHICS_POSITION_4"], p + "/NODE_CUSTOMGRAPHICS_POSITION_4", e)
+        check_116(v["NODE_CUSTOMGRAPHICS_POSITION_4"], p + "/NODE_CUSTOMGRAPHICS_POSITION_4", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_POSITION_5")) {
-      if (!check_113(v["NODE_CUSTOMGRAPHICS_POSITION_5"], '', null)) {
+      if (!check_116(v["NODE_CUSTOMGRAPHICS_POSITION_5"], '', null)) {
         if (e === null) return false
-        check_113(v["NODE_CUSTOMGRAPHICS_POSITION_5"], p + "/NODE_CUSTOMGRAPHICS_POSITION_5", e)
+        check_116(v["NODE_CUSTOMGRAPHICS_POSITION_5"], p + "/NODE_CUSTOMGRAPHICS_POSITION_5", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_POSITION_6")) {
-      if (!check_113(v["NODE_CUSTOMGRAPHICS_POSITION_6"], '', null)) {
+      if (!check_116(v["NODE_CUSTOMGRAPHICS_POSITION_6"], '', null)) {
         if (e === null) return false
-        check_113(v["NODE_CUSTOMGRAPHICS_POSITION_6"], p + "/NODE_CUSTOMGRAPHICS_POSITION_6", e)
+        check_116(v["NODE_CUSTOMGRAPHICS_POSITION_6"], p + "/NODE_CUSTOMGRAPHICS_POSITION_6", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_POSITION_7")) {
-      if (!check_113(v["NODE_CUSTOMGRAPHICS_POSITION_7"], '', null)) {
+      if (!check_116(v["NODE_CUSTOMGRAPHICS_POSITION_7"], '', null)) {
         if (e === null) return false
-        check_113(v["NODE_CUSTOMGRAPHICS_POSITION_7"], p + "/NODE_CUSTOMGRAPHICS_POSITION_7", e)
+        check_116(v["NODE_CUSTOMGRAPHICS_POSITION_7"], p + "/NODE_CUSTOMGRAPHICS_POSITION_7", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_POSITION_8")) {
-      if (!check_113(v["NODE_CUSTOMGRAPHICS_POSITION_8"], '', null)) {
+      if (!check_116(v["NODE_CUSTOMGRAPHICS_POSITION_8"], '', null)) {
         if (e === null) return false
-        check_113(v["NODE_CUSTOMGRAPHICS_POSITION_8"], p + "/NODE_CUSTOMGRAPHICS_POSITION_8", e)
+        check_116(v["NODE_CUSTOMGRAPHICS_POSITION_8"], p + "/NODE_CUSTOMGRAPHICS_POSITION_8", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_POSITION_9")) {
-      if (!check_113(v["NODE_CUSTOMGRAPHICS_POSITION_9"], '', null)) {
+      if (!check_116(v["NODE_CUSTOMGRAPHICS_POSITION_9"], '', null)) {
         if (e === null) return false
-        check_113(v["NODE_CUSTOMGRAPHICS_POSITION_9"], p + "/NODE_CUSTOMGRAPHICS_POSITION_9", e)
+        check_116(v["NODE_CUSTOMGRAPHICS_POSITION_9"], p + "/NODE_CUSTOMGRAPHICS_POSITION_9", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_SIZE_1")) {
-      if (!check_97(v["NODE_CUSTOMGRAPHICS_SIZE_1"], '', null)) {
+      if (!check_100(v["NODE_CUSTOMGRAPHICS_SIZE_1"], '', null)) {
         if (e === null) return false
-        check_97(v["NODE_CUSTOMGRAPHICS_SIZE_1"], p + "/NODE_CUSTOMGRAPHICS_SIZE_1", e)
+        check_100(v["NODE_CUSTOMGRAPHICS_SIZE_1"], p + "/NODE_CUSTOMGRAPHICS_SIZE_1", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_SIZE_2")) {
-      if (!check_97(v["NODE_CUSTOMGRAPHICS_SIZE_2"], '', null)) {
+      if (!check_100(v["NODE_CUSTOMGRAPHICS_SIZE_2"], '', null)) {
         if (e === null) return false
-        check_97(v["NODE_CUSTOMGRAPHICS_SIZE_2"], p + "/NODE_CUSTOMGRAPHICS_SIZE_2", e)
+        check_100(v["NODE_CUSTOMGRAPHICS_SIZE_2"], p + "/NODE_CUSTOMGRAPHICS_SIZE_2", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_SIZE_3")) {
-      if (!check_97(v["NODE_CUSTOMGRAPHICS_SIZE_3"], '', null)) {
+      if (!check_100(v["NODE_CUSTOMGRAPHICS_SIZE_3"], '', null)) {
         if (e === null) return false
-        check_97(v["NODE_CUSTOMGRAPHICS_SIZE_3"], p + "/NODE_CUSTOMGRAPHICS_SIZE_3", e)
+        check_100(v["NODE_CUSTOMGRAPHICS_SIZE_3"], p + "/NODE_CUSTOMGRAPHICS_SIZE_3", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_SIZE_4")) {
-      if (!check_97(v["NODE_CUSTOMGRAPHICS_SIZE_4"], '', null)) {
+      if (!check_100(v["NODE_CUSTOMGRAPHICS_SIZE_4"], '', null)) {
         if (e === null) return false
-        check_97(v["NODE_CUSTOMGRAPHICS_SIZE_4"], p + "/NODE_CUSTOMGRAPHICS_SIZE_4", e)
+        check_100(v["NODE_CUSTOMGRAPHICS_SIZE_4"], p + "/NODE_CUSTOMGRAPHICS_SIZE_4", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_SIZE_5")) {
-      if (!check_97(v["NODE_CUSTOMGRAPHICS_SIZE_5"], '', null)) {
+      if (!check_100(v["NODE_CUSTOMGRAPHICS_SIZE_5"], '', null)) {
         if (e === null) return false
-        check_97(v["NODE_CUSTOMGRAPHICS_SIZE_5"], p + "/NODE_CUSTOMGRAPHICS_SIZE_5", e)
+        check_100(v["NODE_CUSTOMGRAPHICS_SIZE_5"], p + "/NODE_CUSTOMGRAPHICS_SIZE_5", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_SIZE_6")) {
-      if (!check_97(v["NODE_CUSTOMGRAPHICS_SIZE_6"], '', null)) {
+      if (!check_100(v["NODE_CUSTOMGRAPHICS_SIZE_6"], '', null)) {
         if (e === null) return false
-        check_97(v["NODE_CUSTOMGRAPHICS_SIZE_6"], p + "/NODE_CUSTOMGRAPHICS_SIZE_6", e)
+        check_100(v["NODE_CUSTOMGRAPHICS_SIZE_6"], p + "/NODE_CUSTOMGRAPHICS_SIZE_6", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_SIZE_7")) {
-      if (!check_97(v["NODE_CUSTOMGRAPHICS_SIZE_7"], '', null)) {
+      if (!check_100(v["NODE_CUSTOMGRAPHICS_SIZE_7"], '', null)) {
         if (e === null) return false
-        check_97(v["NODE_CUSTOMGRAPHICS_SIZE_7"], p + "/NODE_CUSTOMGRAPHICS_SIZE_7", e)
+        check_100(v["NODE_CUSTOMGRAPHICS_SIZE_7"], p + "/NODE_CUSTOMGRAPHICS_SIZE_7", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_SIZE_8")) {
-      if (!check_97(v["NODE_CUSTOMGRAPHICS_SIZE_8"], '', null)) {
+      if (!check_100(v["NODE_CUSTOMGRAPHICS_SIZE_8"], '', null)) {
         if (e === null) return false
-        check_97(v["NODE_CUSTOMGRAPHICS_SIZE_8"], p + "/NODE_CUSTOMGRAPHICS_SIZE_8", e)
+        check_100(v["NODE_CUSTOMGRAPHICS_SIZE_8"], p + "/NODE_CUSTOMGRAPHICS_SIZE_8", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_SIZE_9")) {
-      if (!check_97(v["NODE_CUSTOMGRAPHICS_SIZE_9"], '', null)) {
+      if (!check_100(v["NODE_CUSTOMGRAPHICS_SIZE_9"], '', null)) {
         if (e === null) return false
-        check_97(v["NODE_CUSTOMGRAPHICS_SIZE_9"], p + "/NODE_CUSTOMGRAPHICS_SIZE_9", e)
+        check_100(v["NODE_CUSTOMGRAPHICS_SIZE_9"], p + "/NODE_CUSTOMGRAPHICS_SIZE_9", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "COMPOUND_NODE_PADDING")) {
-      if (!check_97(v["COMPOUND_NODE_PADDING"], '', null)) {
+      if (!check_100(v["COMPOUND_NODE_PADDING"], '', null)) {
         if (e === null) return false
-        check_97(v["COMPOUND_NODE_PADDING"], p + "/COMPOUND_NODE_PADDING", e)
+        check_100(v["COMPOUND_NODE_PADDING"], p + "/COMPOUND_NODE_PADDING", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "COMPOUND_NODE_SHAPE")) {
-      if (!check_115(v["COMPOUND_NODE_SHAPE"], '', null)) {
+      if (!check_118(v["COMPOUND_NODE_SHAPE"], '', null)) {
         if (e === null) return false
-        check_115(v["COMPOUND_NODE_SHAPE"], p + "/COMPOUND_NODE_SHAPE", e)
+        check_118(v["COMPOUND_NODE_SHAPE"], p + "/COMPOUND_NODE_SHAPE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_LABEL_BACKGROUND_OPACITY")) {
-      if (!check_94(v["NODE_LABEL_BACKGROUND_OPACITY"], '', null)) {
+      if (!check_97(v["NODE_LABEL_BACKGROUND_OPACITY"], '', null)) {
         if (e === null) return false
-        check_94(v["NODE_LABEL_BACKGROUND_OPACITY"], p + "/NODE_LABEL_BACKGROUND_OPACITY", e)
+        check_97(v["NODE_LABEL_BACKGROUND_OPACITY"], p + "/NODE_LABEL_BACKGROUND_OPACITY", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_LABEL_BACKGROUND_SHAPE")) {
-      if (!check_116(v["NODE_LABEL_BACKGROUND_SHAPE"], '', null)) {
+      if (!check_119(v["NODE_LABEL_BACKGROUND_SHAPE"], '', null)) {
         if (e === null) return false
-        check_116(v["NODE_LABEL_BACKGROUND_SHAPE"], p + "/NODE_LABEL_BACKGROUND_SHAPE", e)
+        check_119(v["NODE_LABEL_BACKGROUND_SHAPE"], p + "/NODE_LABEL_BACKGROUND_SHAPE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_SELECTED")) {
-      if (!check_117(v["NODE_SELECTED"], '', null)) {
+      if (!check_120(v["NODE_SELECTED"], '', null)) {
         if (e === null) return false
-        check_117(v["NODE_SELECTED"], p + "/NODE_SELECTED", e)
+        check_120(v["NODE_SELECTED"], p + "/NODE_SELECTED", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_X_LOCATION")) {
-      if (!check_109(v["NODE_X_LOCATION"], '', null)) {
+      if (!check_112(v["NODE_X_LOCATION"], '', null)) {
         if (e === null) return false
-        check_109(v["NODE_X_LOCATION"], p + "/NODE_X_LOCATION", e)
+        check_112(v["NODE_X_LOCATION"], p + "/NODE_X_LOCATION", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_Y_LOCATION")) {
-      if (!check_109(v["NODE_Y_LOCATION"], '', null)) {
+      if (!check_112(v["NODE_Y_LOCATION"], '', null)) {
         if (e === null) return false
-        check_109(v["NODE_Y_LOCATION"], p + "/NODE_Y_LOCATION", e)
+        check_112(v["NODE_Y_LOCATION"], p + "/NODE_Y_LOCATION", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_1")) {
-      if (!check_98(v["NODE_IMAGE_1"], '', null)) {
+      if (!check_101(v["NODE_IMAGE_1"], '', null)) {
         if (e === null) return false
-        check_98(v["NODE_IMAGE_1"], p + "/NODE_IMAGE_1", e)
+        check_101(v["NODE_IMAGE_1"], p + "/NODE_IMAGE_1", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_2")) {
-      if (!check_98(v["NODE_IMAGE_2"], '', null)) {
+      if (!check_101(v["NODE_IMAGE_2"], '', null)) {
         if (e === null) return false
-        check_98(v["NODE_IMAGE_2"], p + "/NODE_IMAGE_2", e)
+        check_101(v["NODE_IMAGE_2"], p + "/NODE_IMAGE_2", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_3")) {
-      if (!check_98(v["NODE_IMAGE_3"], '', null)) {
+      if (!check_101(v["NODE_IMAGE_3"], '', null)) {
         if (e === null) return false
-        check_98(v["NODE_IMAGE_3"], p + "/NODE_IMAGE_3", e)
+        check_101(v["NODE_IMAGE_3"], p + "/NODE_IMAGE_3", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_4")) {
-      if (!check_98(v["NODE_IMAGE_4"], '', null)) {
+      if (!check_101(v["NODE_IMAGE_4"], '', null)) {
         if (e === null) return false
-        check_98(v["NODE_IMAGE_4"], p + "/NODE_IMAGE_4", e)
+        check_101(v["NODE_IMAGE_4"], p + "/NODE_IMAGE_4", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_5")) {
-      if (!check_98(v["NODE_IMAGE_5"], '', null)) {
+      if (!check_101(v["NODE_IMAGE_5"], '', null)) {
         if (e === null) return false
-        check_98(v["NODE_IMAGE_5"], p + "/NODE_IMAGE_5", e)
+        check_101(v["NODE_IMAGE_5"], p + "/NODE_IMAGE_5", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_6")) {
-      if (!check_98(v["NODE_IMAGE_6"], '', null)) {
+      if (!check_101(v["NODE_IMAGE_6"], '', null)) {
         if (e === null) return false
-        check_98(v["NODE_IMAGE_6"], p + "/NODE_IMAGE_6", e)
+        check_101(v["NODE_IMAGE_6"], p + "/NODE_IMAGE_6", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_7")) {
-      if (!check_98(v["NODE_IMAGE_7"], '', null)) {
+      if (!check_101(v["NODE_IMAGE_7"], '', null)) {
         if (e === null) return false
-        check_98(v["NODE_IMAGE_7"], p + "/NODE_IMAGE_7", e)
+        check_101(v["NODE_IMAGE_7"], p + "/NODE_IMAGE_7", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_8")) {
-      if (!check_98(v["NODE_IMAGE_8"], '', null)) {
+      if (!check_101(v["NODE_IMAGE_8"], '', null)) {
         if (e === null) return false
-        check_98(v["NODE_IMAGE_8"], p + "/NODE_IMAGE_8", e)
+        check_101(v["NODE_IMAGE_8"], p + "/NODE_IMAGE_8", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_9")) {
-      if (!check_98(v["NODE_IMAGE_9"], '', null)) {
+      if (!check_101(v["NODE_IMAGE_9"], '', null)) {
         if (e === null) return false
-        check_98(v["NODE_IMAGE_9"], p + "/NODE_IMAGE_9", e)
+        check_101(v["NODE_IMAGE_9"], p + "/NODE_IMAGE_9", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_1_POSITION")) {
-      if (!check_118(v["NODE_IMAGE_1_POSITION"], '', null)) {
+      if (!check_121(v["NODE_IMAGE_1_POSITION"], '', null)) {
         if (e === null) return false
-        check_118(v["NODE_IMAGE_1_POSITION"], p + "/NODE_IMAGE_1_POSITION", e)
+        check_121(v["NODE_IMAGE_1_POSITION"], p + "/NODE_IMAGE_1_POSITION", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_2_POSITION")) {
-      if (!check_118(v["NODE_IMAGE_2_POSITION"], '', null)) {
+      if (!check_121(v["NODE_IMAGE_2_POSITION"], '', null)) {
         if (e === null) return false
-        check_118(v["NODE_IMAGE_2_POSITION"], p + "/NODE_IMAGE_2_POSITION", e)
+        check_121(v["NODE_IMAGE_2_POSITION"], p + "/NODE_IMAGE_2_POSITION", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_3_POSITION")) {
-      if (!check_118(v["NODE_IMAGE_3_POSITION"], '', null)) {
+      if (!check_121(v["NODE_IMAGE_3_POSITION"], '', null)) {
         if (e === null) return false
-        check_118(v["NODE_IMAGE_3_POSITION"], p + "/NODE_IMAGE_3_POSITION", e)
+        check_121(v["NODE_IMAGE_3_POSITION"], p + "/NODE_IMAGE_3_POSITION", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_4_POSITION")) {
-      if (!check_118(v["NODE_IMAGE_4_POSITION"], '', null)) {
+      if (!check_121(v["NODE_IMAGE_4_POSITION"], '', null)) {
         if (e === null) return false
-        check_118(v["NODE_IMAGE_4_POSITION"], p + "/NODE_IMAGE_4_POSITION", e)
+        check_121(v["NODE_IMAGE_4_POSITION"], p + "/NODE_IMAGE_4_POSITION", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_5_POSITION")) {
-      if (!check_118(v["NODE_IMAGE_5_POSITION"], '', null)) {
+      if (!check_121(v["NODE_IMAGE_5_POSITION"], '', null)) {
         if (e === null) return false
-        check_118(v["NODE_IMAGE_5_POSITION"], p + "/NODE_IMAGE_5_POSITION", e)
+        check_121(v["NODE_IMAGE_5_POSITION"], p + "/NODE_IMAGE_5_POSITION", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_6_POSITION")) {
-      if (!check_118(v["NODE_IMAGE_6_POSITION"], '', null)) {
+      if (!check_121(v["NODE_IMAGE_6_POSITION"], '', null)) {
         if (e === null) return false
-        check_118(v["NODE_IMAGE_6_POSITION"], p + "/NODE_IMAGE_6_POSITION", e)
+        check_121(v["NODE_IMAGE_6_POSITION"], p + "/NODE_IMAGE_6_POSITION", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_7_POSITION")) {
-      if (!check_118(v["NODE_IMAGE_7_POSITION"], '', null)) {
+      if (!check_121(v["NODE_IMAGE_7_POSITION"], '', null)) {
         if (e === null) return false
-        check_118(v["NODE_IMAGE_7_POSITION"], p + "/NODE_IMAGE_7_POSITION", e)
+        check_121(v["NODE_IMAGE_7_POSITION"], p + "/NODE_IMAGE_7_POSITION", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_8_POSITION")) {
-      if (!check_118(v["NODE_IMAGE_8_POSITION"], '', null)) {
+      if (!check_121(v["NODE_IMAGE_8_POSITION"], '', null)) {
         if (e === null) return false
-        check_118(v["NODE_IMAGE_8_POSITION"], p + "/NODE_IMAGE_8_POSITION", e)
+        check_121(v["NODE_IMAGE_8_POSITION"], p + "/NODE_IMAGE_8_POSITION", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_9_POSITION")) {
-      if (!check_118(v["NODE_IMAGE_9_POSITION"], '', null)) {
+      if (!check_121(v["NODE_IMAGE_9_POSITION"], '', null)) {
         if (e === null) return false
-        check_118(v["NODE_IMAGE_9_POSITION"], p + "/NODE_IMAGE_9_POSITION", e)
+        check_121(v["NODE_IMAGE_9_POSITION"], p + "/NODE_IMAGE_9_POSITION", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_1_SIZE")) {
-      if (!check_119(v["NODE_IMAGE_1_SIZE"], '', null)) {
+      if (!check_122(v["NODE_IMAGE_1_SIZE"], '', null)) {
         if (e === null) return false
-        check_119(v["NODE_IMAGE_1_SIZE"], p + "/NODE_IMAGE_1_SIZE", e)
+        check_122(v["NODE_IMAGE_1_SIZE"], p + "/NODE_IMAGE_1_SIZE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_2_SIZE")) {
-      if (!check_119(v["NODE_IMAGE_2_SIZE"], '', null)) {
+      if (!check_122(v["NODE_IMAGE_2_SIZE"], '', null)) {
         if (e === null) return false
-        check_119(v["NODE_IMAGE_2_SIZE"], p + "/NODE_IMAGE_2_SIZE", e)
+        check_122(v["NODE_IMAGE_2_SIZE"], p + "/NODE_IMAGE_2_SIZE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_3_SIZE")) {
-      if (!check_119(v["NODE_IMAGE_3_SIZE"], '', null)) {
+      if (!check_122(v["NODE_IMAGE_3_SIZE"], '', null)) {
         if (e === null) return false
-        check_119(v["NODE_IMAGE_3_SIZE"], p + "/NODE_IMAGE_3_SIZE", e)
+        check_122(v["NODE_IMAGE_3_SIZE"], p + "/NODE_IMAGE_3_SIZE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_4_SIZE")) {
-      if (!check_119(v["NODE_IMAGE_4_SIZE"], '', null)) {
+      if (!check_122(v["NODE_IMAGE_4_SIZE"], '', null)) {
         if (e === null) return false
-        check_119(v["NODE_IMAGE_4_SIZE"], p + "/NODE_IMAGE_4_SIZE", e)
+        check_122(v["NODE_IMAGE_4_SIZE"], p + "/NODE_IMAGE_4_SIZE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_5_SIZE")) {
-      if (!check_119(v["NODE_IMAGE_5_SIZE"], '', null)) {
+      if (!check_122(v["NODE_IMAGE_5_SIZE"], '', null)) {
         if (e === null) return false
-        check_119(v["NODE_IMAGE_5_SIZE"], p + "/NODE_IMAGE_5_SIZE", e)
+        check_122(v["NODE_IMAGE_5_SIZE"], p + "/NODE_IMAGE_5_SIZE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_6_SIZE")) {
-      if (!check_119(v["NODE_IMAGE_6_SIZE"], '', null)) {
+      if (!check_122(v["NODE_IMAGE_6_SIZE"], '', null)) {
         if (e === null) return false
-        check_119(v["NODE_IMAGE_6_SIZE"], p + "/NODE_IMAGE_6_SIZE", e)
+        check_122(v["NODE_IMAGE_6_SIZE"], p + "/NODE_IMAGE_6_SIZE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_7_SIZE")) {
-      if (!check_119(v["NODE_IMAGE_7_SIZE"], '', null)) {
+      if (!check_122(v["NODE_IMAGE_7_SIZE"], '', null)) {
         if (e === null) return false
-        check_119(v["NODE_IMAGE_7_SIZE"], p + "/NODE_IMAGE_7_SIZE", e)
+        check_122(v["NODE_IMAGE_7_SIZE"], p + "/NODE_IMAGE_7_SIZE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_8_SIZE")) {
-      if (!check_119(v["NODE_IMAGE_8_SIZE"], '', null)) {
+      if (!check_122(v["NODE_IMAGE_8_SIZE"], '', null)) {
         if (e === null) return false
-        check_119(v["NODE_IMAGE_8_SIZE"], p + "/NODE_IMAGE_8_SIZE", e)
+        check_122(v["NODE_IMAGE_8_SIZE"], p + "/NODE_IMAGE_8_SIZE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_9_SIZE")) {
-      if (!check_119(v["NODE_IMAGE_9_SIZE"], '', null)) {
+      if (!check_122(v["NODE_IMAGE_9_SIZE"], '', null)) {
         if (e === null) return false
-        check_119(v["NODE_IMAGE_9_SIZE"], p + "/NODE_IMAGE_9_SIZE", e)
+        check_122(v["NODE_IMAGE_9_SIZE"], p + "/NODE_IMAGE_9_SIZE", e)
         ok = false
       }
     }
   }
   if (isObject(v)) {
     for (const k of Object.keys(v)) {
-      if (!KEYS_16.has(k) && !check_90(v[k], '', null)) {
+      if (!KEYS_16.has(k) && !check_93(v[k], '', null)) {
         if (e === null) return false
-        check_90(v[k], p + pointer(k), e)
+        check_93(v[k], p + pointer(k), e)
         ok = false
       }
     }
@@ -3386,7 +3426,7 @@ function ref__defs_nodeValues(v: unknown, p: string, e: SchemaError[] | null): b
   return ok
 }
 
-function check_91(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_94(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_nodeValues(v, '', null)) {
     if (e === null) return false
@@ -3406,7 +3446,7 @@ function ref__defs_value_curveStyle(v: unknown, p: string, e: SchemaError[] | nu
   return ok
 }
 
-function check_122(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_125(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_curveStyle(v, '', null)) {
     if (e === null) return false
@@ -3426,7 +3466,7 @@ function ref__defs_value_lineStyle(v: unknown, p: string, e: SchemaError[] | nul
   return ok
 }
 
-function check_123(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_126(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_lineStyle(v, '', null)) {
     if (e === null) return false
@@ -3446,7 +3486,7 @@ function ref__defs_value_arrowShape(v: unknown, p: string, e: SchemaError[] | nu
   return ok
 }
 
-function check_124(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_127(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_arrowShape(v, '', null)) {
     if (e === null) return false
@@ -3466,7 +3506,7 @@ function ref__defs_value_arrowFill(v: unknown, p: string, e: SchemaError[] | nul
   return ok
 }
 
-function check_125(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_128(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_arrowFill(v, '', null)) {
     if (e === null) return false
@@ -3476,7 +3516,7 @@ function check_125(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_127(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_130(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(isObject(v))) {
     if (e === null) return false
@@ -3502,23 +3542,23 @@ function check_127(v: unknown, p: string, e: SchemaError[] | null): boolean {
   }
   if (isObject(v)) {
     if (Object.hasOwn(v, "sin")) {
-      if (!check_108(v["sin"], '', null)) {
+      if (!check_111(v["sin"], '', null)) {
         if (e === null) return false
-        check_108(v["sin"], p + "/sin", e)
+        check_111(v["sin"], p + "/sin", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "cos")) {
-      if (!check_108(v["cos"], '', null)) {
+      if (!check_111(v["cos"], '', null)) {
         if (e === null) return false
-        check_108(v["cos"], p + "/cos", e)
+        check_111(v["cos"], p + "/cos", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "ratio")) {
-      if (!check_108(v["ratio"], '', null)) {
+      if (!check_111(v["ratio"], '', null)) {
         if (e === null) return false
-        check_108(v["ratio"], p + "/ratio", e)
+        check_111(v["ratio"], p + "/ratio", e)
         ok = false
       }
     }
@@ -3544,9 +3584,9 @@ function ref__defs_value_controlPoints(v: unknown, p: string, e: SchemaError[] |
   }
   if (Array.isArray(v)) {
     for (let i = 0; i < v.length; i++) {
-      if (!check_127(v[i], '', null)) {
+      if (!check_130(v[i], '', null)) {
         if (e === null) return false
-        check_127(v[i], p + '/' + i, e)
+        check_130(v[i], p + '/' + i, e)
         ok = false
       }
     }
@@ -3554,7 +3594,7 @@ function ref__defs_value_controlPoints(v: unknown, p: string, e: SchemaError[] |
   return ok
 }
 
-function check_126(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_129(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_controlPoints(v, '', null)) {
     if (e === null) return false
@@ -3600,37 +3640,37 @@ function ref__defs_value_edgeLabelPosition(v: unknown, p: string, e: SchemaError
   }
   if (isObject(v)) {
     if (Object.hasOwn(v, "JUSTIFICATION")) {
-      if (!check_106(v["JUSTIFICATION"], '', null)) {
+      if (!check_109(v["JUSTIFICATION"], '', null)) {
         if (e === null) return false
-        check_106(v["JUSTIFICATION"], p + "/JUSTIFICATION", e)
+        check_109(v["JUSTIFICATION"], p + "/JUSTIFICATION", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "MARGIN_X")) {
-      if (!check_108(v["MARGIN_X"], '', null)) {
+      if (!check_111(v["MARGIN_X"], '', null)) {
         if (e === null) return false
-        check_108(v["MARGIN_X"], p + "/MARGIN_X", e)
+        check_111(v["MARGIN_X"], p + "/MARGIN_X", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "MARGIN_Y")) {
-      if (!check_108(v["MARGIN_Y"], '', null)) {
+      if (!check_111(v["MARGIN_Y"], '', null)) {
         if (e === null) return false
-        check_108(v["MARGIN_Y"], p + "/MARGIN_Y", e)
+        check_111(v["MARGIN_Y"], p + "/MARGIN_Y", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_ANCHOR")) {
-      if (!check_114(v["EDGE_ANCHOR"], '', null)) {
+      if (!check_117(v["EDGE_ANCHOR"], '', null)) {
         if (e === null) return false
-        check_114(v["EDGE_ANCHOR"], p + "/EDGE_ANCHOR", e)
+        check_117(v["EDGE_ANCHOR"], p + "/EDGE_ANCHOR", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "LABEL_ANCHOR")) {
-      if (!check_114(v["LABEL_ANCHOR"], '', null)) {
+      if (!check_117(v["LABEL_ANCHOR"], '', null)) {
         if (e === null) return false
-        check_114(v["LABEL_ANCHOR"], p + "/LABEL_ANCHOR", e)
+        check_117(v["LABEL_ANCHOR"], p + "/LABEL_ANCHOR", e)
         ok = false
       }
     }
@@ -3647,7 +3687,7 @@ function ref__defs_value_edgeLabelPosition(v: unknown, p: string, e: SchemaError
   return ok
 }
 
-function check_128(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_131(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_edgeLabelPosition(v, '', null)) {
     if (e === null) return false
@@ -3667,7 +3707,7 @@ function ref__defs_value_edgeStacking(v: unknown, p: string, e: SchemaError[] | 
   return ok
 }
 
-function check_129(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_132(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_edgeStacking(v, '', null)) {
     if (e === null) return false
@@ -3686,277 +3726,277 @@ function ref__defs_edgeValues(v: unknown, p: string, e: SchemaError[] | null): b
   }
   if (isObject(v)) {
     if (Object.hasOwn(v, "EDGE_WIDTH")) {
-      if (!check_93(v["EDGE_WIDTH"], '', null)) {
+      if (!check_96(v["EDGE_WIDTH"], '', null)) {
         if (e === null) return false
-        check_93(v["EDGE_WIDTH"], p + "/EDGE_WIDTH", e)
+        check_96(v["EDGE_WIDTH"], p + "/EDGE_WIDTH", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_LINE_COLOR")) {
-      if (!check_89(v["EDGE_LINE_COLOR"], '', null)) {
+      if (!check_92(v["EDGE_LINE_COLOR"], '', null)) {
         if (e === null) return false
-        check_89(v["EDGE_LINE_COLOR"], p + "/EDGE_LINE_COLOR", e)
+        check_92(v["EDGE_LINE_COLOR"], p + "/EDGE_LINE_COLOR", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_SOURCE_ARROW_COLOR")) {
-      if (!check_89(v["EDGE_SOURCE_ARROW_COLOR"], '', null)) {
+      if (!check_92(v["EDGE_SOURCE_ARROW_COLOR"], '', null)) {
         if (e === null) return false
-        check_89(v["EDGE_SOURCE_ARROW_COLOR"], p + "/EDGE_SOURCE_ARROW_COLOR", e)
+        check_92(v["EDGE_SOURCE_ARROW_COLOR"], p + "/EDGE_SOURCE_ARROW_COLOR", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_TARGET_ARROW_COLOR")) {
-      if (!check_89(v["EDGE_TARGET_ARROW_COLOR"], '', null)) {
+      if (!check_92(v["EDGE_TARGET_ARROW_COLOR"], '', null)) {
         if (e === null) return false
-        check_89(v["EDGE_TARGET_ARROW_COLOR"], p + "/EDGE_TARGET_ARROW_COLOR", e)
+        check_92(v["EDGE_TARGET_ARROW_COLOR"], p + "/EDGE_TARGET_ARROW_COLOR", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_LABEL_COLOR")) {
-      if (!check_89(v["EDGE_LABEL_COLOR"], '', null)) {
+      if (!check_92(v["EDGE_LABEL_COLOR"], '', null)) {
         if (e === null) return false
-        check_89(v["EDGE_LABEL_COLOR"], p + "/EDGE_LABEL_COLOR", e)
+        check_92(v["EDGE_LABEL_COLOR"], p + "/EDGE_LABEL_COLOR", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_LABEL_BACKGROUND_COLOR")) {
-      if (!check_89(v["EDGE_LABEL_BACKGROUND_COLOR"], '', null)) {
+      if (!check_92(v["EDGE_LABEL_BACKGROUND_COLOR"], '', null)) {
         if (e === null) return false
-        check_89(v["EDGE_LABEL_BACKGROUND_COLOR"], p + "/EDGE_LABEL_BACKGROUND_COLOR", e)
+        check_92(v["EDGE_LABEL_BACKGROUND_COLOR"], p + "/EDGE_LABEL_BACKGROUND_COLOR", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_OPACITY")) {
-      if (!check_94(v["EDGE_OPACITY"], '', null)) {
+      if (!check_97(v["EDGE_OPACITY"], '', null)) {
         if (e === null) return false
-        check_94(v["EDGE_OPACITY"], p + "/EDGE_OPACITY", e)
+        check_97(v["EDGE_OPACITY"], p + "/EDGE_OPACITY", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_LABEL_OPACITY")) {
-      if (!check_94(v["EDGE_LABEL_OPACITY"], '', null)) {
+      if (!check_97(v["EDGE_LABEL_OPACITY"], '', null)) {
         if (e === null) return false
-        check_94(v["EDGE_LABEL_OPACITY"], p + "/EDGE_LABEL_OPACITY", e)
+        check_97(v["EDGE_LABEL_OPACITY"], p + "/EDGE_LABEL_OPACITY", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_CURVE_STYLE")) {
-      if (!check_122(v["EDGE_CURVE_STYLE"], '', null)) {
+      if (!check_125(v["EDGE_CURVE_STYLE"], '', null)) {
         if (e === null) return false
-        check_122(v["EDGE_CURVE_STYLE"], p + "/EDGE_CURVE_STYLE", e)
+        check_125(v["EDGE_CURVE_STYLE"], p + "/EDGE_CURVE_STYLE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_LINE_STYLE")) {
-      if (!check_123(v["EDGE_LINE_STYLE"], '', null)) {
+      if (!check_126(v["EDGE_LINE_STYLE"], '', null)) {
         if (e === null) return false
-        check_123(v["EDGE_LINE_STYLE"], p + "/EDGE_LINE_STYLE", e)
+        check_126(v["EDGE_LINE_STYLE"], p + "/EDGE_LINE_STYLE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_SOURCE_ARROW_SHAPE")) {
-      if (!check_124(v["EDGE_SOURCE_ARROW_SHAPE"], '', null)) {
+      if (!check_127(v["EDGE_SOURCE_ARROW_SHAPE"], '', null)) {
         if (e === null) return false
-        check_124(v["EDGE_SOURCE_ARROW_SHAPE"], p + "/EDGE_SOURCE_ARROW_SHAPE", e)
+        check_127(v["EDGE_SOURCE_ARROW_SHAPE"], p + "/EDGE_SOURCE_ARROW_SHAPE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_TARGET_ARROW_SHAPE")) {
-      if (!check_124(v["EDGE_TARGET_ARROW_SHAPE"], '', null)) {
+      if (!check_127(v["EDGE_TARGET_ARROW_SHAPE"], '', null)) {
         if (e === null) return false
-        check_124(v["EDGE_TARGET_ARROW_SHAPE"], p + "/EDGE_TARGET_ARROW_SHAPE", e)
+        check_127(v["EDGE_TARGET_ARROW_SHAPE"], p + "/EDGE_TARGET_ARROW_SHAPE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_SOURCE_ARROW_FILL")) {
-      if (!check_125(v["EDGE_SOURCE_ARROW_FILL"], '', null)) {
+      if (!check_128(v["EDGE_SOURCE_ARROW_FILL"], '', null)) {
         if (e === null) return false
-        check_125(v["EDGE_SOURCE_ARROW_FILL"], p + "/EDGE_SOURCE_ARROW_FILL", e)
+        check_128(v["EDGE_SOURCE_ARROW_FILL"], p + "/EDGE_SOURCE_ARROW_FILL", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_TARGET_ARROW_FILL")) {
-      if (!check_125(v["EDGE_TARGET_ARROW_FILL"], '', null)) {
+      if (!check_128(v["EDGE_TARGET_ARROW_FILL"], '', null)) {
         if (e === null) return false
-        check_125(v["EDGE_TARGET_ARROW_FILL"], p + "/EDGE_TARGET_ARROW_FILL", e)
+        check_128(v["EDGE_TARGET_ARROW_FILL"], p + "/EDGE_TARGET_ARROW_FILL", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_SOURCE_ARROW_SIZE")) {
-      if (!check_97(v["EDGE_SOURCE_ARROW_SIZE"], '', null)) {
+      if (!check_100(v["EDGE_SOURCE_ARROW_SIZE"], '', null)) {
         if (e === null) return false
-        check_97(v["EDGE_SOURCE_ARROW_SIZE"], p + "/EDGE_SOURCE_ARROW_SIZE", e)
+        check_100(v["EDGE_SOURCE_ARROW_SIZE"], p + "/EDGE_SOURCE_ARROW_SIZE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_TARGET_ARROW_SIZE")) {
-      if (!check_97(v["EDGE_TARGET_ARROW_SIZE"], '', null)) {
+      if (!check_100(v["EDGE_TARGET_ARROW_SIZE"], '', null)) {
         if (e === null) return false
-        check_97(v["EDGE_TARGET_ARROW_SIZE"], p + "/EDGE_TARGET_ARROW_SIZE", e)
+        check_100(v["EDGE_TARGET_ARROW_SIZE"], p + "/EDGE_TARGET_ARROW_SIZE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_VISIBILITY")) {
-      if (!check_95(v["EDGE_VISIBILITY"], '', null)) {
+      if (!check_98(v["EDGE_VISIBILITY"], '', null)) {
         if (e === null) return false
-        check_95(v["EDGE_VISIBILITY"], p + "/EDGE_VISIBILITY", e)
+        check_98(v["EDGE_VISIBILITY"], p + "/EDGE_VISIBILITY", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_LABEL")) {
-      if (!check_98(v["EDGE_LABEL"], '', null)) {
+      if (!check_101(v["EDGE_LABEL"], '', null)) {
         if (e === null) return false
-        check_98(v["EDGE_LABEL"], p + "/EDGE_LABEL", e)
+        check_101(v["EDGE_LABEL"], p + "/EDGE_LABEL", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_LABEL_FONT_SIZE")) {
-      if (!check_99(v["EDGE_LABEL_FONT_SIZE"], '', null)) {
+      if (!check_102(v["EDGE_LABEL_FONT_SIZE"], '', null)) {
         if (e === null) return false
-        check_99(v["EDGE_LABEL_FONT_SIZE"], p + "/EDGE_LABEL_FONT_SIZE", e)
+        check_102(v["EDGE_LABEL_FONT_SIZE"], p + "/EDGE_LABEL_FONT_SIZE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_LABEL_FONT_FACE")) {
-      if (!check_100(v["EDGE_LABEL_FONT_FACE"], '', null)) {
+      if (!check_103(v["EDGE_LABEL_FONT_FACE"], '', null)) {
         if (e === null) return false
-        check_100(v["EDGE_LABEL_FONT_FACE"], p + "/EDGE_LABEL_FONT_FACE", e)
+        check_103(v["EDGE_LABEL_FONT_FACE"], p + "/EDGE_LABEL_FONT_FACE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_LABEL_ROTATION")) {
-      if (!check_109(v["EDGE_LABEL_ROTATION"], '', null)) {
+      if (!check_112(v["EDGE_LABEL_ROTATION"], '', null)) {
         if (e === null) return false
-        check_109(v["EDGE_LABEL_ROTATION"], p + "/EDGE_LABEL_ROTATION", e)
+        check_112(v["EDGE_LABEL_ROTATION"], p + "/EDGE_LABEL_ROTATION", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_LABEL_MAX_WIDTH")) {
-      if (!check_93(v["EDGE_LABEL_MAX_WIDTH"], '', null)) {
+      if (!check_96(v["EDGE_LABEL_MAX_WIDTH"], '', null)) {
         if (e === null) return false
-        check_93(v["EDGE_LABEL_MAX_WIDTH"], p + "/EDGE_LABEL_MAX_WIDTH", e)
+        check_96(v["EDGE_LABEL_MAX_WIDTH"], p + "/EDGE_LABEL_MAX_WIDTH", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_Z_LOCATION")) {
-      if (!check_109(v["EDGE_Z_LOCATION"], '', null)) {
+      if (!check_112(v["EDGE_Z_LOCATION"], '', null)) {
         if (e === null) return false
-        check_109(v["EDGE_Z_LOCATION"], p + "/EDGE_Z_LOCATION", e)
+        check_112(v["EDGE_Z_LOCATION"], p + "/EDGE_Z_LOCATION", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_SELECTED_PAINT")) {
-      if (!check_89(v["EDGE_SELECTED_PAINT"], '', null)) {
+      if (!check_92(v["EDGE_SELECTED_PAINT"], '', null)) {
         if (e === null) return false
-        check_89(v["EDGE_SELECTED_PAINT"], p + "/EDGE_SELECTED_PAINT", e)
+        check_92(v["EDGE_SELECTED_PAINT"], p + "/EDGE_SELECTED_PAINT", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_CONTROL_POINTS")) {
-      if (!check_126(v["EDGE_CONTROL_POINTS"], '', null)) {
+      if (!check_129(v["EDGE_CONTROL_POINTS"], '', null)) {
         if (e === null) return false
-        check_126(v["EDGE_CONTROL_POINTS"], p + "/EDGE_CONTROL_POINTS", e)
+        check_129(v["EDGE_CONTROL_POINTS"], p + "/EDGE_CONTROL_POINTS", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_CURVED")) {
-      if (!check_117(v["EDGE_CURVED"], '', null)) {
+      if (!check_120(v["EDGE_CURVED"], '', null)) {
         if (e === null) return false
-        check_117(v["EDGE_CURVED"], p + "/EDGE_CURVED", e)
+        check_120(v["EDGE_CURVED"], p + "/EDGE_CURVED", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_LABEL_AUTOROTATE")) {
-      if (!check_117(v["EDGE_LABEL_AUTOROTATE"], '', null)) {
+      if (!check_120(v["EDGE_LABEL_AUTOROTATE"], '', null)) {
         if (e === null) return false
-        check_117(v["EDGE_LABEL_AUTOROTATE"], p + "/EDGE_LABEL_AUTOROTATE", e)
+        check_120(v["EDGE_LABEL_AUTOROTATE"], p + "/EDGE_LABEL_AUTOROTATE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_LABEL_BACKGROUND_OPACITY")) {
-      if (!check_94(v["EDGE_LABEL_BACKGROUND_OPACITY"], '', null)) {
+      if (!check_97(v["EDGE_LABEL_BACKGROUND_OPACITY"], '', null)) {
         if (e === null) return false
-        check_94(v["EDGE_LABEL_BACKGROUND_OPACITY"], p + "/EDGE_LABEL_BACKGROUND_OPACITY", e)
+        check_97(v["EDGE_LABEL_BACKGROUND_OPACITY"], p + "/EDGE_LABEL_BACKGROUND_OPACITY", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_LABEL_BACKGROUND_SHAPE")) {
-      if (!check_116(v["EDGE_LABEL_BACKGROUND_SHAPE"], '', null)) {
+      if (!check_119(v["EDGE_LABEL_BACKGROUND_SHAPE"], '', null)) {
         if (e === null) return false
-        check_116(v["EDGE_LABEL_BACKGROUND_SHAPE"], p + "/EDGE_LABEL_BACKGROUND_SHAPE", e)
+        check_119(v["EDGE_LABEL_BACKGROUND_SHAPE"], p + "/EDGE_LABEL_BACKGROUND_SHAPE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_LABEL_POSITION")) {
-      if (!check_128(v["EDGE_LABEL_POSITION"], '', null)) {
+      if (!check_131(v["EDGE_LABEL_POSITION"], '', null)) {
         if (e === null) return false
-        check_128(v["EDGE_LABEL_POSITION"], p + "/EDGE_LABEL_POSITION", e)
+        check_131(v["EDGE_LABEL_POSITION"], p + "/EDGE_LABEL_POSITION", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_SELECTED")) {
-      if (!check_117(v["EDGE_SELECTED"], '', null)) {
+      if (!check_120(v["EDGE_SELECTED"], '', null)) {
         if (e === null) return false
-        check_117(v["EDGE_SELECTED"], p + "/EDGE_SELECTED", e)
+        check_120(v["EDGE_SELECTED"], p + "/EDGE_SELECTED", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_SOURCE_ARROW_SELECTED_PAINT")) {
-      if (!check_89(v["EDGE_SOURCE_ARROW_SELECTED_PAINT"], '', null)) {
+      if (!check_92(v["EDGE_SOURCE_ARROW_SELECTED_PAINT"], '', null)) {
         if (e === null) return false
-        check_89(v["EDGE_SOURCE_ARROW_SELECTED_PAINT"], p + "/EDGE_SOURCE_ARROW_SELECTED_PAINT", e)
+        check_92(v["EDGE_SOURCE_ARROW_SELECTED_PAINT"], p + "/EDGE_SOURCE_ARROW_SELECTED_PAINT", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_TARGET_ARROW_SELECTED_PAINT")) {
-      if (!check_89(v["EDGE_TARGET_ARROW_SELECTED_PAINT"], '', null)) {
+      if (!check_92(v["EDGE_TARGET_ARROW_SELECTED_PAINT"], '', null)) {
         if (e === null) return false
-        check_89(v["EDGE_TARGET_ARROW_SELECTED_PAINT"], p + "/EDGE_TARGET_ARROW_SELECTED_PAINT", e)
+        check_92(v["EDGE_TARGET_ARROW_SELECTED_PAINT"], p + "/EDGE_TARGET_ARROW_SELECTED_PAINT", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_STACKING")) {
-      if (!check_129(v["EDGE_STACKING"], '', null)) {
+      if (!check_132(v["EDGE_STACKING"], '', null)) {
         if (e === null) return false
-        check_129(v["EDGE_STACKING"], p + "/EDGE_STACKING", e)
+        check_132(v["EDGE_STACKING"], p + "/EDGE_STACKING", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_STACKING_DENSITY")) {
-      if (!check_109(v["EDGE_STACKING_DENSITY"], '', null)) {
+      if (!check_112(v["EDGE_STACKING_DENSITY"], '', null)) {
         if (e === null) return false
-        check_109(v["EDGE_STACKING_DENSITY"], p + "/EDGE_STACKING_DENSITY", e)
+        check_112(v["EDGE_STACKING_DENSITY"], p + "/EDGE_STACKING_DENSITY", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_STROKE_SELECTED_PAINT")) {
-      if (!check_89(v["EDGE_STROKE_SELECTED_PAINT"], '', null)) {
+      if (!check_92(v["EDGE_STROKE_SELECTED_PAINT"], '', null)) {
         if (e === null) return false
-        check_89(v["EDGE_STROKE_SELECTED_PAINT"], p + "/EDGE_STROKE_SELECTED_PAINT", e)
+        check_92(v["EDGE_STROKE_SELECTED_PAINT"], p + "/EDGE_STROKE_SELECTED_PAINT", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_TOOLTIP")) {
-      if (!check_98(v["EDGE_TOOLTIP"], '', null)) {
+      if (!check_101(v["EDGE_TOOLTIP"], '', null)) {
         if (e === null) return false
-        check_98(v["EDGE_TOOLTIP"], p + "/EDGE_TOOLTIP", e)
+        check_101(v["EDGE_TOOLTIP"], p + "/EDGE_TOOLTIP", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_Z_ORDER")) {
-      if (!check_109(v["EDGE_Z_ORDER"], '', null)) {
+      if (!check_112(v["EDGE_Z_ORDER"], '', null)) {
         if (e === null) return false
-        check_109(v["EDGE_Z_ORDER"], p + "/EDGE_Z_ORDER", e)
+        check_112(v["EDGE_Z_ORDER"], p + "/EDGE_Z_ORDER", e)
         ok = false
       }
     }
   }
   if (isObject(v)) {
     for (const k of Object.keys(v)) {
-      if (!KEYS_19.has(k) && !check_90(v[k], '', null)) {
+      if (!KEYS_19.has(k) && !check_93(v[k], '', null)) {
         if (e === null) return false
-        check_90(v[k], p + pointer(k), e)
+        check_93(v[k], p + pointer(k), e)
         ok = false
       }
     }
@@ -3964,7 +4004,7 @@ function ref__defs_edgeValues(v: unknown, p: string, e: SchemaError[] | null): b
   return ok
 }
 
-function check_121(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_124(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_edgeValues(v, '', null)) {
     if (e === null) return false
@@ -3974,7 +4014,7 @@ function check_121(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_130(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_133(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (pass(v, '', null)) {
     if (e === null) return false
@@ -3984,7 +4024,7 @@ function check_130(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_87(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_90(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(isObject(v))) {
     if (e === null) return false
@@ -3993,32 +4033,32 @@ function check_87(v: unknown, p: string, e: SchemaError[] | null): boolean {
   }
   if (isObject(v)) {
     if (Object.hasOwn(v, "network")) {
-      if (!check_88(v["network"], '', null)) {
+      if (!check_91(v["network"], '', null)) {
         if (e === null) return false
-        check_88(v["network"], p + "/network", e)
+        check_91(v["network"], p + "/network", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "node")) {
-      if (!check_91(v["node"], '', null)) {
+      if (!check_94(v["node"], '', null)) {
         if (e === null) return false
-        check_91(v["node"], p + "/node", e)
+        check_94(v["node"], p + "/node", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "edge")) {
-      if (!check_121(v["edge"], '', null)) {
+      if (!check_124(v["edge"], '', null)) {
         if (e === null) return false
-        check_121(v["edge"], p + "/edge", e)
+        check_124(v["edge"], p + "/edge", e)
         ok = false
       }
     }
   }
   if (isObject(v)) {
     for (const k of Object.keys(v)) {
-      if (!KEYS_20.has(k) && !check_130(v[k], '', null)) {
+      if (!KEYS_20.has(k) && !check_133(v[k], '', null)) {
         if (e === null) return false
-        check_130(v[k], p + pointer(k), e)
+        check_133(v[k], p + pointer(k), e)
         ok = false
       }
     }
@@ -4026,7 +4066,7 @@ function check_87(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_134(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_137(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(v === "PASSTHROUGH" || v === "DISCRETE" || v === "CONTINUOUS")) {
     if (e === null) return false
@@ -4036,7 +4076,7 @@ function check_134(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_133(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_136(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (!Object.hasOwn(v, "type")) {
@@ -4047,9 +4087,9 @@ function check_133(v: unknown, p: string, e: SchemaError[] | null): boolean {
   }
   if (isObject(v)) {
     if (Object.hasOwn(v, "type")) {
-      if (!check_134(v["type"], '', null)) {
+      if (!check_137(v["type"], '', null)) {
         if (e === null) return false
-        check_134(v["type"], p + "/type", e)
+        check_137(v["type"], p + "/type", e)
         ok = false
       }
     }
@@ -4057,7 +4097,7 @@ function check_133(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_137(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_140(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(v === "PASSTHROUGH")) {
     if (e === null) return false
@@ -4067,7 +4107,7 @@ function check_137(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_139(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_142(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (pass(v, '', null)) {
     if (e === null) return false
@@ -4077,7 +4117,7 @@ function check_139(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_138(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_141(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(isObject(v))) {
     if (e === null) return false
@@ -4107,9 +4147,9 @@ function check_138(v: unknown, p: string, e: SchemaError[] | null): boolean {
       }
     }
     if (Object.hasOwn(v, "map")) {
-      if (!check_139(v["map"], '', null)) {
+      if (!check_142(v["map"], '', null)) {
         if (e === null) return false
-        check_139(v["map"], p + "/map", e)
+        check_142(v["map"], p + "/map", e)
         ok = false
       }
     }
@@ -4147,16 +4187,16 @@ function ref__defs_passthrough(v: unknown, p: string, e: SchemaError[] | null): 
   }
   if (isObject(v)) {
     if (Object.hasOwn(v, "type")) {
-      if (!check_137(v["type"], '', null)) {
+      if (!check_140(v["type"], '', null)) {
         if (e === null) return false
-        check_137(v["type"], p + "/type", e)
+        check_140(v["type"], p + "/type", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "definition")) {
-      if (!check_138(v["definition"], '', null)) {
+      if (!check_141(v["definition"], '', null)) {
         if (e === null) return false
-        check_138(v["definition"], p + "/definition", e)
+        check_141(v["definition"], p + "/definition", e)
         ok = false
       }
     }
@@ -4173,7 +4213,7 @@ function ref__defs_passthrough(v: unknown, p: string, e: SchemaError[] | null): 
   return ok
 }
 
-function check_136(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_139(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_passthrough(v, '', null)) {
     if (e === null) return false
@@ -4183,7 +4223,7 @@ function check_136(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_141(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_144(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(v === "DISCRETE")) {
     if (e === null) return false
@@ -4193,7 +4233,7 @@ function check_141(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_145(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_148(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean')) {
     if (e === null) return false
@@ -4203,7 +4243,7 @@ function check_145(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_146(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_149(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (check_11(v, '', null)) {
     if (e === null) return false
@@ -4213,7 +4253,7 @@ function check_146(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_144(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_147(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(isObject(v))) {
     if (e === null) return false
@@ -4234,16 +4274,16 @@ function check_144(v: unknown, p: string, e: SchemaError[] | null): boolean {
   }
   if (isObject(v)) {
     if (Object.hasOwn(v, "v")) {
-      if (!check_145(v["v"], '', null)) {
+      if (!check_148(v["v"], '', null)) {
         if (e === null) return false
-        check_145(v["v"], p + "/v", e)
+        check_148(v["v"], p + "/v", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "vp")) {
-      if (!check_146(v["vp"], '', null)) {
+      if (!check_149(v["vp"], '', null)) {
         if (e === null) return false
-        check_146(v["vp"], p + "/vp", e)
+        check_149(v["vp"], p + "/vp", e)
         ok = false
       }
     }
@@ -4260,7 +4300,7 @@ function check_144(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_143(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_146(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(Array.isArray(v))) {
     if (e === null) return false
@@ -4269,9 +4309,9 @@ function check_143(v: unknown, p: string, e: SchemaError[] | null): boolean {
   }
   if (Array.isArray(v)) {
     for (let i = 0; i < v.length; i++) {
-      if (!check_144(v[i], '', null)) {
+      if (!check_147(v[i], '', null)) {
         if (e === null) return false
-        check_144(v[i], p + '/' + i, e)
+        check_147(v[i], p + '/' + i, e)
         ok = false
       }
     }
@@ -4279,7 +4319,7 @@ function check_143(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_142(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_145(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(isObject(v))) {
     if (e === null) return false
@@ -4314,9 +4354,9 @@ function check_142(v: unknown, p: string, e: SchemaError[] | null): boolean {
       }
     }
     if (Object.hasOwn(v, "map")) {
-      if (!check_143(v["map"], '', null)) {
+      if (!check_146(v["map"], '', null)) {
         if (e === null) return false
-        check_143(v["map"], p + "/map", e)
+        check_146(v["map"], p + "/map", e)
         ok = false
       }
     }
@@ -4354,16 +4394,16 @@ function ref__defs_discrete(v: unknown, p: string, e: SchemaError[] | null): boo
   }
   if (isObject(v)) {
     if (Object.hasOwn(v, "type")) {
-      if (!check_141(v["type"], '', null)) {
+      if (!check_144(v["type"], '', null)) {
         if (e === null) return false
-        check_141(v["type"], p + "/type", e)
+        check_144(v["type"], p + "/type", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "definition")) {
-      if (!check_142(v["definition"], '', null)) {
+      if (!check_145(v["definition"], '', null)) {
         if (e === null) return false
-        check_142(v["definition"], p + "/definition", e)
+        check_145(v["definition"], p + "/definition", e)
         ok = false
       }
     }
@@ -4380,7 +4420,7 @@ function ref__defs_discrete(v: unknown, p: string, e: SchemaError[] | null): boo
   return ok
 }
 
-function check_140(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_143(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_discrete(v, '', null)) {
     if (e === null) return false
@@ -4390,7 +4430,7 @@ function check_140(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_148(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_151(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(v === "CONTINUOUS")) {
     if (e === null) return false
@@ -4400,7 +4440,7 @@ function check_148(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_151(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_154(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (Array.isArray(v) && v.length < 2) {
     if (e === null) return false
@@ -4410,7 +4450,7 @@ function check_151(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_153(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_156(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(typeof v === 'number')) {
     if (e === null) return false
@@ -4420,7 +4460,7 @@ function check_153(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_154(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_157(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(typeof v === 'boolean')) {
     if (e === null) return false
@@ -4430,7 +4470,7 @@ function check_154(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_155(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_158(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (check_11(v, '', null)) {
     if (e === null) return false
@@ -4440,7 +4480,7 @@ function check_155(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_156(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_159(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (check_11(v, '', null)) {
     if (e === null) return false
@@ -4450,7 +4490,7 @@ function check_156(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_157(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_160(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (!Object.hasOwn(v, "min")) {
@@ -4462,7 +4502,7 @@ function check_157(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_158(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_161(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (!Object.hasOwn(v, "max")) {
@@ -4483,44 +4523,44 @@ function ref__defs_range(v: unknown, p: string, e: SchemaError[] | null): boolea
   }
   if (isObject(v)) {
     if (Object.hasOwn(v, "min")) {
-      if (!check_153(v["min"], '', null)) {
+      if (!check_156(v["min"], '', null)) {
         if (e === null) return false
-        check_153(v["min"], p + "/min", e)
+        check_156(v["min"], p + "/min", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "max")) {
-      if (!check_153(v["max"], '', null)) {
+      if (!check_156(v["max"], '', null)) {
         if (e === null) return false
-        check_153(v["max"], p + "/max", e)
+        check_156(v["max"], p + "/max", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "includeMin")) {
-      if (!check_154(v["includeMin"], '', null)) {
+      if (!check_157(v["includeMin"], '', null)) {
         if (e === null) return false
-        check_154(v["includeMin"], p + "/includeMin", e)
+        check_157(v["includeMin"], p + "/includeMin", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "includeMax")) {
-      if (!check_154(v["includeMax"], '', null)) {
+      if (!check_157(v["includeMax"], '', null)) {
         if (e === null) return false
-        check_154(v["includeMax"], p + "/includeMax", e)
+        check_157(v["includeMax"], p + "/includeMax", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "minVPValue")) {
-      if (!check_155(v["minVPValue"], '', null)) {
+      if (!check_158(v["minVPValue"], '', null)) {
         if (e === null) return false
-        check_155(v["minVPValue"], p + "/minVPValue", e)
+        check_158(v["minVPValue"], p + "/minVPValue", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "maxVPValue")) {
-      if (!check_156(v["maxVPValue"], '', null)) {
+      if (!check_159(v["maxVPValue"], '', null)) {
         if (e === null) return false
-        check_156(v["maxVPValue"], p + "/maxVPValue", e)
+        check_159(v["maxVPValue"], p + "/maxVPValue", e)
         ok = false
       }
     }
@@ -4565,8 +4605,8 @@ function ref__defs_range(v: unknown, p: string, e: SchemaError[] | null): boolea
       }
     }
   }
-  if (!(check_157(v, '', null) || check_158(v, '', null))) {
-    if (e !== null) closest(e, [check_157, check_158], v, p)
+  if (!(check_160(v, '', null) || check_161(v, '', null))) {
+    if (e !== null) closest(e, [check_160, check_161], v, p)
     if (e === null) return false
     e.push({ path: p, keyword: "anyOf", message: "matches no alternative", rule: "ST-8" })
     ok = false
@@ -4583,7 +4623,7 @@ function ref__defs_range(v: unknown, p: string, e: SchemaError[] | null): boolea
   return ok
 }
 
-function check_152(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_155(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_range(v, '', null)) {
     if (e === null) return false
@@ -4593,23 +4633,23 @@ function check_152(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_150(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_153(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(Array.isArray(v))) {
     if (e === null) return false
     e.push({ path: p, keyword: "type", message: "not array", rule: "FL-6" })
     ok = false
   }
-  if (!check_151(v, '', null)) {
+  if (!check_154(v, '', null)) {
     if (e === null) return false
-    check_151(v, p, e)
+    check_154(v, p, e)
     ok = false
   }
   if (Array.isArray(v)) {
     for (let i = 0; i < v.length; i++) {
-      if (!check_152(v[i], '', null)) {
+      if (!check_155(v[i], '', null)) {
         if (e === null) return false
-        check_152(v[i], p + '/' + i, e)
+        check_155(v[i], p + '/' + i, e)
         ok = false
       }
     }
@@ -4617,7 +4657,7 @@ function check_150(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_149(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_152(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(isObject(v))) {
     if (e === null) return false
@@ -4652,9 +4692,9 @@ function check_149(v: unknown, p: string, e: SchemaError[] | null): boolean {
       }
     }
     if (Object.hasOwn(v, "map")) {
-      if (!check_150(v["map"], '', null)) {
+      if (!check_153(v["map"], '', null)) {
         if (e === null) return false
-        check_150(v["map"], p + "/map", e)
+        check_153(v["map"], p + "/map", e)
         ok = false
       }
     }
@@ -4692,16 +4732,16 @@ function ref__defs_continuous(v: unknown, p: string, e: SchemaError[] | null): b
   }
   if (isObject(v)) {
     if (Object.hasOwn(v, "type")) {
-      if (!check_148(v["type"], '', null)) {
+      if (!check_151(v["type"], '', null)) {
         if (e === null) return false
-        check_148(v["type"], p + "/type", e)
+        check_151(v["type"], p + "/type", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "definition")) {
-      if (!check_149(v["definition"], '', null)) {
+      if (!check_152(v["definition"], '', null)) {
         if (e === null) return false
-        check_149(v["definition"], p + "/definition", e)
+        check_152(v["definition"], p + "/definition", e)
         ok = false
       }
     }
@@ -4718,7 +4758,7 @@ function ref__defs_continuous(v: unknown, p: string, e: SchemaError[] | null): b
   return ok
 }
 
-function check_147(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_150(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_continuous(v, '', null)) {
     if (e === null) return false
@@ -4728,12 +4768,12 @@ function check_147(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_135(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_138(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   {
-    const matched = (check_136(v, '', null) ? 1 : 0) + (check_140(v, '', null) ? 1 : 0) + (check_147(v, '', null) ? 1 : 0)
+    const matched = (check_139(v, '', null) ? 1 : 0) + (check_143(v, '', null) ? 1 : 0) + (check_150(v, '', null) ? 1 : 0)
     if (matched !== 1) {
-      if (e !== null && matched === 0) closest(e, [check_136, check_140, check_147], v, p)
+      if (e !== null && matched === 0) closest(e, [check_139, check_143, check_150], v, p)
       if (e === null) return false
       e.push({ path: p, keyword: "oneOf", message: "matches no alternative or more than one", rule: "FL-6" })
       ok = false
@@ -4742,7 +4782,7 @@ function check_135(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_163(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_166(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_nodeShape(v, '', null)) {
     if (e === null) return false
@@ -4752,27 +4792,27 @@ function check_163(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_162(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_165(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "vp")) {
-      if (!check_163(v["vp"], '', null)) {
+      if (!check_166(v["vp"], '', null)) {
         if (e === null) return false
-        check_163(v["vp"], p + "/vp", e)
+        check_166(v["vp"], p + "/vp", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "minVPValue")) {
-      if (!check_163(v["minVPValue"], '', null)) {
+      if (!check_166(v["minVPValue"], '', null)) {
         if (e === null) return false
-        check_163(v["minVPValue"], p + "/minVPValue", e)
+        check_166(v["minVPValue"], p + "/minVPValue", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "maxVPValue")) {
-      if (!check_163(v["maxVPValue"], '', null)) {
+      if (!check_166(v["maxVPValue"], '', null)) {
         if (e === null) return false
-        check_163(v["maxVPValue"], p + "/maxVPValue", e)
+        check_166(v["maxVPValue"], p + "/maxVPValue", e)
         ok = false
       }
     }
@@ -4780,13 +4820,13 @@ function check_162(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_161(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_164(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (Array.isArray(v)) {
     for (let i = 0; i < v.length; i++) {
-      if (!check_162(v[i], '', null)) {
+      if (!check_165(v[i], '', null)) {
         if (e === null) return false
-        check_162(v[i], p + '/' + i, e)
+        check_165(v[i], p + '/' + i, e)
         ok = false
       }
     }
@@ -4794,13 +4834,13 @@ function check_161(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_160(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_163(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "map")) {
-      if (!check_161(v["map"], '', null)) {
+      if (!check_164(v["map"], '', null)) {
         if (e === null) return false
-        check_161(v["map"], p + "/map", e)
+        check_164(v["map"], p + "/map", e)
         ok = false
       }
     }
@@ -4808,13 +4848,13 @@ function check_160(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_159(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_162(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "definition")) {
-      if (!check_160(v["definition"], '', null)) {
+      if (!check_163(v["definition"], '', null)) {
         if (e === null) return false
-        check_160(v["definition"], p + "/definition", e)
+        check_163(v["definition"], p + "/definition", e)
         ok = false
       }
     }
@@ -4824,25 +4864,25 @@ function check_159(v: unknown, p: string, e: SchemaError[] | null): boolean {
 
 function ref__defs_mapping_nodeShape(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
-  if (!check_133(v, '', null)) {
+  if (!check_136(v, '', null)) {
     if (e === null) return false
-    check_133(v, p, e)
+    check_136(v, p, e)
     ok = false
   }
-  if (!check_135(v, '', null)) {
+  if (!check_138(v, '', null)) {
     if (e === null) return false
-    check_135(v, p, e)
+    check_138(v, p, e)
     ok = false
   }
-  if (!check_159(v, '', null)) {
+  if (!check_162(v, '', null)) {
     if (e === null) return false
-    check_159(v, p, e)
+    check_162(v, p, e)
     ok = false
   }
   return ok
 }
 
-function check_132(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_135(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_mapping_nodeShape(v, '', null)) {
     if (e === null) return false
@@ -4852,7 +4892,7 @@ function check_132(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_169(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_172(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_color(v, '', null)) {
     if (e === null) return false
@@ -4862,27 +4902,27 @@ function check_169(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_168(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_171(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "vp")) {
-      if (!check_169(v["vp"], '', null)) {
+      if (!check_172(v["vp"], '', null)) {
         if (e === null) return false
-        check_169(v["vp"], p + "/vp", e)
+        check_172(v["vp"], p + "/vp", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "minVPValue")) {
-      if (!check_169(v["minVPValue"], '', null)) {
+      if (!check_172(v["minVPValue"], '', null)) {
         if (e === null) return false
-        check_169(v["minVPValue"], p + "/minVPValue", e)
+        check_172(v["minVPValue"], p + "/minVPValue", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "maxVPValue")) {
-      if (!check_169(v["maxVPValue"], '', null)) {
+      if (!check_172(v["maxVPValue"], '', null)) {
         if (e === null) return false
-        check_169(v["maxVPValue"], p + "/maxVPValue", e)
+        check_172(v["maxVPValue"], p + "/maxVPValue", e)
         ok = false
       }
     }
@@ -4890,13 +4930,13 @@ function check_168(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_167(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_170(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (Array.isArray(v)) {
     for (let i = 0; i < v.length; i++) {
-      if (!check_168(v[i], '', null)) {
+      if (!check_171(v[i], '', null)) {
         if (e === null) return false
-        check_168(v[i], p + '/' + i, e)
+        check_171(v[i], p + '/' + i, e)
         ok = false
       }
     }
@@ -4904,13 +4944,13 @@ function check_167(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_166(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_169(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "map")) {
-      if (!check_167(v["map"], '', null)) {
+      if (!check_170(v["map"], '', null)) {
         if (e === null) return false
-        check_167(v["map"], p + "/map", e)
+        check_170(v["map"], p + "/map", e)
         ok = false
       }
     }
@@ -4918,13 +4958,13 @@ function check_166(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_165(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_168(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "definition")) {
-      if (!check_166(v["definition"], '', null)) {
+      if (!check_169(v["definition"], '', null)) {
         if (e === null) return false
-        check_166(v["definition"], p + "/definition", e)
+        check_169(v["definition"], p + "/definition", e)
         ok = false
       }
     }
@@ -4934,25 +4974,25 @@ function check_165(v: unknown, p: string, e: SchemaError[] | null): boolean {
 
 function ref__defs_mapping_color(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
-  if (!check_133(v, '', null)) {
+  if (!check_136(v, '', null)) {
     if (e === null) return false
-    check_133(v, p, e)
+    check_136(v, p, e)
     ok = false
   }
-  if (!check_135(v, '', null)) {
+  if (!check_138(v, '', null)) {
     if (e === null) return false
-    check_135(v, p, e)
+    check_138(v, p, e)
     ok = false
   }
-  if (!check_165(v, '', null)) {
+  if (!check_168(v, '', null)) {
     if (e === null) return false
-    check_165(v, p, e)
+    check_168(v, p, e)
     ok = false
   }
   return ok
 }
 
-function check_164(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_167(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_mapping_color(v, '', null)) {
     if (e === null) return false
@@ -4962,7 +5002,7 @@ function check_164(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_175(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_178(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_positive(v, '', null)) {
     if (e === null) return false
@@ -4972,27 +5012,27 @@ function check_175(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_174(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_177(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "vp")) {
-      if (!check_175(v["vp"], '', null)) {
+      if (!check_178(v["vp"], '', null)) {
         if (e === null) return false
-        check_175(v["vp"], p + "/vp", e)
+        check_178(v["vp"], p + "/vp", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "minVPValue")) {
-      if (!check_175(v["minVPValue"], '', null)) {
+      if (!check_178(v["minVPValue"], '', null)) {
         if (e === null) return false
-        check_175(v["minVPValue"], p + "/minVPValue", e)
+        check_178(v["minVPValue"], p + "/minVPValue", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "maxVPValue")) {
-      if (!check_175(v["maxVPValue"], '', null)) {
+      if (!check_178(v["maxVPValue"], '', null)) {
         if (e === null) return false
-        check_175(v["maxVPValue"], p + "/maxVPValue", e)
+        check_178(v["maxVPValue"], p + "/maxVPValue", e)
         ok = false
       }
     }
@@ -5000,13 +5040,13 @@ function check_174(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_173(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_176(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (Array.isArray(v)) {
     for (let i = 0; i < v.length; i++) {
-      if (!check_174(v[i], '', null)) {
+      if (!check_177(v[i], '', null)) {
         if (e === null) return false
-        check_174(v[i], p + '/' + i, e)
+        check_177(v[i], p + '/' + i, e)
         ok = false
       }
     }
@@ -5014,13 +5054,13 @@ function check_173(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_172(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_175(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "map")) {
-      if (!check_173(v["map"], '', null)) {
+      if (!check_176(v["map"], '', null)) {
         if (e === null) return false
-        check_173(v["map"], p + "/map", e)
+        check_176(v["map"], p + "/map", e)
         ok = false
       }
     }
@@ -5028,13 +5068,13 @@ function check_172(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_171(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_174(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "definition")) {
-      if (!check_172(v["definition"], '', null)) {
+      if (!check_175(v["definition"], '', null)) {
         if (e === null) return false
-        check_172(v["definition"], p + "/definition", e)
+        check_175(v["definition"], p + "/definition", e)
         ok = false
       }
     }
@@ -5044,25 +5084,25 @@ function check_171(v: unknown, p: string, e: SchemaError[] | null): boolean {
 
 function ref__defs_mapping_positive(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
-  if (!check_133(v, '', null)) {
+  if (!check_136(v, '', null)) {
     if (e === null) return false
-    check_133(v, p, e)
+    check_136(v, p, e)
     ok = false
   }
-  if (!check_135(v, '', null)) {
+  if (!check_138(v, '', null)) {
     if (e === null) return false
-    check_135(v, p, e)
+    check_138(v, p, e)
     ok = false
   }
-  if (!check_171(v, '', null)) {
+  if (!check_174(v, '', null)) {
     if (e === null) return false
-    check_171(v, p, e)
+    check_174(v, p, e)
     ok = false
   }
   return ok
 }
 
-function check_170(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_173(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_mapping_positive(v, '', null)) {
     if (e === null) return false
@@ -5072,7 +5112,7 @@ function check_170(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_181(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_184(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_opacity(v, '', null)) {
     if (e === null) return false
@@ -5082,27 +5122,27 @@ function check_181(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_180(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_183(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "vp")) {
-      if (!check_181(v["vp"], '', null)) {
+      if (!check_184(v["vp"], '', null)) {
         if (e === null) return false
-        check_181(v["vp"], p + "/vp", e)
+        check_184(v["vp"], p + "/vp", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "minVPValue")) {
-      if (!check_181(v["minVPValue"], '', null)) {
+      if (!check_184(v["minVPValue"], '', null)) {
         if (e === null) return false
-        check_181(v["minVPValue"], p + "/minVPValue", e)
+        check_184(v["minVPValue"], p + "/minVPValue", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "maxVPValue")) {
-      if (!check_181(v["maxVPValue"], '', null)) {
+      if (!check_184(v["maxVPValue"], '', null)) {
         if (e === null) return false
-        check_181(v["maxVPValue"], p + "/maxVPValue", e)
+        check_184(v["maxVPValue"], p + "/maxVPValue", e)
         ok = false
       }
     }
@@ -5110,13 +5150,13 @@ function check_180(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_179(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_182(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (Array.isArray(v)) {
     for (let i = 0; i < v.length; i++) {
-      if (!check_180(v[i], '', null)) {
+      if (!check_183(v[i], '', null)) {
         if (e === null) return false
-        check_180(v[i], p + '/' + i, e)
+        check_183(v[i], p + '/' + i, e)
         ok = false
       }
     }
@@ -5124,13 +5164,13 @@ function check_179(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_178(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_181(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "map")) {
-      if (!check_179(v["map"], '', null)) {
+      if (!check_182(v["map"], '', null)) {
         if (e === null) return false
-        check_179(v["map"], p + "/map", e)
+        check_182(v["map"], p + "/map", e)
         ok = false
       }
     }
@@ -5138,13 +5178,13 @@ function check_178(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_177(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_180(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "definition")) {
-      if (!check_178(v["definition"], '', null)) {
+      if (!check_181(v["definition"], '', null)) {
         if (e === null) return false
-        check_178(v["definition"], p + "/definition", e)
+        check_181(v["definition"], p + "/definition", e)
         ok = false
       }
     }
@@ -5154,25 +5194,25 @@ function check_177(v: unknown, p: string, e: SchemaError[] | null): boolean {
 
 function ref__defs_mapping_opacity(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
-  if (!check_133(v, '', null)) {
+  if (!check_136(v, '', null)) {
     if (e === null) return false
-    check_133(v, p, e)
+    check_136(v, p, e)
     ok = false
   }
-  if (!check_135(v, '', null)) {
+  if (!check_138(v, '', null)) {
     if (e === null) return false
-    check_135(v, p, e)
+    check_138(v, p, e)
     ok = false
   }
-  if (!check_177(v, '', null)) {
+  if (!check_180(v, '', null)) {
     if (e === null) return false
-    check_177(v, p, e)
+    check_180(v, p, e)
     ok = false
   }
   return ok
 }
 
-function check_176(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_179(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_mapping_opacity(v, '', null)) {
     if (e === null) return false
@@ -5182,7 +5222,7 @@ function check_176(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_187(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_190(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_visibility(v, '', null)) {
     if (e === null) return false
@@ -5192,27 +5232,27 @@ function check_187(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_186(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_189(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "vp")) {
-      if (!check_187(v["vp"], '', null)) {
+      if (!check_190(v["vp"], '', null)) {
         if (e === null) return false
-        check_187(v["vp"], p + "/vp", e)
+        check_190(v["vp"], p + "/vp", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "minVPValue")) {
-      if (!check_187(v["minVPValue"], '', null)) {
+      if (!check_190(v["minVPValue"], '', null)) {
         if (e === null) return false
-        check_187(v["minVPValue"], p + "/minVPValue", e)
+        check_190(v["minVPValue"], p + "/minVPValue", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "maxVPValue")) {
-      if (!check_187(v["maxVPValue"], '', null)) {
+      if (!check_190(v["maxVPValue"], '', null)) {
         if (e === null) return false
-        check_187(v["maxVPValue"], p + "/maxVPValue", e)
+        check_190(v["maxVPValue"], p + "/maxVPValue", e)
         ok = false
       }
     }
@@ -5220,13 +5260,13 @@ function check_186(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_185(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_188(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (Array.isArray(v)) {
     for (let i = 0; i < v.length; i++) {
-      if (!check_186(v[i], '', null)) {
+      if (!check_189(v[i], '', null)) {
         if (e === null) return false
-        check_186(v[i], p + '/' + i, e)
+        check_189(v[i], p + '/' + i, e)
         ok = false
       }
     }
@@ -5234,13 +5274,13 @@ function check_185(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_184(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_187(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "map")) {
-      if (!check_185(v["map"], '', null)) {
+      if (!check_188(v["map"], '', null)) {
         if (e === null) return false
-        check_185(v["map"], p + "/map", e)
+        check_188(v["map"], p + "/map", e)
         ok = false
       }
     }
@@ -5248,13 +5288,13 @@ function check_184(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_183(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_186(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "definition")) {
-      if (!check_184(v["definition"], '', null)) {
+      if (!check_187(v["definition"], '', null)) {
         if (e === null) return false
-        check_184(v["definition"], p + "/definition", e)
+        check_187(v["definition"], p + "/definition", e)
         ok = false
       }
     }
@@ -5264,25 +5304,25 @@ function check_183(v: unknown, p: string, e: SchemaError[] | null): boolean {
 
 function ref__defs_mapping_visibility(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
-  if (!check_133(v, '', null)) {
+  if (!check_136(v, '', null)) {
     if (e === null) return false
-    check_133(v, p, e)
+    check_136(v, p, e)
     ok = false
   }
-  if (!check_135(v, '', null)) {
+  if (!check_138(v, '', null)) {
     if (e === null) return false
-    check_135(v, p, e)
+    check_138(v, p, e)
     ok = false
   }
-  if (!check_183(v, '', null)) {
+  if (!check_186(v, '', null)) {
     if (e === null) return false
-    check_183(v, p, e)
+    check_186(v, p, e)
     ok = false
   }
   return ok
 }
 
-function check_182(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_185(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_mapping_visibility(v, '', null)) {
     if (e === null) return false
@@ -5292,7 +5332,7 @@ function check_182(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_193(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_196(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_borderStyle(v, '', null)) {
     if (e === null) return false
@@ -5302,27 +5342,27 @@ function check_193(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_192(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_195(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "vp")) {
-      if (!check_193(v["vp"], '', null)) {
+      if (!check_196(v["vp"], '', null)) {
         if (e === null) return false
-        check_193(v["vp"], p + "/vp", e)
+        check_196(v["vp"], p + "/vp", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "minVPValue")) {
-      if (!check_193(v["minVPValue"], '', null)) {
+      if (!check_196(v["minVPValue"], '', null)) {
         if (e === null) return false
-        check_193(v["minVPValue"], p + "/minVPValue", e)
+        check_196(v["minVPValue"], p + "/minVPValue", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "maxVPValue")) {
-      if (!check_193(v["maxVPValue"], '', null)) {
+      if (!check_196(v["maxVPValue"], '', null)) {
         if (e === null) return false
-        check_193(v["maxVPValue"], p + "/maxVPValue", e)
+        check_196(v["maxVPValue"], p + "/maxVPValue", e)
         ok = false
       }
     }
@@ -5330,13 +5370,13 @@ function check_192(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_191(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_194(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (Array.isArray(v)) {
     for (let i = 0; i < v.length; i++) {
-      if (!check_192(v[i], '', null)) {
+      if (!check_195(v[i], '', null)) {
         if (e === null) return false
-        check_192(v[i], p + '/' + i, e)
+        check_195(v[i], p + '/' + i, e)
         ok = false
       }
     }
@@ -5344,13 +5384,13 @@ function check_191(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_190(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_193(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "map")) {
-      if (!check_191(v["map"], '', null)) {
+      if (!check_194(v["map"], '', null)) {
         if (e === null) return false
-        check_191(v["map"], p + "/map", e)
+        check_194(v["map"], p + "/map", e)
         ok = false
       }
     }
@@ -5358,13 +5398,13 @@ function check_190(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_189(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_192(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "definition")) {
-      if (!check_190(v["definition"], '', null)) {
+      if (!check_193(v["definition"], '', null)) {
         if (e === null) return false
-        check_190(v["definition"], p + "/definition", e)
+        check_193(v["definition"], p + "/definition", e)
         ok = false
       }
     }
@@ -5374,25 +5414,25 @@ function check_189(v: unknown, p: string, e: SchemaError[] | null): boolean {
 
 function ref__defs_mapping_borderStyle(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
-  if (!check_133(v, '', null)) {
+  if (!check_136(v, '', null)) {
     if (e === null) return false
-    check_133(v, p, e)
+    check_136(v, p, e)
     ok = false
   }
-  if (!check_135(v, '', null)) {
+  if (!check_138(v, '', null)) {
     if (e === null) return false
-    check_135(v, p, e)
+    check_138(v, p, e)
     ok = false
   }
-  if (!check_189(v, '', null)) {
+  if (!check_192(v, '', null)) {
     if (e === null) return false
-    check_189(v, p, e)
+    check_192(v, p, e)
     ok = false
   }
   return ok
 }
 
-function check_188(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_191(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_mapping_borderStyle(v, '', null)) {
     if (e === null) return false
@@ -5402,7 +5442,7 @@ function check_188(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_199(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_202(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_nonNegative(v, '', null)) {
     if (e === null) return false
@@ -5412,27 +5452,27 @@ function check_199(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_198(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_201(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "vp")) {
-      if (!check_199(v["vp"], '', null)) {
+      if (!check_202(v["vp"], '', null)) {
         if (e === null) return false
-        check_199(v["vp"], p + "/vp", e)
+        check_202(v["vp"], p + "/vp", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "minVPValue")) {
-      if (!check_199(v["minVPValue"], '', null)) {
+      if (!check_202(v["minVPValue"], '', null)) {
         if (e === null) return false
-        check_199(v["minVPValue"], p + "/minVPValue", e)
+        check_202(v["minVPValue"], p + "/minVPValue", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "maxVPValue")) {
-      if (!check_199(v["maxVPValue"], '', null)) {
+      if (!check_202(v["maxVPValue"], '', null)) {
         if (e === null) return false
-        check_199(v["maxVPValue"], p + "/maxVPValue", e)
+        check_202(v["maxVPValue"], p + "/maxVPValue", e)
         ok = false
       }
     }
@@ -5440,13 +5480,13 @@ function check_198(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_197(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_200(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (Array.isArray(v)) {
     for (let i = 0; i < v.length; i++) {
-      if (!check_198(v[i], '', null)) {
+      if (!check_201(v[i], '', null)) {
         if (e === null) return false
-        check_198(v[i], p + '/' + i, e)
+        check_201(v[i], p + '/' + i, e)
         ok = false
       }
     }
@@ -5454,13 +5494,13 @@ function check_197(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_196(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_199(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "map")) {
-      if (!check_197(v["map"], '', null)) {
+      if (!check_200(v["map"], '', null)) {
         if (e === null) return false
-        check_197(v["map"], p + "/map", e)
+        check_200(v["map"], p + "/map", e)
         ok = false
       }
     }
@@ -5468,13 +5508,13 @@ function check_196(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_195(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_198(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "definition")) {
-      if (!check_196(v["definition"], '', null)) {
+      if (!check_199(v["definition"], '', null)) {
         if (e === null) return false
-        check_196(v["definition"], p + "/definition", e)
+        check_199(v["definition"], p + "/definition", e)
         ok = false
       }
     }
@@ -5484,25 +5524,25 @@ function check_195(v: unknown, p: string, e: SchemaError[] | null): boolean {
 
 function ref__defs_mapping_nonNegative(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
-  if (!check_133(v, '', null)) {
+  if (!check_136(v, '', null)) {
     if (e === null) return false
-    check_133(v, p, e)
+    check_136(v, p, e)
     ok = false
   }
-  if (!check_135(v, '', null)) {
+  if (!check_138(v, '', null)) {
     if (e === null) return false
-    check_135(v, p, e)
+    check_138(v, p, e)
     ok = false
   }
-  if (!check_195(v, '', null)) {
+  if (!check_198(v, '', null)) {
     if (e === null) return false
-    check_195(v, p, e)
+    check_198(v, p, e)
     ok = false
   }
   return ok
 }
 
-function check_194(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_197(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_mapping_nonNegative(v, '', null)) {
     if (e === null) return false
@@ -5512,7 +5552,7 @@ function check_194(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_205(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_208(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_string(v, '', null)) {
     if (e === null) return false
@@ -5522,27 +5562,27 @@ function check_205(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_204(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_207(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "vp")) {
-      if (!check_205(v["vp"], '', null)) {
+      if (!check_208(v["vp"], '', null)) {
         if (e === null) return false
-        check_205(v["vp"], p + "/vp", e)
+        check_208(v["vp"], p + "/vp", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "minVPValue")) {
-      if (!check_205(v["minVPValue"], '', null)) {
+      if (!check_208(v["minVPValue"], '', null)) {
         if (e === null) return false
-        check_205(v["minVPValue"], p + "/minVPValue", e)
+        check_208(v["minVPValue"], p + "/minVPValue", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "maxVPValue")) {
-      if (!check_205(v["maxVPValue"], '', null)) {
+      if (!check_208(v["maxVPValue"], '', null)) {
         if (e === null) return false
-        check_205(v["maxVPValue"], p + "/maxVPValue", e)
+        check_208(v["maxVPValue"], p + "/maxVPValue", e)
         ok = false
       }
     }
@@ -5550,13 +5590,13 @@ function check_204(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_203(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_206(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (Array.isArray(v)) {
     for (let i = 0; i < v.length; i++) {
-      if (!check_204(v[i], '', null)) {
+      if (!check_207(v[i], '', null)) {
         if (e === null) return false
-        check_204(v[i], p + '/' + i, e)
+        check_207(v[i], p + '/' + i, e)
         ok = false
       }
     }
@@ -5564,13 +5604,13 @@ function check_203(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_202(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_205(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "map")) {
-      if (!check_203(v["map"], '', null)) {
+      if (!check_206(v["map"], '', null)) {
         if (e === null) return false
-        check_203(v["map"], p + "/map", e)
+        check_206(v["map"], p + "/map", e)
         ok = false
       }
     }
@@ -5578,13 +5618,13 @@ function check_202(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_201(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_204(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "definition")) {
-      if (!check_202(v["definition"], '', null)) {
+      if (!check_205(v["definition"], '', null)) {
         if (e === null) return false
-        check_202(v["definition"], p + "/definition", e)
+        check_205(v["definition"], p + "/definition", e)
         ok = false
       }
     }
@@ -5594,25 +5634,25 @@ function check_201(v: unknown, p: string, e: SchemaError[] | null): boolean {
 
 function ref__defs_mapping_string(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
-  if (!check_133(v, '', null)) {
+  if (!check_136(v, '', null)) {
     if (e === null) return false
-    check_133(v, p, e)
+    check_136(v, p, e)
     ok = false
   }
-  if (!check_135(v, '', null)) {
+  if (!check_138(v, '', null)) {
     if (e === null) return false
-    check_135(v, p, e)
+    check_138(v, p, e)
     ok = false
   }
-  if (!check_201(v, '', null)) {
+  if (!check_204(v, '', null)) {
     if (e === null) return false
-    check_201(v, p, e)
+    check_204(v, p, e)
     ok = false
   }
   return ok
 }
 
-function check_200(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_203(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_mapping_string(v, '', null)) {
     if (e === null) return false
@@ -5622,7 +5662,7 @@ function check_200(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_211(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_214(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_fontSize(v, '', null)) {
     if (e === null) return false
@@ -5632,27 +5672,27 @@ function check_211(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_210(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_213(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "vp")) {
-      if (!check_211(v["vp"], '', null)) {
+      if (!check_214(v["vp"], '', null)) {
         if (e === null) return false
-        check_211(v["vp"], p + "/vp", e)
+        check_214(v["vp"], p + "/vp", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "minVPValue")) {
-      if (!check_211(v["minVPValue"], '', null)) {
+      if (!check_214(v["minVPValue"], '', null)) {
         if (e === null) return false
-        check_211(v["minVPValue"], p + "/minVPValue", e)
+        check_214(v["minVPValue"], p + "/minVPValue", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "maxVPValue")) {
-      if (!check_211(v["maxVPValue"], '', null)) {
+      if (!check_214(v["maxVPValue"], '', null)) {
         if (e === null) return false
-        check_211(v["maxVPValue"], p + "/maxVPValue", e)
+        check_214(v["maxVPValue"], p + "/maxVPValue", e)
         ok = false
       }
     }
@@ -5660,13 +5700,13 @@ function check_210(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_209(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_212(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (Array.isArray(v)) {
     for (let i = 0; i < v.length; i++) {
-      if (!check_210(v[i], '', null)) {
+      if (!check_213(v[i], '', null)) {
         if (e === null) return false
-        check_210(v[i], p + '/' + i, e)
+        check_213(v[i], p + '/' + i, e)
         ok = false
       }
     }
@@ -5674,13 +5714,13 @@ function check_209(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_208(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_211(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "map")) {
-      if (!check_209(v["map"], '', null)) {
+      if (!check_212(v["map"], '', null)) {
         if (e === null) return false
-        check_209(v["map"], p + "/map", e)
+        check_212(v["map"], p + "/map", e)
         ok = false
       }
     }
@@ -5688,13 +5728,13 @@ function check_208(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_207(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_210(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "definition")) {
-      if (!check_208(v["definition"], '', null)) {
+      if (!check_211(v["definition"], '', null)) {
         if (e === null) return false
-        check_208(v["definition"], p + "/definition", e)
+        check_211(v["definition"], p + "/definition", e)
         ok = false
       }
     }
@@ -5704,25 +5744,25 @@ function check_207(v: unknown, p: string, e: SchemaError[] | null): boolean {
 
 function ref__defs_mapping_fontSize(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
-  if (!check_133(v, '', null)) {
+  if (!check_136(v, '', null)) {
     if (e === null) return false
-    check_133(v, p, e)
+    check_136(v, p, e)
     ok = false
   }
-  if (!check_135(v, '', null)) {
+  if (!check_138(v, '', null)) {
     if (e === null) return false
-    check_135(v, p, e)
+    check_138(v, p, e)
     ok = false
   }
-  if (!check_207(v, '', null)) {
+  if (!check_210(v, '', null)) {
     if (e === null) return false
-    check_207(v, p, e)
+    check_210(v, p, e)
     ok = false
   }
   return ok
 }
 
-function check_206(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_209(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_mapping_fontSize(v, '', null)) {
     if (e === null) return false
@@ -5732,7 +5772,7 @@ function check_206(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_215(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_218(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(v === "CONTINUOUS")) {
     if (e === null) return false
@@ -5742,7 +5782,7 @@ function check_215(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_214(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_217(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (!Object.hasOwn(v, "type")) {
@@ -5753,9 +5793,9 @@ function check_214(v: unknown, p: string, e: SchemaError[] | null): boolean {
   }
   if (isObject(v)) {
     if (Object.hasOwn(v, "type")) {
-      if (!check_215(v["type"], '', null)) {
+      if (!check_218(v["type"], '', null)) {
         if (e === null) return false
-        check_215(v["type"], p + "/type", e)
+        check_218(v["type"], p + "/type", e)
         ok = false
       }
     }
@@ -5763,9 +5803,9 @@ function check_214(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_213(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_216(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
-  if (check_214(v, '', null)) {
+  if (check_217(v, '', null)) {
     if (e === null) return false
     e.push({ path: p, keyword: "not", message: "matches a forbidden schema", rule: "ST-5" })
     ok = false
@@ -5773,12 +5813,12 @@ function check_213(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_216(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_219(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   {
-    const matched = (check_136(v, '', null) ? 1 : 0) + (check_140(v, '', null) ? 1 : 0)
+    const matched = (check_139(v, '', null) ? 1 : 0) + (check_143(v, '', null) ? 1 : 0)
     if (matched !== 1) {
-      if (e !== null && matched === 0) closest(e, [check_136, check_140], v, p)
+      if (e !== null && matched === 0) closest(e, [check_139, check_143], v, p)
       if (e === null) return false
       e.push({ path: p, keyword: "oneOf", message: "matches no alternative or more than one", rule: "FL-6" })
       ok = false
@@ -5787,7 +5827,7 @@ function check_216(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_221(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_224(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_fontFace(v, '', null)) {
     if (e === null) return false
@@ -5797,27 +5837,27 @@ function check_221(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_220(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_223(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "vp")) {
-      if (!check_221(v["vp"], '', null)) {
+      if (!check_224(v["vp"], '', null)) {
         if (e === null) return false
-        check_221(v["vp"], p + "/vp", e)
+        check_224(v["vp"], p + "/vp", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "minVPValue")) {
-      if (!check_221(v["minVPValue"], '', null)) {
+      if (!check_224(v["minVPValue"], '', null)) {
         if (e === null) return false
-        check_221(v["minVPValue"], p + "/minVPValue", e)
+        check_224(v["minVPValue"], p + "/minVPValue", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "maxVPValue")) {
-      if (!check_221(v["maxVPValue"], '', null)) {
+      if (!check_224(v["maxVPValue"], '', null)) {
         if (e === null) return false
-        check_221(v["maxVPValue"], p + "/maxVPValue", e)
+        check_224(v["maxVPValue"], p + "/maxVPValue", e)
         ok = false
       }
     }
@@ -5825,13 +5865,13 @@ function check_220(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_219(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_222(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (Array.isArray(v)) {
     for (let i = 0; i < v.length; i++) {
-      if (!check_220(v[i], '', null)) {
+      if (!check_223(v[i], '', null)) {
         if (e === null) return false
-        check_220(v[i], p + '/' + i, e)
+        check_223(v[i], p + '/' + i, e)
         ok = false
       }
     }
@@ -5839,13 +5879,13 @@ function check_219(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_218(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_221(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "map")) {
-      if (!check_219(v["map"], '', null)) {
+      if (!check_222(v["map"], '', null)) {
         if (e === null) return false
-        check_219(v["map"], p + "/map", e)
+        check_222(v["map"], p + "/map", e)
         ok = false
       }
     }
@@ -5853,13 +5893,13 @@ function check_218(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_217(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_220(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "definition")) {
-      if (!check_218(v["definition"], '', null)) {
+      if (!check_221(v["definition"], '', null)) {
         if (e === null) return false
-        check_218(v["definition"], p + "/definition", e)
+        check_221(v["definition"], p + "/definition", e)
         ok = false
       }
     }
@@ -5869,14 +5909,9 @@ function check_217(v: unknown, p: string, e: SchemaError[] | null): boolean {
 
 function ref__defs_steplessMapping_fontFace(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
-  if (!check_133(v, '', null)) {
+  if (!check_136(v, '', null)) {
     if (e === null) return false
-    check_133(v, p, e)
-    ok = false
-  }
-  if (!check_213(v, '', null)) {
-    if (e === null) return false
-    check_213(v, p, e)
+    check_136(v, p, e)
     ok = false
   }
   if (!check_216(v, '', null)) {
@@ -5884,15 +5919,20 @@ function ref__defs_steplessMapping_fontFace(v: unknown, p: string, e: SchemaErro
     check_216(v, p, e)
     ok = false
   }
-  if (!check_217(v, '', null)) {
+  if (!check_219(v, '', null)) {
     if (e === null) return false
-    check_217(v, p, e)
+    check_219(v, p, e)
+    ok = false
+  }
+  if (!check_220(v, '', null)) {
+    if (e === null) return false
+    check_220(v, p, e)
     ok = false
   }
   return ok
 }
 
-function check_212(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_215(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_steplessMapping_fontFace(v, '', null)) {
     if (e === null) return false
@@ -5902,7 +5942,7 @@ function check_212(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_227(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_230(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_labelPosition(v, '', null)) {
     if (e === null) return false
@@ -5912,27 +5952,27 @@ function check_227(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_226(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_229(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "vp")) {
-      if (!check_227(v["vp"], '', null)) {
+      if (!check_230(v["vp"], '', null)) {
         if (e === null) return false
-        check_227(v["vp"], p + "/vp", e)
+        check_230(v["vp"], p + "/vp", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "minVPValue")) {
-      if (!check_227(v["minVPValue"], '', null)) {
+      if (!check_230(v["minVPValue"], '', null)) {
         if (e === null) return false
-        check_227(v["minVPValue"], p + "/minVPValue", e)
+        check_230(v["minVPValue"], p + "/minVPValue", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "maxVPValue")) {
-      if (!check_227(v["maxVPValue"], '', null)) {
+      if (!check_230(v["maxVPValue"], '', null)) {
         if (e === null) return false
-        check_227(v["maxVPValue"], p + "/maxVPValue", e)
+        check_230(v["maxVPValue"], p + "/maxVPValue", e)
         ok = false
       }
     }
@@ -5940,13 +5980,13 @@ function check_226(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_225(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_228(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (Array.isArray(v)) {
     for (let i = 0; i < v.length; i++) {
-      if (!check_226(v[i], '', null)) {
+      if (!check_229(v[i], '', null)) {
         if (e === null) return false
-        check_226(v[i], p + '/' + i, e)
+        check_229(v[i], p + '/' + i, e)
         ok = false
       }
     }
@@ -5954,13 +5994,13 @@ function check_225(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_224(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_227(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "map")) {
-      if (!check_225(v["map"], '', null)) {
+      if (!check_228(v["map"], '', null)) {
         if (e === null) return false
-        check_225(v["map"], p + "/map", e)
+        check_228(v["map"], p + "/map", e)
         ok = false
       }
     }
@@ -5968,13 +6008,13 @@ function check_224(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_223(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_226(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "definition")) {
-      if (!check_224(v["definition"], '', null)) {
+      if (!check_227(v["definition"], '', null)) {
         if (e === null) return false
-        check_224(v["definition"], p + "/definition", e)
+        check_227(v["definition"], p + "/definition", e)
         ok = false
       }
     }
@@ -5984,14 +6024,9 @@ function check_223(v: unknown, p: string, e: SchemaError[] | null): boolean {
 
 function ref__defs_steplessMapping_labelPosition(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
-  if (!check_133(v, '', null)) {
+  if (!check_136(v, '', null)) {
     if (e === null) return false
-    check_133(v, p, e)
-    ok = false
-  }
-  if (!check_213(v, '', null)) {
-    if (e === null) return false
-    check_213(v, p, e)
+    check_136(v, p, e)
     ok = false
   }
   if (!check_216(v, '', null)) {
@@ -5999,15 +6034,20 @@ function ref__defs_steplessMapping_labelPosition(v: unknown, p: string, e: Schem
     check_216(v, p, e)
     ok = false
   }
-  if (!check_223(v, '', null)) {
+  if (!check_219(v, '', null)) {
     if (e === null) return false
-    check_223(v, p, e)
+    check_219(v, p, e)
+    ok = false
+  }
+  if (!check_226(v, '', null)) {
+    if (e === null) return false
+    check_226(v, p, e)
     ok = false
   }
   return ok
 }
 
-function check_222(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_225(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_steplessMapping_labelPosition(v, '', null)) {
     if (e === null) return false
@@ -6017,7 +6057,7 @@ function check_222(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_233(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_236(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_number(v, '', null)) {
     if (e === null) return false
@@ -6027,27 +6067,27 @@ function check_233(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_232(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_235(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "vp")) {
-      if (!check_233(v["vp"], '', null)) {
+      if (!check_236(v["vp"], '', null)) {
         if (e === null) return false
-        check_233(v["vp"], p + "/vp", e)
+        check_236(v["vp"], p + "/vp", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "minVPValue")) {
-      if (!check_233(v["minVPValue"], '', null)) {
+      if (!check_236(v["minVPValue"], '', null)) {
         if (e === null) return false
-        check_233(v["minVPValue"], p + "/minVPValue", e)
+        check_236(v["minVPValue"], p + "/minVPValue", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "maxVPValue")) {
-      if (!check_233(v["maxVPValue"], '', null)) {
+      if (!check_236(v["maxVPValue"], '', null)) {
         if (e === null) return false
-        check_233(v["maxVPValue"], p + "/maxVPValue", e)
+        check_236(v["maxVPValue"], p + "/maxVPValue", e)
         ok = false
       }
     }
@@ -6055,13 +6095,13 @@ function check_232(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_231(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_234(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (Array.isArray(v)) {
     for (let i = 0; i < v.length; i++) {
-      if (!check_232(v[i], '', null)) {
+      if (!check_235(v[i], '', null)) {
         if (e === null) return false
-        check_232(v[i], p + '/' + i, e)
+        check_235(v[i], p + '/' + i, e)
         ok = false
       }
     }
@@ -6069,13 +6109,13 @@ function check_231(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_230(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_233(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "map")) {
-      if (!check_231(v["map"], '', null)) {
+      if (!check_234(v["map"], '', null)) {
         if (e === null) return false
-        check_231(v["map"], p + "/map", e)
+        check_234(v["map"], p + "/map", e)
         ok = false
       }
     }
@@ -6083,13 +6123,13 @@ function check_230(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_229(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_232(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "definition")) {
-      if (!check_230(v["definition"], '', null)) {
+      if (!check_233(v["definition"], '', null)) {
         if (e === null) return false
-        check_230(v["definition"], p + "/definition", e)
+        check_233(v["definition"], p + "/definition", e)
         ok = false
       }
     }
@@ -6099,25 +6139,25 @@ function check_229(v: unknown, p: string, e: SchemaError[] | null): boolean {
 
 function ref__defs_mapping_number(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
-  if (!check_133(v, '', null)) {
+  if (!check_136(v, '', null)) {
     if (e === null) return false
-    check_133(v, p, e)
+    check_136(v, p, e)
     ok = false
   }
-  if (!check_135(v, '', null)) {
+  if (!check_138(v, '', null)) {
     if (e === null) return false
-    check_135(v, p, e)
+    check_138(v, p, e)
     ok = false
   }
-  if (!check_229(v, '', null)) {
+  if (!check_232(v, '', null)) {
     if (e === null) return false
-    check_229(v, p, e)
+    check_232(v, p, e)
     ok = false
   }
   return ok
 }
 
-function check_228(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_231(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_mapping_number(v, '', null)) {
     if (e === null) return false
@@ -6127,7 +6167,7 @@ function check_228(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_239(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_242(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_customGraphics(v, '', null)) {
     if (e === null) return false
@@ -6137,27 +6177,27 @@ function check_239(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_238(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_241(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "vp")) {
-      if (!check_239(v["vp"], '', null)) {
+      if (!check_242(v["vp"], '', null)) {
         if (e === null) return false
-        check_239(v["vp"], p + "/vp", e)
+        check_242(v["vp"], p + "/vp", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "minVPValue")) {
-      if (!check_239(v["minVPValue"], '', null)) {
+      if (!check_242(v["minVPValue"], '', null)) {
         if (e === null) return false
-        check_239(v["minVPValue"], p + "/minVPValue", e)
+        check_242(v["minVPValue"], p + "/minVPValue", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "maxVPValue")) {
-      if (!check_239(v["maxVPValue"], '', null)) {
+      if (!check_242(v["maxVPValue"], '', null)) {
         if (e === null) return false
-        check_239(v["maxVPValue"], p + "/maxVPValue", e)
+        check_242(v["maxVPValue"], p + "/maxVPValue", e)
         ok = false
       }
     }
@@ -6165,13 +6205,13 @@ function check_238(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_237(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_240(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (Array.isArray(v)) {
     for (let i = 0; i < v.length; i++) {
-      if (!check_238(v[i], '', null)) {
+      if (!check_241(v[i], '', null)) {
         if (e === null) return false
-        check_238(v[i], p + '/' + i, e)
+        check_241(v[i], p + '/' + i, e)
         ok = false
       }
     }
@@ -6179,13 +6219,13 @@ function check_237(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_236(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_239(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "map")) {
-      if (!check_237(v["map"], '', null)) {
+      if (!check_240(v["map"], '', null)) {
         if (e === null) return false
-        check_237(v["map"], p + "/map", e)
+        check_240(v["map"], p + "/map", e)
         ok = false
       }
     }
@@ -6193,13 +6233,13 @@ function check_236(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_235(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_238(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "definition")) {
-      if (!check_236(v["definition"], '', null)) {
+      if (!check_239(v["definition"], '', null)) {
         if (e === null) return false
-        check_236(v["definition"], p + "/definition", e)
+        check_239(v["definition"], p + "/definition", e)
         ok = false
       }
     }
@@ -6209,14 +6249,9 @@ function check_235(v: unknown, p: string, e: SchemaError[] | null): boolean {
 
 function ref__defs_steplessMapping_customGraphics(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
-  if (!check_133(v, '', null)) {
+  if (!check_136(v, '', null)) {
     if (e === null) return false
-    check_133(v, p, e)
-    ok = false
-  }
-  if (!check_213(v, '', null)) {
-    if (e === null) return false
-    check_213(v, p, e)
+    check_136(v, p, e)
     ok = false
   }
   if (!check_216(v, '', null)) {
@@ -6224,15 +6259,20 @@ function ref__defs_steplessMapping_customGraphics(v: unknown, p: string, e: Sche
     check_216(v, p, e)
     ok = false
   }
-  if (!check_235(v, '', null)) {
+  if (!check_219(v, '', null)) {
     if (e === null) return false
-    check_235(v, p, e)
+    check_219(v, p, e)
+    ok = false
+  }
+  if (!check_238(v, '', null)) {
+    if (e === null) return false
+    check_238(v, p, e)
     ok = false
   }
   return ok
 }
 
-function check_234(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_237(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_steplessMapping_customGraphics(v, '', null)) {
     if (e === null) return false
@@ -6242,7 +6282,7 @@ function check_234(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_245(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_248(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_customGraphicsPosition(v, '', null)) {
     if (e === null) return false
@@ -6252,27 +6292,27 @@ function check_245(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_244(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_247(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "vp")) {
-      if (!check_245(v["vp"], '', null)) {
+      if (!check_248(v["vp"], '', null)) {
         if (e === null) return false
-        check_245(v["vp"], p + "/vp", e)
+        check_248(v["vp"], p + "/vp", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "minVPValue")) {
-      if (!check_245(v["minVPValue"], '', null)) {
+      if (!check_248(v["minVPValue"], '', null)) {
         if (e === null) return false
-        check_245(v["minVPValue"], p + "/minVPValue", e)
+        check_248(v["minVPValue"], p + "/minVPValue", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "maxVPValue")) {
-      if (!check_245(v["maxVPValue"], '', null)) {
+      if (!check_248(v["maxVPValue"], '', null)) {
         if (e === null) return false
-        check_245(v["maxVPValue"], p + "/maxVPValue", e)
+        check_248(v["maxVPValue"], p + "/maxVPValue", e)
         ok = false
       }
     }
@@ -6280,13 +6320,13 @@ function check_244(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_243(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_246(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (Array.isArray(v)) {
     for (let i = 0; i < v.length; i++) {
-      if (!check_244(v[i], '', null)) {
+      if (!check_247(v[i], '', null)) {
         if (e === null) return false
-        check_244(v[i], p + '/' + i, e)
+        check_247(v[i], p + '/' + i, e)
         ok = false
       }
     }
@@ -6294,13 +6334,13 @@ function check_243(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_242(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_245(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "map")) {
-      if (!check_243(v["map"], '', null)) {
+      if (!check_246(v["map"], '', null)) {
         if (e === null) return false
-        check_243(v["map"], p + "/map", e)
+        check_246(v["map"], p + "/map", e)
         ok = false
       }
     }
@@ -6308,13 +6348,13 @@ function check_242(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_241(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_244(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "definition")) {
-      if (!check_242(v["definition"], '', null)) {
+      if (!check_245(v["definition"], '', null)) {
         if (e === null) return false
-        check_242(v["definition"], p + "/definition", e)
+        check_245(v["definition"], p + "/definition", e)
         ok = false
       }
     }
@@ -6324,25 +6364,25 @@ function check_241(v: unknown, p: string, e: SchemaError[] | null): boolean {
 
 function ref__defs_mapping_customGraphicsPosition(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
-  if (!check_133(v, '', null)) {
+  if (!check_136(v, '', null)) {
     if (e === null) return false
-    check_133(v, p, e)
+    check_136(v, p, e)
     ok = false
   }
-  if (!check_135(v, '', null)) {
+  if (!check_138(v, '', null)) {
     if (e === null) return false
-    check_135(v, p, e)
+    check_138(v, p, e)
     ok = false
   }
-  if (!check_241(v, '', null)) {
+  if (!check_244(v, '', null)) {
     if (e === null) return false
-    check_241(v, p, e)
+    check_244(v, p, e)
     ok = false
   }
   return ok
 }
 
-function check_240(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_243(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_mapping_customGraphicsPosition(v, '', null)) {
     if (e === null) return false
@@ -6352,7 +6392,7 @@ function check_240(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_251(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_254(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_compoundNodeShape(v, '', null)) {
     if (e === null) return false
@@ -6362,27 +6402,27 @@ function check_251(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_250(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_253(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "vp")) {
-      if (!check_251(v["vp"], '', null)) {
+      if (!check_254(v["vp"], '', null)) {
         if (e === null) return false
-        check_251(v["vp"], p + "/vp", e)
+        check_254(v["vp"], p + "/vp", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "minVPValue")) {
-      if (!check_251(v["minVPValue"], '', null)) {
+      if (!check_254(v["minVPValue"], '', null)) {
         if (e === null) return false
-        check_251(v["minVPValue"], p + "/minVPValue", e)
+        check_254(v["minVPValue"], p + "/minVPValue", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "maxVPValue")) {
-      if (!check_251(v["maxVPValue"], '', null)) {
+      if (!check_254(v["maxVPValue"], '', null)) {
         if (e === null) return false
-        check_251(v["maxVPValue"], p + "/maxVPValue", e)
+        check_254(v["maxVPValue"], p + "/maxVPValue", e)
         ok = false
       }
     }
@@ -6390,13 +6430,13 @@ function check_250(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_249(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_252(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (Array.isArray(v)) {
     for (let i = 0; i < v.length; i++) {
-      if (!check_250(v[i], '', null)) {
+      if (!check_253(v[i], '', null)) {
         if (e === null) return false
-        check_250(v[i], p + '/' + i, e)
+        check_253(v[i], p + '/' + i, e)
         ok = false
       }
     }
@@ -6404,13 +6444,13 @@ function check_249(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_248(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_251(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "map")) {
-      if (!check_249(v["map"], '', null)) {
+      if (!check_252(v["map"], '', null)) {
         if (e === null) return false
-        check_249(v["map"], p + "/map", e)
+        check_252(v["map"], p + "/map", e)
         ok = false
       }
     }
@@ -6418,13 +6458,13 @@ function check_248(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_247(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_250(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "definition")) {
-      if (!check_248(v["definition"], '', null)) {
+      if (!check_251(v["definition"], '', null)) {
         if (e === null) return false
-        check_248(v["definition"], p + "/definition", e)
+        check_251(v["definition"], p + "/definition", e)
         ok = false
       }
     }
@@ -6434,25 +6474,25 @@ function check_247(v: unknown, p: string, e: SchemaError[] | null): boolean {
 
 function ref__defs_mapping_compoundNodeShape(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
-  if (!check_133(v, '', null)) {
+  if (!check_136(v, '', null)) {
     if (e === null) return false
-    check_133(v, p, e)
+    check_136(v, p, e)
     ok = false
   }
-  if (!check_135(v, '', null)) {
+  if (!check_138(v, '', null)) {
     if (e === null) return false
-    check_135(v, p, e)
+    check_138(v, p, e)
     ok = false
   }
-  if (!check_247(v, '', null)) {
+  if (!check_250(v, '', null)) {
     if (e === null) return false
-    check_247(v, p, e)
+    check_250(v, p, e)
     ok = false
   }
   return ok
 }
 
-function check_246(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_249(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_mapping_compoundNodeShape(v, '', null)) {
     if (e === null) return false
@@ -6462,7 +6502,7 @@ function check_246(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_257(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_260(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_unstated(v, '', null)) {
     if (e === null) return false
@@ -6472,27 +6512,27 @@ function check_257(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_256(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_259(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "vp")) {
-      if (!check_257(v["vp"], '', null)) {
+      if (!check_260(v["vp"], '', null)) {
         if (e === null) return false
-        check_257(v["vp"], p + "/vp", e)
+        check_260(v["vp"], p + "/vp", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "minVPValue")) {
-      if (!check_257(v["minVPValue"], '', null)) {
+      if (!check_260(v["minVPValue"], '', null)) {
         if (e === null) return false
-        check_257(v["minVPValue"], p + "/minVPValue", e)
+        check_260(v["minVPValue"], p + "/minVPValue", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "maxVPValue")) {
-      if (!check_257(v["maxVPValue"], '', null)) {
+      if (!check_260(v["maxVPValue"], '', null)) {
         if (e === null) return false
-        check_257(v["maxVPValue"], p + "/maxVPValue", e)
+        check_260(v["maxVPValue"], p + "/maxVPValue", e)
         ok = false
       }
     }
@@ -6500,13 +6540,13 @@ function check_256(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_255(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_258(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (Array.isArray(v)) {
     for (let i = 0; i < v.length; i++) {
-      if (!check_256(v[i], '', null)) {
+      if (!check_259(v[i], '', null)) {
         if (e === null) return false
-        check_256(v[i], p + '/' + i, e)
+        check_259(v[i], p + '/' + i, e)
         ok = false
       }
     }
@@ -6514,13 +6554,13 @@ function check_255(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_254(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_257(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "map")) {
-      if (!check_255(v["map"], '', null)) {
+      if (!check_258(v["map"], '', null)) {
         if (e === null) return false
-        check_255(v["map"], p + "/map", e)
+        check_258(v["map"], p + "/map", e)
         ok = false
       }
     }
@@ -6528,13 +6568,13 @@ function check_254(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_253(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_256(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "definition")) {
-      if (!check_254(v["definition"], '', null)) {
+      if (!check_257(v["definition"], '', null)) {
         if (e === null) return false
-        check_254(v["definition"], p + "/definition", e)
+        check_257(v["definition"], p + "/definition", e)
         ok = false
       }
     }
@@ -6544,25 +6584,25 @@ function check_253(v: unknown, p: string, e: SchemaError[] | null): boolean {
 
 function ref__defs_mapping_unstated(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
-  if (!check_133(v, '', null)) {
+  if (!check_136(v, '', null)) {
     if (e === null) return false
-    check_133(v, p, e)
+    check_136(v, p, e)
     ok = false
   }
-  if (!check_135(v, '', null)) {
+  if (!check_138(v, '', null)) {
     if (e === null) return false
-    check_135(v, p, e)
+    check_138(v, p, e)
     ok = false
   }
-  if (!check_253(v, '', null)) {
+  if (!check_256(v, '', null)) {
     if (e === null) return false
-    check_253(v, p, e)
+    check_256(v, p, e)
     ok = false
   }
   return ok
 }
 
-function check_252(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_255(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_mapping_unstated(v, '', null)) {
     if (e === null) return false
@@ -6572,7 +6612,7 @@ function check_252(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_263(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_266(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_boolean(v, '', null)) {
     if (e === null) return false
@@ -6582,27 +6622,27 @@ function check_263(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_262(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_265(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "vp")) {
-      if (!check_263(v["vp"], '', null)) {
+      if (!check_266(v["vp"], '', null)) {
         if (e === null) return false
-        check_263(v["vp"], p + "/vp", e)
+        check_266(v["vp"], p + "/vp", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "minVPValue")) {
-      if (!check_263(v["minVPValue"], '', null)) {
+      if (!check_266(v["minVPValue"], '', null)) {
         if (e === null) return false
-        check_263(v["minVPValue"], p + "/minVPValue", e)
+        check_266(v["minVPValue"], p + "/minVPValue", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "maxVPValue")) {
-      if (!check_263(v["maxVPValue"], '', null)) {
+      if (!check_266(v["maxVPValue"], '', null)) {
         if (e === null) return false
-        check_263(v["maxVPValue"], p + "/maxVPValue", e)
+        check_266(v["maxVPValue"], p + "/maxVPValue", e)
         ok = false
       }
     }
@@ -6610,13 +6650,13 @@ function check_262(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_261(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_264(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (Array.isArray(v)) {
     for (let i = 0; i < v.length; i++) {
-      if (!check_262(v[i], '', null)) {
+      if (!check_265(v[i], '', null)) {
         if (e === null) return false
-        check_262(v[i], p + '/' + i, e)
+        check_265(v[i], p + '/' + i, e)
         ok = false
       }
     }
@@ -6624,13 +6664,13 @@ function check_261(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_260(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_263(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "map")) {
-      if (!check_261(v["map"], '', null)) {
+      if (!check_264(v["map"], '', null)) {
         if (e === null) return false
-        check_261(v["map"], p + "/map", e)
+        check_264(v["map"], p + "/map", e)
         ok = false
       }
     }
@@ -6638,13 +6678,13 @@ function check_260(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_259(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_262(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "definition")) {
-      if (!check_260(v["definition"], '', null)) {
+      if (!check_263(v["definition"], '', null)) {
         if (e === null) return false
-        check_260(v["definition"], p + "/definition", e)
+        check_263(v["definition"], p + "/definition", e)
         ok = false
       }
     }
@@ -6654,14 +6694,9 @@ function check_259(v: unknown, p: string, e: SchemaError[] | null): boolean {
 
 function ref__defs_mapping_boolean(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
-  if (!check_133(v, '', null)) {
+  if (!check_136(v, '', null)) {
     if (e === null) return false
-    check_133(v, p, e)
-    ok = false
-  }
-  if (!check_213(v, '', null)) {
-    if (e === null) return false
-    check_213(v, p, e)
+    check_136(v, p, e)
     ok = false
   }
   if (!check_216(v, '', null)) {
@@ -6669,15 +6704,20 @@ function ref__defs_mapping_boolean(v: unknown, p: string, e: SchemaError[] | nul
     check_216(v, p, e)
     ok = false
   }
-  if (!check_259(v, '', null)) {
+  if (!check_219(v, '', null)) {
     if (e === null) return false
-    check_259(v, p, e)
+    check_219(v, p, e)
+    ok = false
+  }
+  if (!check_262(v, '', null)) {
+    if (e === null) return false
+    check_262(v, p, e)
     ok = false
   }
   return ok
 }
 
-function check_258(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_261(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_mapping_boolean(v, '', null)) {
     if (e === null) return false
@@ -6687,7 +6727,7 @@ function check_258(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_269(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_272(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_imagePosition(v, '', null)) {
     if (e === null) return false
@@ -6697,27 +6737,27 @@ function check_269(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_268(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_271(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "vp")) {
-      if (!check_269(v["vp"], '', null)) {
+      if (!check_272(v["vp"], '', null)) {
         if (e === null) return false
-        check_269(v["vp"], p + "/vp", e)
+        check_272(v["vp"], p + "/vp", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "minVPValue")) {
-      if (!check_269(v["minVPValue"], '', null)) {
+      if (!check_272(v["minVPValue"], '', null)) {
         if (e === null) return false
-        check_269(v["minVPValue"], p + "/minVPValue", e)
+        check_272(v["minVPValue"], p + "/minVPValue", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "maxVPValue")) {
-      if (!check_269(v["maxVPValue"], '', null)) {
+      if (!check_272(v["maxVPValue"], '', null)) {
         if (e === null) return false
-        check_269(v["maxVPValue"], p + "/maxVPValue", e)
+        check_272(v["maxVPValue"], p + "/maxVPValue", e)
         ok = false
       }
     }
@@ -6725,13 +6765,13 @@ function check_268(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_267(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_270(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (Array.isArray(v)) {
     for (let i = 0; i < v.length; i++) {
-      if (!check_268(v[i], '', null)) {
+      if (!check_271(v[i], '', null)) {
         if (e === null) return false
-        check_268(v[i], p + '/' + i, e)
+        check_271(v[i], p + '/' + i, e)
         ok = false
       }
     }
@@ -6739,13 +6779,13 @@ function check_267(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_266(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_269(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "map")) {
-      if (!check_267(v["map"], '', null)) {
+      if (!check_270(v["map"], '', null)) {
         if (e === null) return false
-        check_267(v["map"], p + "/map", e)
+        check_270(v["map"], p + "/map", e)
         ok = false
       }
     }
@@ -6753,13 +6793,13 @@ function check_266(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_265(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_268(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "definition")) {
-      if (!check_266(v["definition"], '', null)) {
+      if (!check_269(v["definition"], '', null)) {
         if (e === null) return false
-        check_266(v["definition"], p + "/definition", e)
+        check_269(v["definition"], p + "/definition", e)
         ok = false
       }
     }
@@ -6769,14 +6809,9 @@ function check_265(v: unknown, p: string, e: SchemaError[] | null): boolean {
 
 function ref__defs_steplessMapping_imagePosition(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
-  if (!check_133(v, '', null)) {
+  if (!check_136(v, '', null)) {
     if (e === null) return false
-    check_133(v, p, e)
-    ok = false
-  }
-  if (!check_213(v, '', null)) {
-    if (e === null) return false
-    check_213(v, p, e)
+    check_136(v, p, e)
     ok = false
   }
   if (!check_216(v, '', null)) {
@@ -6784,15 +6819,20 @@ function ref__defs_steplessMapping_imagePosition(v: unknown, p: string, e: Schem
     check_216(v, p, e)
     ok = false
   }
-  if (!check_265(v, '', null)) {
+  if (!check_219(v, '', null)) {
     if (e === null) return false
-    check_265(v, p, e)
+    check_219(v, p, e)
+    ok = false
+  }
+  if (!check_268(v, '', null)) {
+    if (e === null) return false
+    check_268(v, p, e)
     ok = false
   }
   return ok
 }
 
-function check_264(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_267(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_steplessMapping_imagePosition(v, '', null)) {
     if (e === null) return false
@@ -6802,7 +6842,7 @@ function check_264(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_275(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_278(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_imageSize(v, '', null)) {
     if (e === null) return false
@@ -6812,27 +6852,27 @@ function check_275(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_274(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_277(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "vp")) {
-      if (!check_275(v["vp"], '', null)) {
+      if (!check_278(v["vp"], '', null)) {
         if (e === null) return false
-        check_275(v["vp"], p + "/vp", e)
+        check_278(v["vp"], p + "/vp", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "minVPValue")) {
-      if (!check_275(v["minVPValue"], '', null)) {
+      if (!check_278(v["minVPValue"], '', null)) {
         if (e === null) return false
-        check_275(v["minVPValue"], p + "/minVPValue", e)
+        check_278(v["minVPValue"], p + "/minVPValue", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "maxVPValue")) {
-      if (!check_275(v["maxVPValue"], '', null)) {
+      if (!check_278(v["maxVPValue"], '', null)) {
         if (e === null) return false
-        check_275(v["maxVPValue"], p + "/maxVPValue", e)
+        check_278(v["maxVPValue"], p + "/maxVPValue", e)
         ok = false
       }
     }
@@ -6840,13 +6880,13 @@ function check_274(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_273(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_276(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (Array.isArray(v)) {
     for (let i = 0; i < v.length; i++) {
-      if (!check_274(v[i], '', null)) {
+      if (!check_277(v[i], '', null)) {
         if (e === null) return false
-        check_274(v[i], p + '/' + i, e)
+        check_277(v[i], p + '/' + i, e)
         ok = false
       }
     }
@@ -6854,13 +6894,13 @@ function check_273(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_272(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_275(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "map")) {
-      if (!check_273(v["map"], '', null)) {
+      if (!check_276(v["map"], '', null)) {
         if (e === null) return false
-        check_273(v["map"], p + "/map", e)
+        check_276(v["map"], p + "/map", e)
         ok = false
       }
     }
@@ -6868,13 +6908,13 @@ function check_272(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_271(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_274(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "definition")) {
-      if (!check_272(v["definition"], '', null)) {
+      if (!check_275(v["definition"], '', null)) {
         if (e === null) return false
-        check_272(v["definition"], p + "/definition", e)
+        check_275(v["definition"], p + "/definition", e)
         ok = false
       }
     }
@@ -6884,14 +6924,9 @@ function check_271(v: unknown, p: string, e: SchemaError[] | null): boolean {
 
 function ref__defs_steplessMapping_imageSize(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
-  if (!check_133(v, '', null)) {
+  if (!check_136(v, '', null)) {
     if (e === null) return false
-    check_133(v, p, e)
-    ok = false
-  }
-  if (!check_213(v, '', null)) {
-    if (e === null) return false
-    check_213(v, p, e)
+    check_136(v, p, e)
     ok = false
   }
   if (!check_216(v, '', null)) {
@@ -6899,15 +6934,20 @@ function ref__defs_steplessMapping_imageSize(v: unknown, p: string, e: SchemaErr
     check_216(v, p, e)
     ok = false
   }
-  if (!check_271(v, '', null)) {
+  if (!check_219(v, '', null)) {
     if (e === null) return false
-    check_271(v, p, e)
+    check_219(v, p, e)
+    ok = false
+  }
+  if (!check_274(v, '', null)) {
+    if (e === null) return false
+    check_274(v, p, e)
     ok = false
   }
   return ok
 }
 
-function check_270(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_273(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_steplessMapping_imageSize(v, '', null)) {
     if (e === null) return false
@@ -6917,7 +6957,7 @@ function check_270(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_131(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_134(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(isObject(v))) {
     if (e === null) return false
@@ -6926,747 +6966,585 @@ function check_131(v: unknown, p: string, e: SchemaError[] | null): boolean {
   }
   if (isObject(v)) {
     if (Object.hasOwn(v, "NODE_SHAPE")) {
-      if (!check_132(v["NODE_SHAPE"], '', null)) {
+      if (!check_135(v["NODE_SHAPE"], '', null)) {
         if (e === null) return false
-        check_132(v["NODE_SHAPE"], p + "/NODE_SHAPE", e)
+        check_135(v["NODE_SHAPE"], p + "/NODE_SHAPE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_BACKGROUND_COLOR")) {
-      if (!check_164(v["NODE_BACKGROUND_COLOR"], '', null)) {
+      if (!check_167(v["NODE_BACKGROUND_COLOR"], '', null)) {
         if (e === null) return false
-        check_164(v["NODE_BACKGROUND_COLOR"], p + "/NODE_BACKGROUND_COLOR", e)
+        check_167(v["NODE_BACKGROUND_COLOR"], p + "/NODE_BACKGROUND_COLOR", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_BORDER_COLOR")) {
-      if (!check_164(v["NODE_BORDER_COLOR"], '', null)) {
+      if (!check_167(v["NODE_BORDER_COLOR"], '', null)) {
         if (e === null) return false
-        check_164(v["NODE_BORDER_COLOR"], p + "/NODE_BORDER_COLOR", e)
+        check_167(v["NODE_BORDER_COLOR"], p + "/NODE_BORDER_COLOR", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_LABEL_COLOR")) {
-      if (!check_164(v["NODE_LABEL_COLOR"], '', null)) {
+      if (!check_167(v["NODE_LABEL_COLOR"], '', null)) {
         if (e === null) return false
-        check_164(v["NODE_LABEL_COLOR"], p + "/NODE_LABEL_COLOR", e)
+        check_167(v["NODE_LABEL_COLOR"], p + "/NODE_LABEL_COLOR", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_LABEL_BACKGROUND_COLOR")) {
-      if (!check_164(v["NODE_LABEL_BACKGROUND_COLOR"], '', null)) {
+      if (!check_167(v["NODE_LABEL_BACKGROUND_COLOR"], '', null)) {
         if (e === null) return false
-        check_164(v["NODE_LABEL_BACKGROUND_COLOR"], p + "/NODE_LABEL_BACKGROUND_COLOR", e)
+        check_167(v["NODE_LABEL_BACKGROUND_COLOR"], p + "/NODE_LABEL_BACKGROUND_COLOR", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_WIDTH")) {
-      if (!check_170(v["NODE_WIDTH"], '', null)) {
+      if (!check_173(v["NODE_WIDTH"], '', null)) {
         if (e === null) return false
-        check_170(v["NODE_WIDTH"], p + "/NODE_WIDTH", e)
+        check_173(v["NODE_WIDTH"], p + "/NODE_WIDTH", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_HEIGHT")) {
-      if (!check_170(v["NODE_HEIGHT"], '', null)) {
+      if (!check_173(v["NODE_HEIGHT"], '', null)) {
         if (e === null) return false
-        check_170(v["NODE_HEIGHT"], p + "/NODE_HEIGHT", e)
+        check_173(v["NODE_HEIGHT"], p + "/NODE_HEIGHT", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_BACKGROUND_OPACITY")) {
-      if (!check_176(v["NODE_BACKGROUND_OPACITY"], '', null)) {
+      if (!check_179(v["NODE_BACKGROUND_OPACITY"], '', null)) {
         if (e === null) return false
-        check_176(v["NODE_BACKGROUND_OPACITY"], p + "/NODE_BACKGROUND_OPACITY", e)
+        check_179(v["NODE_BACKGROUND_OPACITY"], p + "/NODE_BACKGROUND_OPACITY", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_BORDER_OPACITY")) {
-      if (!check_176(v["NODE_BORDER_OPACITY"], '', null)) {
+      if (!check_179(v["NODE_BORDER_OPACITY"], '', null)) {
         if (e === null) return false
-        check_176(v["NODE_BORDER_OPACITY"], p + "/NODE_BORDER_OPACITY", e)
+        check_179(v["NODE_BORDER_OPACITY"], p + "/NODE_BORDER_OPACITY", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_LABEL_OPACITY")) {
-      if (!check_176(v["NODE_LABEL_OPACITY"], '', null)) {
+      if (!check_179(v["NODE_LABEL_OPACITY"], '', null)) {
         if (e === null) return false
-        check_176(v["NODE_LABEL_OPACITY"], p + "/NODE_LABEL_OPACITY", e)
+        check_179(v["NODE_LABEL_OPACITY"], p + "/NODE_LABEL_OPACITY", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_VISIBILITY")) {
-      if (!check_182(v["NODE_VISIBILITY"], '', null)) {
+      if (!check_185(v["NODE_VISIBILITY"], '', null)) {
         if (e === null) return false
-        check_182(v["NODE_VISIBILITY"], p + "/NODE_VISIBILITY", e)
+        check_185(v["NODE_VISIBILITY"], p + "/NODE_VISIBILITY", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_BORDER_STYLE")) {
-      if (!check_188(v["NODE_BORDER_STYLE"], '', null)) {
+      if (!check_191(v["NODE_BORDER_STYLE"], '', null)) {
         if (e === null) return false
-        check_188(v["NODE_BORDER_STYLE"], p + "/NODE_BORDER_STYLE", e)
+        check_191(v["NODE_BORDER_STYLE"], p + "/NODE_BORDER_STYLE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_BORDER_WIDTH")) {
-      if (!check_194(v["NODE_BORDER_WIDTH"], '', null)) {
+      if (!check_197(v["NODE_BORDER_WIDTH"], '', null)) {
         if (e === null) return false
-        check_194(v["NODE_BORDER_WIDTH"], p + "/NODE_BORDER_WIDTH", e)
+        check_197(v["NODE_BORDER_WIDTH"], p + "/NODE_BORDER_WIDTH", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_LABEL")) {
-      if (!check_200(v["NODE_LABEL"], '', null)) {
+      if (!check_203(v["NODE_LABEL"], '', null)) {
         if (e === null) return false
-        check_200(v["NODE_LABEL"], p + "/NODE_LABEL", e)
+        check_203(v["NODE_LABEL"], p + "/NODE_LABEL", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_LABEL_FONT_SIZE")) {
-      if (!check_206(v["NODE_LABEL_FONT_SIZE"], '', null)) {
+      if (!check_209(v["NODE_LABEL_FONT_SIZE"], '', null)) {
         if (e === null) return false
-        check_206(v["NODE_LABEL_FONT_SIZE"], p + "/NODE_LABEL_FONT_SIZE", e)
+        check_209(v["NODE_LABEL_FONT_SIZE"], p + "/NODE_LABEL_FONT_SIZE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_LABEL_FONT_FACE")) {
-      if (!check_212(v["NODE_LABEL_FONT_FACE"], '', null)) {
+      if (!check_215(v["NODE_LABEL_FONT_FACE"], '', null)) {
         if (e === null) return false
-        check_212(v["NODE_LABEL_FONT_FACE"], p + "/NODE_LABEL_FONT_FACE", e)
+        check_215(v["NODE_LABEL_FONT_FACE"], p + "/NODE_LABEL_FONT_FACE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_LABEL_POSITION")) {
-      if (!check_222(v["NODE_LABEL_POSITION"], '', null)) {
+      if (!check_225(v["NODE_LABEL_POSITION"], '', null)) {
         if (e === null) return false
-        check_222(v["NODE_LABEL_POSITION"], p + "/NODE_LABEL_POSITION", e)
+        check_225(v["NODE_LABEL_POSITION"], p + "/NODE_LABEL_POSITION", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_LABEL_ROTATION")) {
-      if (!check_228(v["NODE_LABEL_ROTATION"], '', null)) {
+      if (!check_231(v["NODE_LABEL_ROTATION"], '', null)) {
         if (e === null) return false
-        check_228(v["NODE_LABEL_ROTATION"], p + "/NODE_LABEL_ROTATION", e)
+        check_231(v["NODE_LABEL_ROTATION"], p + "/NODE_LABEL_ROTATION", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_LABEL_MAX_WIDTH")) {
-      if (!check_170(v["NODE_LABEL_MAX_WIDTH"], '', null)) {
+      if (!check_173(v["NODE_LABEL_MAX_WIDTH"], '', null)) {
         if (e === null) return false
-        check_170(v["NODE_LABEL_MAX_WIDTH"], p + "/NODE_LABEL_MAX_WIDTH", e)
+        check_173(v["NODE_LABEL_MAX_WIDTH"], p + "/NODE_LABEL_MAX_WIDTH", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_Z_LOCATION")) {
-      if (!check_228(v["NODE_Z_LOCATION"], '', null)) {
+      if (!check_231(v["NODE_Z_LOCATION"], '', null)) {
         if (e === null) return false
-        check_228(v["NODE_Z_LOCATION"], p + "/NODE_Z_LOCATION", e)
+        check_231(v["NODE_Z_LOCATION"], p + "/NODE_Z_LOCATION", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_SELECTED_PAINT")) {
-      if (!check_164(v["NODE_SELECTED_PAINT"], '', null)) {
+      if (!check_167(v["NODE_SELECTED_PAINT"], '', null)) {
         if (e === null) return false
-        check_164(v["NODE_SELECTED_PAINT"], p + "/NODE_SELECTED_PAINT", e)
+        check_167(v["NODE_SELECTED_PAINT"], p + "/NODE_SELECTED_PAINT", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_1")) {
-      if (!check_234(v["NODE_CUSTOMGRAPHICS_1"], '', null)) {
+      if (!check_237(v["NODE_CUSTOMGRAPHICS_1"], '', null)) {
         if (e === null) return false
-        check_234(v["NODE_CUSTOMGRAPHICS_1"], p + "/NODE_CUSTOMGRAPHICS_1", e)
+        check_237(v["NODE_CUSTOMGRAPHICS_1"], p + "/NODE_CUSTOMGRAPHICS_1", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_2")) {
-      if (!check_234(v["NODE_CUSTOMGRAPHICS_2"], '', null)) {
+      if (!check_237(v["NODE_CUSTOMGRAPHICS_2"], '', null)) {
         if (e === null) return false
-        check_234(v["NODE_CUSTOMGRAPHICS_2"], p + "/NODE_CUSTOMGRAPHICS_2", e)
+        check_237(v["NODE_CUSTOMGRAPHICS_2"], p + "/NODE_CUSTOMGRAPHICS_2", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_3")) {
-      if (!check_234(v["NODE_CUSTOMGRAPHICS_3"], '', null)) {
+      if (!check_237(v["NODE_CUSTOMGRAPHICS_3"], '', null)) {
         if (e === null) return false
-        check_234(v["NODE_CUSTOMGRAPHICS_3"], p + "/NODE_CUSTOMGRAPHICS_3", e)
+        check_237(v["NODE_CUSTOMGRAPHICS_3"], p + "/NODE_CUSTOMGRAPHICS_3", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_4")) {
-      if (!check_234(v["NODE_CUSTOMGRAPHICS_4"], '', null)) {
+      if (!check_237(v["NODE_CUSTOMGRAPHICS_4"], '', null)) {
         if (e === null) return false
-        check_234(v["NODE_CUSTOMGRAPHICS_4"], p + "/NODE_CUSTOMGRAPHICS_4", e)
+        check_237(v["NODE_CUSTOMGRAPHICS_4"], p + "/NODE_CUSTOMGRAPHICS_4", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_5")) {
-      if (!check_234(v["NODE_CUSTOMGRAPHICS_5"], '', null)) {
+      if (!check_237(v["NODE_CUSTOMGRAPHICS_5"], '', null)) {
         if (e === null) return false
-        check_234(v["NODE_CUSTOMGRAPHICS_5"], p + "/NODE_CUSTOMGRAPHICS_5", e)
+        check_237(v["NODE_CUSTOMGRAPHICS_5"], p + "/NODE_CUSTOMGRAPHICS_5", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_6")) {
-      if (!check_234(v["NODE_CUSTOMGRAPHICS_6"], '', null)) {
+      if (!check_237(v["NODE_CUSTOMGRAPHICS_6"], '', null)) {
         if (e === null) return false
-        check_234(v["NODE_CUSTOMGRAPHICS_6"], p + "/NODE_CUSTOMGRAPHICS_6", e)
+        check_237(v["NODE_CUSTOMGRAPHICS_6"], p + "/NODE_CUSTOMGRAPHICS_6", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_7")) {
-      if (!check_234(v["NODE_CUSTOMGRAPHICS_7"], '', null)) {
+      if (!check_237(v["NODE_CUSTOMGRAPHICS_7"], '', null)) {
         if (e === null) return false
-        check_234(v["NODE_CUSTOMGRAPHICS_7"], p + "/NODE_CUSTOMGRAPHICS_7", e)
+        check_237(v["NODE_CUSTOMGRAPHICS_7"], p + "/NODE_CUSTOMGRAPHICS_7", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_8")) {
-      if (!check_234(v["NODE_CUSTOMGRAPHICS_8"], '', null)) {
+      if (!check_237(v["NODE_CUSTOMGRAPHICS_8"], '', null)) {
         if (e === null) return false
-        check_234(v["NODE_CUSTOMGRAPHICS_8"], p + "/NODE_CUSTOMGRAPHICS_8", e)
+        check_237(v["NODE_CUSTOMGRAPHICS_8"], p + "/NODE_CUSTOMGRAPHICS_8", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_9")) {
-      if (!check_234(v["NODE_CUSTOMGRAPHICS_9"], '', null)) {
+      if (!check_237(v["NODE_CUSTOMGRAPHICS_9"], '', null)) {
         if (e === null) return false
-        check_234(v["NODE_CUSTOMGRAPHICS_9"], p + "/NODE_CUSTOMGRAPHICS_9", e)
+        check_237(v["NODE_CUSTOMGRAPHICS_9"], p + "/NODE_CUSTOMGRAPHICS_9", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_POSITION_1")) {
-      if (!check_240(v["NODE_CUSTOMGRAPHICS_POSITION_1"], '', null)) {
+      if (!check_243(v["NODE_CUSTOMGRAPHICS_POSITION_1"], '', null)) {
         if (e === null) return false
-        check_240(v["NODE_CUSTOMGRAPHICS_POSITION_1"], p + "/NODE_CUSTOMGRAPHICS_POSITION_1", e)
+        check_243(v["NODE_CUSTOMGRAPHICS_POSITION_1"], p + "/NODE_CUSTOMGRAPHICS_POSITION_1", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_POSITION_2")) {
-      if (!check_240(v["NODE_CUSTOMGRAPHICS_POSITION_2"], '', null)) {
+      if (!check_243(v["NODE_CUSTOMGRAPHICS_POSITION_2"], '', null)) {
         if (e === null) return false
-        check_240(v["NODE_CUSTOMGRAPHICS_POSITION_2"], p + "/NODE_CUSTOMGRAPHICS_POSITION_2", e)
+        check_243(v["NODE_CUSTOMGRAPHICS_POSITION_2"], p + "/NODE_CUSTOMGRAPHICS_POSITION_2", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_POSITION_3")) {
-      if (!check_240(v["NODE_CUSTOMGRAPHICS_POSITION_3"], '', null)) {
+      if (!check_243(v["NODE_CUSTOMGRAPHICS_POSITION_3"], '', null)) {
         if (e === null) return false
-        check_240(v["NODE_CUSTOMGRAPHICS_POSITION_3"], p + "/NODE_CUSTOMGRAPHICS_POSITION_3", e)
+        check_243(v["NODE_CUSTOMGRAPHICS_POSITION_3"], p + "/NODE_CUSTOMGRAPHICS_POSITION_3", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_POSITION_4")) {
-      if (!check_240(v["NODE_CUSTOMGRAPHICS_POSITION_4"], '', null)) {
+      if (!check_243(v["NODE_CUSTOMGRAPHICS_POSITION_4"], '', null)) {
         if (e === null) return false
-        check_240(v["NODE_CUSTOMGRAPHICS_POSITION_4"], p + "/NODE_CUSTOMGRAPHICS_POSITION_4", e)
+        check_243(v["NODE_CUSTOMGRAPHICS_POSITION_4"], p + "/NODE_CUSTOMGRAPHICS_POSITION_4", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_POSITION_5")) {
-      if (!check_240(v["NODE_CUSTOMGRAPHICS_POSITION_5"], '', null)) {
+      if (!check_243(v["NODE_CUSTOMGRAPHICS_POSITION_5"], '', null)) {
         if (e === null) return false
-        check_240(v["NODE_CUSTOMGRAPHICS_POSITION_5"], p + "/NODE_CUSTOMGRAPHICS_POSITION_5", e)
+        check_243(v["NODE_CUSTOMGRAPHICS_POSITION_5"], p + "/NODE_CUSTOMGRAPHICS_POSITION_5", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_POSITION_6")) {
-      if (!check_240(v["NODE_CUSTOMGRAPHICS_POSITION_6"], '', null)) {
+      if (!check_243(v["NODE_CUSTOMGRAPHICS_POSITION_6"], '', null)) {
         if (e === null) return false
-        check_240(v["NODE_CUSTOMGRAPHICS_POSITION_6"], p + "/NODE_CUSTOMGRAPHICS_POSITION_6", e)
+        check_243(v["NODE_CUSTOMGRAPHICS_POSITION_6"], p + "/NODE_CUSTOMGRAPHICS_POSITION_6", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_POSITION_7")) {
-      if (!check_240(v["NODE_CUSTOMGRAPHICS_POSITION_7"], '', null)) {
+      if (!check_243(v["NODE_CUSTOMGRAPHICS_POSITION_7"], '', null)) {
         if (e === null) return false
-        check_240(v["NODE_CUSTOMGRAPHICS_POSITION_7"], p + "/NODE_CUSTOMGRAPHICS_POSITION_7", e)
+        check_243(v["NODE_CUSTOMGRAPHICS_POSITION_7"], p + "/NODE_CUSTOMGRAPHICS_POSITION_7", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_POSITION_8")) {
-      if (!check_240(v["NODE_CUSTOMGRAPHICS_POSITION_8"], '', null)) {
+      if (!check_243(v["NODE_CUSTOMGRAPHICS_POSITION_8"], '', null)) {
         if (e === null) return false
-        check_240(v["NODE_CUSTOMGRAPHICS_POSITION_8"], p + "/NODE_CUSTOMGRAPHICS_POSITION_8", e)
+        check_243(v["NODE_CUSTOMGRAPHICS_POSITION_8"], p + "/NODE_CUSTOMGRAPHICS_POSITION_8", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_POSITION_9")) {
-      if (!check_240(v["NODE_CUSTOMGRAPHICS_POSITION_9"], '', null)) {
+      if (!check_243(v["NODE_CUSTOMGRAPHICS_POSITION_9"], '', null)) {
         if (e === null) return false
-        check_240(v["NODE_CUSTOMGRAPHICS_POSITION_9"], p + "/NODE_CUSTOMGRAPHICS_POSITION_9", e)
+        check_243(v["NODE_CUSTOMGRAPHICS_POSITION_9"], p + "/NODE_CUSTOMGRAPHICS_POSITION_9", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_SIZE_1")) {
-      if (!check_194(v["NODE_CUSTOMGRAPHICS_SIZE_1"], '', null)) {
+      if (!check_197(v["NODE_CUSTOMGRAPHICS_SIZE_1"], '', null)) {
         if (e === null) return false
-        check_194(v["NODE_CUSTOMGRAPHICS_SIZE_1"], p + "/NODE_CUSTOMGRAPHICS_SIZE_1", e)
+        check_197(v["NODE_CUSTOMGRAPHICS_SIZE_1"], p + "/NODE_CUSTOMGRAPHICS_SIZE_1", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_SIZE_2")) {
-      if (!check_194(v["NODE_CUSTOMGRAPHICS_SIZE_2"], '', null)) {
+      if (!check_197(v["NODE_CUSTOMGRAPHICS_SIZE_2"], '', null)) {
         if (e === null) return false
-        check_194(v["NODE_CUSTOMGRAPHICS_SIZE_2"], p + "/NODE_CUSTOMGRAPHICS_SIZE_2", e)
+        check_197(v["NODE_CUSTOMGRAPHICS_SIZE_2"], p + "/NODE_CUSTOMGRAPHICS_SIZE_2", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_SIZE_3")) {
-      if (!check_194(v["NODE_CUSTOMGRAPHICS_SIZE_3"], '', null)) {
+      if (!check_197(v["NODE_CUSTOMGRAPHICS_SIZE_3"], '', null)) {
         if (e === null) return false
-        check_194(v["NODE_CUSTOMGRAPHICS_SIZE_3"], p + "/NODE_CUSTOMGRAPHICS_SIZE_3", e)
+        check_197(v["NODE_CUSTOMGRAPHICS_SIZE_3"], p + "/NODE_CUSTOMGRAPHICS_SIZE_3", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_SIZE_4")) {
-      if (!check_194(v["NODE_CUSTOMGRAPHICS_SIZE_4"], '', null)) {
+      if (!check_197(v["NODE_CUSTOMGRAPHICS_SIZE_4"], '', null)) {
         if (e === null) return false
-        check_194(v["NODE_CUSTOMGRAPHICS_SIZE_4"], p + "/NODE_CUSTOMGRAPHICS_SIZE_4", e)
+        check_197(v["NODE_CUSTOMGRAPHICS_SIZE_4"], p + "/NODE_CUSTOMGRAPHICS_SIZE_4", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_SIZE_5")) {
-      if (!check_194(v["NODE_CUSTOMGRAPHICS_SIZE_5"], '', null)) {
+      if (!check_197(v["NODE_CUSTOMGRAPHICS_SIZE_5"], '', null)) {
         if (e === null) return false
-        check_194(v["NODE_CUSTOMGRAPHICS_SIZE_5"], p + "/NODE_CUSTOMGRAPHICS_SIZE_5", e)
+        check_197(v["NODE_CUSTOMGRAPHICS_SIZE_5"], p + "/NODE_CUSTOMGRAPHICS_SIZE_5", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_SIZE_6")) {
-      if (!check_194(v["NODE_CUSTOMGRAPHICS_SIZE_6"], '', null)) {
+      if (!check_197(v["NODE_CUSTOMGRAPHICS_SIZE_6"], '', null)) {
         if (e === null) return false
-        check_194(v["NODE_CUSTOMGRAPHICS_SIZE_6"], p + "/NODE_CUSTOMGRAPHICS_SIZE_6", e)
+        check_197(v["NODE_CUSTOMGRAPHICS_SIZE_6"], p + "/NODE_CUSTOMGRAPHICS_SIZE_6", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_SIZE_7")) {
-      if (!check_194(v["NODE_CUSTOMGRAPHICS_SIZE_7"], '', null)) {
+      if (!check_197(v["NODE_CUSTOMGRAPHICS_SIZE_7"], '', null)) {
         if (e === null) return false
-        check_194(v["NODE_CUSTOMGRAPHICS_SIZE_7"], p + "/NODE_CUSTOMGRAPHICS_SIZE_7", e)
+        check_197(v["NODE_CUSTOMGRAPHICS_SIZE_7"], p + "/NODE_CUSTOMGRAPHICS_SIZE_7", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_SIZE_8")) {
-      if (!check_194(v["NODE_CUSTOMGRAPHICS_SIZE_8"], '', null)) {
+      if (!check_197(v["NODE_CUSTOMGRAPHICS_SIZE_8"], '', null)) {
         if (e === null) return false
-        check_194(v["NODE_CUSTOMGRAPHICS_SIZE_8"], p + "/NODE_CUSTOMGRAPHICS_SIZE_8", e)
+        check_197(v["NODE_CUSTOMGRAPHICS_SIZE_8"], p + "/NODE_CUSTOMGRAPHICS_SIZE_8", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_CUSTOMGRAPHICS_SIZE_9")) {
-      if (!check_194(v["NODE_CUSTOMGRAPHICS_SIZE_9"], '', null)) {
+      if (!check_197(v["NODE_CUSTOMGRAPHICS_SIZE_9"], '', null)) {
         if (e === null) return false
-        check_194(v["NODE_CUSTOMGRAPHICS_SIZE_9"], p + "/NODE_CUSTOMGRAPHICS_SIZE_9", e)
+        check_197(v["NODE_CUSTOMGRAPHICS_SIZE_9"], p + "/NODE_CUSTOMGRAPHICS_SIZE_9", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "COMPOUND_NODE_PADDING")) {
-      if (!check_194(v["COMPOUND_NODE_PADDING"], '', null)) {
+      if (!check_197(v["COMPOUND_NODE_PADDING"], '', null)) {
         if (e === null) return false
-        check_194(v["COMPOUND_NODE_PADDING"], p + "/COMPOUND_NODE_PADDING", e)
+        check_197(v["COMPOUND_NODE_PADDING"], p + "/COMPOUND_NODE_PADDING", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "COMPOUND_NODE_SHAPE")) {
-      if (!check_246(v["COMPOUND_NODE_SHAPE"], '', null)) {
+      if (!check_249(v["COMPOUND_NODE_SHAPE"], '', null)) {
         if (e === null) return false
-        check_246(v["COMPOUND_NODE_SHAPE"], p + "/COMPOUND_NODE_SHAPE", e)
+        check_249(v["COMPOUND_NODE_SHAPE"], p + "/COMPOUND_NODE_SHAPE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_LABEL_BACKGROUND_OPACITY")) {
-      if (!check_176(v["NODE_LABEL_BACKGROUND_OPACITY"], '', null)) {
+      if (!check_179(v["NODE_LABEL_BACKGROUND_OPACITY"], '', null)) {
         if (e === null) return false
-        check_176(v["NODE_LABEL_BACKGROUND_OPACITY"], p + "/NODE_LABEL_BACKGROUND_OPACITY", e)
+        check_179(v["NODE_LABEL_BACKGROUND_OPACITY"], p + "/NODE_LABEL_BACKGROUND_OPACITY", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_LABEL_BACKGROUND_SHAPE")) {
-      if (!check_252(v["NODE_LABEL_BACKGROUND_SHAPE"], '', null)) {
+      if (!check_255(v["NODE_LABEL_BACKGROUND_SHAPE"], '', null)) {
         if (e === null) return false
-        check_252(v["NODE_LABEL_BACKGROUND_SHAPE"], p + "/NODE_LABEL_BACKGROUND_SHAPE", e)
+        check_255(v["NODE_LABEL_BACKGROUND_SHAPE"], p + "/NODE_LABEL_BACKGROUND_SHAPE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_SELECTED")) {
-      if (!check_258(v["NODE_SELECTED"], '', null)) {
+      if (!check_261(v["NODE_SELECTED"], '', null)) {
         if (e === null) return false
-        check_258(v["NODE_SELECTED"], p + "/NODE_SELECTED", e)
+        check_261(v["NODE_SELECTED"], p + "/NODE_SELECTED", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_X_LOCATION")) {
-      if (!check_228(v["NODE_X_LOCATION"], '', null)) {
+      if (!check_231(v["NODE_X_LOCATION"], '', null)) {
         if (e === null) return false
-        check_228(v["NODE_X_LOCATION"], p + "/NODE_X_LOCATION", e)
+        check_231(v["NODE_X_LOCATION"], p + "/NODE_X_LOCATION", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_Y_LOCATION")) {
-      if (!check_228(v["NODE_Y_LOCATION"], '', null)) {
+      if (!check_231(v["NODE_Y_LOCATION"], '', null)) {
         if (e === null) return false
-        check_228(v["NODE_Y_LOCATION"], p + "/NODE_Y_LOCATION", e)
+        check_231(v["NODE_Y_LOCATION"], p + "/NODE_Y_LOCATION", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_1")) {
-      if (!check_200(v["NODE_IMAGE_1"], '', null)) {
+      if (!check_203(v["NODE_IMAGE_1"], '', null)) {
         if (e === null) return false
-        check_200(v["NODE_IMAGE_1"], p + "/NODE_IMAGE_1", e)
+        check_203(v["NODE_IMAGE_1"], p + "/NODE_IMAGE_1", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_2")) {
-      if (!check_200(v["NODE_IMAGE_2"], '', null)) {
+      if (!check_203(v["NODE_IMAGE_2"], '', null)) {
         if (e === null) return false
-        check_200(v["NODE_IMAGE_2"], p + "/NODE_IMAGE_2", e)
+        check_203(v["NODE_IMAGE_2"], p + "/NODE_IMAGE_2", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_3")) {
-      if (!check_200(v["NODE_IMAGE_3"], '', null)) {
+      if (!check_203(v["NODE_IMAGE_3"], '', null)) {
         if (e === null) return false
-        check_200(v["NODE_IMAGE_3"], p + "/NODE_IMAGE_3", e)
+        check_203(v["NODE_IMAGE_3"], p + "/NODE_IMAGE_3", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_4")) {
-      if (!check_200(v["NODE_IMAGE_4"], '', null)) {
+      if (!check_203(v["NODE_IMAGE_4"], '', null)) {
         if (e === null) return false
-        check_200(v["NODE_IMAGE_4"], p + "/NODE_IMAGE_4", e)
+        check_203(v["NODE_IMAGE_4"], p + "/NODE_IMAGE_4", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_5")) {
-      if (!check_200(v["NODE_IMAGE_5"], '', null)) {
+      if (!check_203(v["NODE_IMAGE_5"], '', null)) {
         if (e === null) return false
-        check_200(v["NODE_IMAGE_5"], p + "/NODE_IMAGE_5", e)
+        check_203(v["NODE_IMAGE_5"], p + "/NODE_IMAGE_5", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_6")) {
-      if (!check_200(v["NODE_IMAGE_6"], '', null)) {
+      if (!check_203(v["NODE_IMAGE_6"], '', null)) {
         if (e === null) return false
-        check_200(v["NODE_IMAGE_6"], p + "/NODE_IMAGE_6", e)
+        check_203(v["NODE_IMAGE_6"], p + "/NODE_IMAGE_6", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_7")) {
-      if (!check_200(v["NODE_IMAGE_7"], '', null)) {
+      if (!check_203(v["NODE_IMAGE_7"], '', null)) {
         if (e === null) return false
-        check_200(v["NODE_IMAGE_7"], p + "/NODE_IMAGE_7", e)
+        check_203(v["NODE_IMAGE_7"], p + "/NODE_IMAGE_7", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_8")) {
-      if (!check_200(v["NODE_IMAGE_8"], '', null)) {
+      if (!check_203(v["NODE_IMAGE_8"], '', null)) {
         if (e === null) return false
-        check_200(v["NODE_IMAGE_8"], p + "/NODE_IMAGE_8", e)
+        check_203(v["NODE_IMAGE_8"], p + "/NODE_IMAGE_8", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_9")) {
-      if (!check_200(v["NODE_IMAGE_9"], '', null)) {
+      if (!check_203(v["NODE_IMAGE_9"], '', null)) {
         if (e === null) return false
-        check_200(v["NODE_IMAGE_9"], p + "/NODE_IMAGE_9", e)
+        check_203(v["NODE_IMAGE_9"], p + "/NODE_IMAGE_9", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_1_POSITION")) {
-      if (!check_264(v["NODE_IMAGE_1_POSITION"], '', null)) {
+      if (!check_267(v["NODE_IMAGE_1_POSITION"], '', null)) {
         if (e === null) return false
-        check_264(v["NODE_IMAGE_1_POSITION"], p + "/NODE_IMAGE_1_POSITION", e)
+        check_267(v["NODE_IMAGE_1_POSITION"], p + "/NODE_IMAGE_1_POSITION", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_2_POSITION")) {
-      if (!check_264(v["NODE_IMAGE_2_POSITION"], '', null)) {
+      if (!check_267(v["NODE_IMAGE_2_POSITION"], '', null)) {
         if (e === null) return false
-        check_264(v["NODE_IMAGE_2_POSITION"], p + "/NODE_IMAGE_2_POSITION", e)
+        check_267(v["NODE_IMAGE_2_POSITION"], p + "/NODE_IMAGE_2_POSITION", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_3_POSITION")) {
-      if (!check_264(v["NODE_IMAGE_3_POSITION"], '', null)) {
+      if (!check_267(v["NODE_IMAGE_3_POSITION"], '', null)) {
         if (e === null) return false
-        check_264(v["NODE_IMAGE_3_POSITION"], p + "/NODE_IMAGE_3_POSITION", e)
+        check_267(v["NODE_IMAGE_3_POSITION"], p + "/NODE_IMAGE_3_POSITION", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_4_POSITION")) {
-      if (!check_264(v["NODE_IMAGE_4_POSITION"], '', null)) {
+      if (!check_267(v["NODE_IMAGE_4_POSITION"], '', null)) {
         if (e === null) return false
-        check_264(v["NODE_IMAGE_4_POSITION"], p + "/NODE_IMAGE_4_POSITION", e)
+        check_267(v["NODE_IMAGE_4_POSITION"], p + "/NODE_IMAGE_4_POSITION", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_5_POSITION")) {
-      if (!check_264(v["NODE_IMAGE_5_POSITION"], '', null)) {
+      if (!check_267(v["NODE_IMAGE_5_POSITION"], '', null)) {
         if (e === null) return false
-        check_264(v["NODE_IMAGE_5_POSITION"], p + "/NODE_IMAGE_5_POSITION", e)
+        check_267(v["NODE_IMAGE_5_POSITION"], p + "/NODE_IMAGE_5_POSITION", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_6_POSITION")) {
-      if (!check_264(v["NODE_IMAGE_6_POSITION"], '', null)) {
+      if (!check_267(v["NODE_IMAGE_6_POSITION"], '', null)) {
         if (e === null) return false
-        check_264(v["NODE_IMAGE_6_POSITION"], p + "/NODE_IMAGE_6_POSITION", e)
+        check_267(v["NODE_IMAGE_6_POSITION"], p + "/NODE_IMAGE_6_POSITION", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_7_POSITION")) {
-      if (!check_264(v["NODE_IMAGE_7_POSITION"], '', null)) {
+      if (!check_267(v["NODE_IMAGE_7_POSITION"], '', null)) {
         if (e === null) return false
-        check_264(v["NODE_IMAGE_7_POSITION"], p + "/NODE_IMAGE_7_POSITION", e)
+        check_267(v["NODE_IMAGE_7_POSITION"], p + "/NODE_IMAGE_7_POSITION", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_8_POSITION")) {
-      if (!check_264(v["NODE_IMAGE_8_POSITION"], '', null)) {
+      if (!check_267(v["NODE_IMAGE_8_POSITION"], '', null)) {
         if (e === null) return false
-        check_264(v["NODE_IMAGE_8_POSITION"], p + "/NODE_IMAGE_8_POSITION", e)
+        check_267(v["NODE_IMAGE_8_POSITION"], p + "/NODE_IMAGE_8_POSITION", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_9_POSITION")) {
-      if (!check_264(v["NODE_IMAGE_9_POSITION"], '', null)) {
+      if (!check_267(v["NODE_IMAGE_9_POSITION"], '', null)) {
         if (e === null) return false
-        check_264(v["NODE_IMAGE_9_POSITION"], p + "/NODE_IMAGE_9_POSITION", e)
+        check_267(v["NODE_IMAGE_9_POSITION"], p + "/NODE_IMAGE_9_POSITION", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_1_SIZE")) {
-      if (!check_270(v["NODE_IMAGE_1_SIZE"], '', null)) {
+      if (!check_273(v["NODE_IMAGE_1_SIZE"], '', null)) {
         if (e === null) return false
-        check_270(v["NODE_IMAGE_1_SIZE"], p + "/NODE_IMAGE_1_SIZE", e)
+        check_273(v["NODE_IMAGE_1_SIZE"], p + "/NODE_IMAGE_1_SIZE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_2_SIZE")) {
-      if (!check_270(v["NODE_IMAGE_2_SIZE"], '', null)) {
+      if (!check_273(v["NODE_IMAGE_2_SIZE"], '', null)) {
         if (e === null) return false
-        check_270(v["NODE_IMAGE_2_SIZE"], p + "/NODE_IMAGE_2_SIZE", e)
+        check_273(v["NODE_IMAGE_2_SIZE"], p + "/NODE_IMAGE_2_SIZE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_3_SIZE")) {
-      if (!check_270(v["NODE_IMAGE_3_SIZE"], '', null)) {
+      if (!check_273(v["NODE_IMAGE_3_SIZE"], '', null)) {
         if (e === null) return false
-        check_270(v["NODE_IMAGE_3_SIZE"], p + "/NODE_IMAGE_3_SIZE", e)
+        check_273(v["NODE_IMAGE_3_SIZE"], p + "/NODE_IMAGE_3_SIZE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_4_SIZE")) {
-      if (!check_270(v["NODE_IMAGE_4_SIZE"], '', null)) {
+      if (!check_273(v["NODE_IMAGE_4_SIZE"], '', null)) {
         if (e === null) return false
-        check_270(v["NODE_IMAGE_4_SIZE"], p + "/NODE_IMAGE_4_SIZE", e)
+        check_273(v["NODE_IMAGE_4_SIZE"], p + "/NODE_IMAGE_4_SIZE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_5_SIZE")) {
-      if (!check_270(v["NODE_IMAGE_5_SIZE"], '', null)) {
+      if (!check_273(v["NODE_IMAGE_5_SIZE"], '', null)) {
         if (e === null) return false
-        check_270(v["NODE_IMAGE_5_SIZE"], p + "/NODE_IMAGE_5_SIZE", e)
+        check_273(v["NODE_IMAGE_5_SIZE"], p + "/NODE_IMAGE_5_SIZE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_6_SIZE")) {
-      if (!check_270(v["NODE_IMAGE_6_SIZE"], '', null)) {
+      if (!check_273(v["NODE_IMAGE_6_SIZE"], '', null)) {
         if (e === null) return false
-        check_270(v["NODE_IMAGE_6_SIZE"], p + "/NODE_IMAGE_6_SIZE", e)
+        check_273(v["NODE_IMAGE_6_SIZE"], p + "/NODE_IMAGE_6_SIZE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_7_SIZE")) {
-      if (!check_270(v["NODE_IMAGE_7_SIZE"], '', null)) {
+      if (!check_273(v["NODE_IMAGE_7_SIZE"], '', null)) {
         if (e === null) return false
-        check_270(v["NODE_IMAGE_7_SIZE"], p + "/NODE_IMAGE_7_SIZE", e)
+        check_273(v["NODE_IMAGE_7_SIZE"], p + "/NODE_IMAGE_7_SIZE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_8_SIZE")) {
-      if (!check_270(v["NODE_IMAGE_8_SIZE"], '', null)) {
+      if (!check_273(v["NODE_IMAGE_8_SIZE"], '', null)) {
         if (e === null) return false
-        check_270(v["NODE_IMAGE_8_SIZE"], p + "/NODE_IMAGE_8_SIZE", e)
+        check_273(v["NODE_IMAGE_8_SIZE"], p + "/NODE_IMAGE_8_SIZE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NODE_IMAGE_9_SIZE")) {
-      if (!check_270(v["NODE_IMAGE_9_SIZE"], '', null)) {
+      if (!check_273(v["NODE_IMAGE_9_SIZE"], '', null)) {
         if (e === null) return false
-        check_270(v["NODE_IMAGE_9_SIZE"], p + "/NODE_IMAGE_9_SIZE", e)
+        check_273(v["NODE_IMAGE_9_SIZE"], p + "/NODE_IMAGE_9_SIZE", e)
         ok = false
       }
     }
   }
   if (isObject(v)) {
     for (const k of Object.keys(v)) {
-      if (!KEYS_16.has(k) && !check_90(v[k], '', null)) {
+      if (!KEYS_16.has(k) && !check_93(v[k], '', null)) {
         if (e === null) return false
-        check_90(v[k], p + pointer(k), e)
-        ok = false
-      }
-    }
-  }
-  return ok
-}
-
-function check_282(v: unknown, p: string, e: SchemaError[] | null): boolean {
-  let ok = true
-  if (!ref__defs_value_curveStyle(v, '', null)) {
-    if (e === null) return false
-    ref__defs_value_curveStyle(v, p, e)
-    ok = false
-  }
-  return ok
-}
-
-function check_281(v: unknown, p: string, e: SchemaError[] | null): boolean {
-  let ok = true
-  if (isObject(v)) {
-    if (Object.hasOwn(v, "vp")) {
-      if (!check_282(v["vp"], '', null)) {
-        if (e === null) return false
-        check_282(v["vp"], p + "/vp", e)
-        ok = false
-      }
-    }
-    if (Object.hasOwn(v, "minVPValue")) {
-      if (!check_282(v["minVPValue"], '', null)) {
-        if (e === null) return false
-        check_282(v["minVPValue"], p + "/minVPValue", e)
-        ok = false
-      }
-    }
-    if (Object.hasOwn(v, "maxVPValue")) {
-      if (!check_282(v["maxVPValue"], '', null)) {
-        if (e === null) return false
-        check_282(v["maxVPValue"], p + "/maxVPValue", e)
-        ok = false
-      }
-    }
-  }
-  return ok
-}
-
-function check_280(v: unknown, p: string, e: SchemaError[] | null): boolean {
-  let ok = true
-  if (Array.isArray(v)) {
-    for (let i = 0; i < v.length; i++) {
-      if (!check_281(v[i], '', null)) {
-        if (e === null) return false
-        check_281(v[i], p + '/' + i, e)
-        ok = false
-      }
-    }
-  }
-  return ok
-}
-
-function check_279(v: unknown, p: string, e: SchemaError[] | null): boolean {
-  let ok = true
-  if (isObject(v)) {
-    if (Object.hasOwn(v, "map")) {
-      if (!check_280(v["map"], '', null)) {
-        if (e === null) return false
-        check_280(v["map"], p + "/map", e)
-        ok = false
-      }
-    }
-  }
-  return ok
-}
-
-function check_278(v: unknown, p: string, e: SchemaError[] | null): boolean {
-  let ok = true
-  if (isObject(v)) {
-    if (Object.hasOwn(v, "definition")) {
-      if (!check_279(v["definition"], '', null)) {
-        if (e === null) return false
-        check_279(v["definition"], p + "/definition", e)
-        ok = false
-      }
-    }
-  }
-  return ok
-}
-
-function ref__defs_mapping_curveStyle(v: unknown, p: string, e: SchemaError[] | null): boolean {
-  let ok = true
-  if (!check_133(v, '', null)) {
-    if (e === null) return false
-    check_133(v, p, e)
-    ok = false
-  }
-  if (!check_135(v, '', null)) {
-    if (e === null) return false
-    check_135(v, p, e)
-    ok = false
-  }
-  if (!check_278(v, '', null)) {
-    if (e === null) return false
-    check_278(v, p, e)
-    ok = false
-  }
-  return ok
-}
-
-function check_277(v: unknown, p: string, e: SchemaError[] | null): boolean {
-  let ok = true
-  if (!ref__defs_mapping_curveStyle(v, '', null)) {
-    if (e === null) return false
-    ref__defs_mapping_curveStyle(v, p, e)
-    ok = false
-  }
-  return ok
-}
-
-function check_288(v: unknown, p: string, e: SchemaError[] | null): boolean {
-  let ok = true
-  if (!ref__defs_value_lineStyle(v, '', null)) {
-    if (e === null) return false
-    ref__defs_value_lineStyle(v, p, e)
-    ok = false
-  }
-  return ok
-}
-
-function check_287(v: unknown, p: string, e: SchemaError[] | null): boolean {
-  let ok = true
-  if (isObject(v)) {
-    if (Object.hasOwn(v, "vp")) {
-      if (!check_288(v["vp"], '', null)) {
-        if (e === null) return false
-        check_288(v["vp"], p + "/vp", e)
-        ok = false
-      }
-    }
-    if (Object.hasOwn(v, "minVPValue")) {
-      if (!check_288(v["minVPValue"], '', null)) {
-        if (e === null) return false
-        check_288(v["minVPValue"], p + "/minVPValue", e)
-        ok = false
-      }
-    }
-    if (Object.hasOwn(v, "maxVPValue")) {
-      if (!check_288(v["maxVPValue"], '', null)) {
-        if (e === null) return false
-        check_288(v["maxVPValue"], p + "/maxVPValue", e)
-        ok = false
-      }
-    }
-  }
-  return ok
-}
-
-function check_286(v: unknown, p: string, e: SchemaError[] | null): boolean {
-  let ok = true
-  if (Array.isArray(v)) {
-    for (let i = 0; i < v.length; i++) {
-      if (!check_287(v[i], '', null)) {
-        if (e === null) return false
-        check_287(v[i], p + '/' + i, e)
+        check_93(v[k], p + pointer(k), e)
         ok = false
       }
     }
@@ -7676,14 +7554,10 @@ function check_286(v: unknown, p: string, e: SchemaError[] | null): boolean {
 
 function check_285(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
-  if (isObject(v)) {
-    if (Object.hasOwn(v, "map")) {
-      if (!check_286(v["map"], '', null)) {
-        if (e === null) return false
-        check_286(v["map"], p + "/map", e)
-        ok = false
-      }
-    }
+  if (!ref__defs_value_curveStyle(v, '', null)) {
+    if (e === null) return false
+    ref__defs_value_curveStyle(v, p, e)
+    ok = false
   }
   return ok
 }
@@ -7691,10 +7565,176 @@ function check_285(v: unknown, p: string, e: SchemaError[] | null): boolean {
 function check_284(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
-    if (Object.hasOwn(v, "definition")) {
-      if (!check_285(v["definition"], '', null)) {
+    if (Object.hasOwn(v, "vp")) {
+      if (!check_285(v["vp"], '', null)) {
         if (e === null) return false
-        check_285(v["definition"], p + "/definition", e)
+        check_285(v["vp"], p + "/vp", e)
+        ok = false
+      }
+    }
+    if (Object.hasOwn(v, "minVPValue")) {
+      if (!check_285(v["minVPValue"], '', null)) {
+        if (e === null) return false
+        check_285(v["minVPValue"], p + "/minVPValue", e)
+        ok = false
+      }
+    }
+    if (Object.hasOwn(v, "maxVPValue")) {
+      if (!check_285(v["maxVPValue"], '', null)) {
+        if (e === null) return false
+        check_285(v["maxVPValue"], p + "/maxVPValue", e)
+        ok = false
+      }
+    }
+  }
+  return ok
+}
+
+function check_283(v: unknown, p: string, e: SchemaError[] | null): boolean {
+  let ok = true
+  if (Array.isArray(v)) {
+    for (let i = 0; i < v.length; i++) {
+      if (!check_284(v[i], '', null)) {
+        if (e === null) return false
+        check_284(v[i], p + '/' + i, e)
+        ok = false
+      }
+    }
+  }
+  return ok
+}
+
+function check_282(v: unknown, p: string, e: SchemaError[] | null): boolean {
+  let ok = true
+  if (isObject(v)) {
+    if (Object.hasOwn(v, "map")) {
+      if (!check_283(v["map"], '', null)) {
+        if (e === null) return false
+        check_283(v["map"], p + "/map", e)
+        ok = false
+      }
+    }
+  }
+  return ok
+}
+
+function check_281(v: unknown, p: string, e: SchemaError[] | null): boolean {
+  let ok = true
+  if (isObject(v)) {
+    if (Object.hasOwn(v, "definition")) {
+      if (!check_282(v["definition"], '', null)) {
+        if (e === null) return false
+        check_282(v["definition"], p + "/definition", e)
+        ok = false
+      }
+    }
+  }
+  return ok
+}
+
+function ref__defs_mapping_curveStyle(v: unknown, p: string, e: SchemaError[] | null): boolean {
+  let ok = true
+  if (!check_136(v, '', null)) {
+    if (e === null) return false
+    check_136(v, p, e)
+    ok = false
+  }
+  if (!check_138(v, '', null)) {
+    if (e === null) return false
+    check_138(v, p, e)
+    ok = false
+  }
+  if (!check_281(v, '', null)) {
+    if (e === null) return false
+    check_281(v, p, e)
+    ok = false
+  }
+  return ok
+}
+
+function check_280(v: unknown, p: string, e: SchemaError[] | null): boolean {
+  let ok = true
+  if (!ref__defs_mapping_curveStyle(v, '', null)) {
+    if (e === null) return false
+    ref__defs_mapping_curveStyle(v, p, e)
+    ok = false
+  }
+  return ok
+}
+
+function check_291(v: unknown, p: string, e: SchemaError[] | null): boolean {
+  let ok = true
+  if (!ref__defs_value_lineStyle(v, '', null)) {
+    if (e === null) return false
+    ref__defs_value_lineStyle(v, p, e)
+    ok = false
+  }
+  return ok
+}
+
+function check_290(v: unknown, p: string, e: SchemaError[] | null): boolean {
+  let ok = true
+  if (isObject(v)) {
+    if (Object.hasOwn(v, "vp")) {
+      if (!check_291(v["vp"], '', null)) {
+        if (e === null) return false
+        check_291(v["vp"], p + "/vp", e)
+        ok = false
+      }
+    }
+    if (Object.hasOwn(v, "minVPValue")) {
+      if (!check_291(v["minVPValue"], '', null)) {
+        if (e === null) return false
+        check_291(v["minVPValue"], p + "/minVPValue", e)
+        ok = false
+      }
+    }
+    if (Object.hasOwn(v, "maxVPValue")) {
+      if (!check_291(v["maxVPValue"], '', null)) {
+        if (e === null) return false
+        check_291(v["maxVPValue"], p + "/maxVPValue", e)
+        ok = false
+      }
+    }
+  }
+  return ok
+}
+
+function check_289(v: unknown, p: string, e: SchemaError[] | null): boolean {
+  let ok = true
+  if (Array.isArray(v)) {
+    for (let i = 0; i < v.length; i++) {
+      if (!check_290(v[i], '', null)) {
+        if (e === null) return false
+        check_290(v[i], p + '/' + i, e)
+        ok = false
+      }
+    }
+  }
+  return ok
+}
+
+function check_288(v: unknown, p: string, e: SchemaError[] | null): boolean {
+  let ok = true
+  if (isObject(v)) {
+    if (Object.hasOwn(v, "map")) {
+      if (!check_289(v["map"], '', null)) {
+        if (e === null) return false
+        check_289(v["map"], p + "/map", e)
+        ok = false
+      }
+    }
+  }
+  return ok
+}
+
+function check_287(v: unknown, p: string, e: SchemaError[] | null): boolean {
+  let ok = true
+  if (isObject(v)) {
+    if (Object.hasOwn(v, "definition")) {
+      if (!check_288(v["definition"], '', null)) {
+        if (e === null) return false
+        check_288(v["definition"], p + "/definition", e)
         ok = false
       }
     }
@@ -7704,25 +7744,25 @@ function check_284(v: unknown, p: string, e: SchemaError[] | null): boolean {
 
 function ref__defs_mapping_lineStyle(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
-  if (!check_133(v, '', null)) {
+  if (!check_136(v, '', null)) {
     if (e === null) return false
-    check_133(v, p, e)
+    check_136(v, p, e)
     ok = false
   }
-  if (!check_135(v, '', null)) {
+  if (!check_138(v, '', null)) {
     if (e === null) return false
-    check_135(v, p, e)
+    check_138(v, p, e)
     ok = false
   }
-  if (!check_284(v, '', null)) {
+  if (!check_287(v, '', null)) {
     if (e === null) return false
-    check_284(v, p, e)
+    check_287(v, p, e)
     ok = false
   }
   return ok
 }
 
-function check_283(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_286(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_mapping_lineStyle(v, '', null)) {
     if (e === null) return false
@@ -7732,7 +7772,7 @@ function check_283(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_294(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_297(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_arrowShape(v, '', null)) {
     if (e === null) return false
@@ -7742,27 +7782,27 @@ function check_294(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_293(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_296(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "vp")) {
-      if (!check_294(v["vp"], '', null)) {
+      if (!check_297(v["vp"], '', null)) {
         if (e === null) return false
-        check_294(v["vp"], p + "/vp", e)
+        check_297(v["vp"], p + "/vp", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "minVPValue")) {
-      if (!check_294(v["minVPValue"], '', null)) {
+      if (!check_297(v["minVPValue"], '', null)) {
         if (e === null) return false
-        check_294(v["minVPValue"], p + "/minVPValue", e)
+        check_297(v["minVPValue"], p + "/minVPValue", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "maxVPValue")) {
-      if (!check_294(v["maxVPValue"], '', null)) {
+      if (!check_297(v["maxVPValue"], '', null)) {
         if (e === null) return false
-        check_294(v["maxVPValue"], p + "/maxVPValue", e)
+        check_297(v["maxVPValue"], p + "/maxVPValue", e)
         ok = false
       }
     }
@@ -7770,13 +7810,13 @@ function check_293(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_292(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_295(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (Array.isArray(v)) {
     for (let i = 0; i < v.length; i++) {
-      if (!check_293(v[i], '', null)) {
+      if (!check_296(v[i], '', null)) {
         if (e === null) return false
-        check_293(v[i], p + '/' + i, e)
+        check_296(v[i], p + '/' + i, e)
         ok = false
       }
     }
@@ -7784,13 +7824,13 @@ function check_292(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_291(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_294(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "map")) {
-      if (!check_292(v["map"], '', null)) {
+      if (!check_295(v["map"], '', null)) {
         if (e === null) return false
-        check_292(v["map"], p + "/map", e)
+        check_295(v["map"], p + "/map", e)
         ok = false
       }
     }
@@ -7798,13 +7838,13 @@ function check_291(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_290(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_293(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "definition")) {
-      if (!check_291(v["definition"], '', null)) {
+      if (!check_294(v["definition"], '', null)) {
         if (e === null) return false
-        check_291(v["definition"], p + "/definition", e)
+        check_294(v["definition"], p + "/definition", e)
         ok = false
       }
     }
@@ -7814,25 +7854,25 @@ function check_290(v: unknown, p: string, e: SchemaError[] | null): boolean {
 
 function ref__defs_mapping_arrowShape(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
-  if (!check_133(v, '', null)) {
+  if (!check_136(v, '', null)) {
     if (e === null) return false
-    check_133(v, p, e)
+    check_136(v, p, e)
     ok = false
   }
-  if (!check_135(v, '', null)) {
+  if (!check_138(v, '', null)) {
     if (e === null) return false
-    check_135(v, p, e)
+    check_138(v, p, e)
     ok = false
   }
-  if (!check_290(v, '', null)) {
+  if (!check_293(v, '', null)) {
     if (e === null) return false
-    check_290(v, p, e)
+    check_293(v, p, e)
     ok = false
   }
   return ok
 }
 
-function check_289(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_292(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_mapping_arrowShape(v, '', null)) {
     if (e === null) return false
@@ -7842,7 +7882,7 @@ function check_289(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_300(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_303(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_arrowFill(v, '', null)) {
     if (e === null) return false
@@ -7852,27 +7892,27 @@ function check_300(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_299(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_302(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "vp")) {
-      if (!check_300(v["vp"], '', null)) {
+      if (!check_303(v["vp"], '', null)) {
         if (e === null) return false
-        check_300(v["vp"], p + "/vp", e)
+        check_303(v["vp"], p + "/vp", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "minVPValue")) {
-      if (!check_300(v["minVPValue"], '', null)) {
+      if (!check_303(v["minVPValue"], '', null)) {
         if (e === null) return false
-        check_300(v["minVPValue"], p + "/minVPValue", e)
+        check_303(v["minVPValue"], p + "/minVPValue", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "maxVPValue")) {
-      if (!check_300(v["maxVPValue"], '', null)) {
+      if (!check_303(v["maxVPValue"], '', null)) {
         if (e === null) return false
-        check_300(v["maxVPValue"], p + "/maxVPValue", e)
+        check_303(v["maxVPValue"], p + "/maxVPValue", e)
         ok = false
       }
     }
@@ -7880,13 +7920,13 @@ function check_299(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_298(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_301(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (Array.isArray(v)) {
     for (let i = 0; i < v.length; i++) {
-      if (!check_299(v[i], '', null)) {
+      if (!check_302(v[i], '', null)) {
         if (e === null) return false
-        check_299(v[i], p + '/' + i, e)
+        check_302(v[i], p + '/' + i, e)
         ok = false
       }
     }
@@ -7894,13 +7934,13 @@ function check_298(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_297(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_300(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "map")) {
-      if (!check_298(v["map"], '', null)) {
+      if (!check_301(v["map"], '', null)) {
         if (e === null) return false
-        check_298(v["map"], p + "/map", e)
+        check_301(v["map"], p + "/map", e)
         ok = false
       }
     }
@@ -7908,13 +7948,13 @@ function check_297(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_296(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_299(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "definition")) {
-      if (!check_297(v["definition"], '', null)) {
+      if (!check_300(v["definition"], '', null)) {
         if (e === null) return false
-        check_297(v["definition"], p + "/definition", e)
+        check_300(v["definition"], p + "/definition", e)
         ok = false
       }
     }
@@ -7924,25 +7964,25 @@ function check_296(v: unknown, p: string, e: SchemaError[] | null): boolean {
 
 function ref__defs_mapping_arrowFill(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
-  if (!check_133(v, '', null)) {
+  if (!check_136(v, '', null)) {
     if (e === null) return false
-    check_133(v, p, e)
+    check_136(v, p, e)
     ok = false
   }
-  if (!check_135(v, '', null)) {
+  if (!check_138(v, '', null)) {
     if (e === null) return false
-    check_135(v, p, e)
+    check_138(v, p, e)
     ok = false
   }
-  if (!check_296(v, '', null)) {
+  if (!check_299(v, '', null)) {
     if (e === null) return false
-    check_296(v, p, e)
+    check_299(v, p, e)
     ok = false
   }
   return ok
 }
 
-function check_295(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_298(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_mapping_arrowFill(v, '', null)) {
     if (e === null) return false
@@ -7952,7 +7992,7 @@ function check_295(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_306(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_309(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_controlPoints(v, '', null)) {
     if (e === null) return false
@@ -7962,27 +8002,27 @@ function check_306(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_305(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_308(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "vp")) {
-      if (!check_306(v["vp"], '', null)) {
+      if (!check_309(v["vp"], '', null)) {
         if (e === null) return false
-        check_306(v["vp"], p + "/vp", e)
+        check_309(v["vp"], p + "/vp", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "minVPValue")) {
-      if (!check_306(v["minVPValue"], '', null)) {
+      if (!check_309(v["minVPValue"], '', null)) {
         if (e === null) return false
-        check_306(v["minVPValue"], p + "/minVPValue", e)
+        check_309(v["minVPValue"], p + "/minVPValue", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "maxVPValue")) {
-      if (!check_306(v["maxVPValue"], '', null)) {
+      if (!check_309(v["maxVPValue"], '', null)) {
         if (e === null) return false
-        check_306(v["maxVPValue"], p + "/maxVPValue", e)
+        check_309(v["maxVPValue"], p + "/maxVPValue", e)
         ok = false
       }
     }
@@ -7990,13 +8030,13 @@ function check_305(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_304(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_307(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (Array.isArray(v)) {
     for (let i = 0; i < v.length; i++) {
-      if (!check_305(v[i], '', null)) {
+      if (!check_308(v[i], '', null)) {
         if (e === null) return false
-        check_305(v[i], p + '/' + i, e)
+        check_308(v[i], p + '/' + i, e)
         ok = false
       }
     }
@@ -8004,13 +8044,13 @@ function check_304(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_303(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_306(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "map")) {
-      if (!check_304(v["map"], '', null)) {
+      if (!check_307(v["map"], '', null)) {
         if (e === null) return false
-        check_304(v["map"], p + "/map", e)
+        check_307(v["map"], p + "/map", e)
         ok = false
       }
     }
@@ -8018,13 +8058,13 @@ function check_303(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_302(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_305(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "definition")) {
-      if (!check_303(v["definition"], '', null)) {
+      if (!check_306(v["definition"], '', null)) {
         if (e === null) return false
-        check_303(v["definition"], p + "/definition", e)
+        check_306(v["definition"], p + "/definition", e)
         ok = false
       }
     }
@@ -8034,14 +8074,9 @@ function check_302(v: unknown, p: string, e: SchemaError[] | null): boolean {
 
 function ref__defs_steplessMapping_controlPoints(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
-  if (!check_133(v, '', null)) {
+  if (!check_136(v, '', null)) {
     if (e === null) return false
-    check_133(v, p, e)
-    ok = false
-  }
-  if (!check_213(v, '', null)) {
-    if (e === null) return false
-    check_213(v, p, e)
+    check_136(v, p, e)
     ok = false
   }
   if (!check_216(v, '', null)) {
@@ -8049,15 +8084,20 @@ function ref__defs_steplessMapping_controlPoints(v: unknown, p: string, e: Schem
     check_216(v, p, e)
     ok = false
   }
-  if (!check_302(v, '', null)) {
+  if (!check_219(v, '', null)) {
     if (e === null) return false
-    check_302(v, p, e)
+    check_219(v, p, e)
+    ok = false
+  }
+  if (!check_305(v, '', null)) {
+    if (e === null) return false
+    check_305(v, p, e)
     ok = false
   }
   return ok
 }
 
-function check_301(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_304(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_steplessMapping_controlPoints(v, '', null)) {
     if (e === null) return false
@@ -8067,7 +8107,7 @@ function check_301(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_312(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_315(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_edgeLabelPosition(v, '', null)) {
     if (e === null) return false
@@ -8077,27 +8117,27 @@ function check_312(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_311(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_314(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "vp")) {
-      if (!check_312(v["vp"], '', null)) {
+      if (!check_315(v["vp"], '', null)) {
         if (e === null) return false
-        check_312(v["vp"], p + "/vp", e)
+        check_315(v["vp"], p + "/vp", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "minVPValue")) {
-      if (!check_312(v["minVPValue"], '', null)) {
+      if (!check_315(v["minVPValue"], '', null)) {
         if (e === null) return false
-        check_312(v["minVPValue"], p + "/minVPValue", e)
+        check_315(v["minVPValue"], p + "/minVPValue", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "maxVPValue")) {
-      if (!check_312(v["maxVPValue"], '', null)) {
+      if (!check_315(v["maxVPValue"], '', null)) {
         if (e === null) return false
-        check_312(v["maxVPValue"], p + "/maxVPValue", e)
+        check_315(v["maxVPValue"], p + "/maxVPValue", e)
         ok = false
       }
     }
@@ -8105,13 +8145,13 @@ function check_311(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_310(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_313(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (Array.isArray(v)) {
     for (let i = 0; i < v.length; i++) {
-      if (!check_311(v[i], '', null)) {
+      if (!check_314(v[i], '', null)) {
         if (e === null) return false
-        check_311(v[i], p + '/' + i, e)
+        check_314(v[i], p + '/' + i, e)
         ok = false
       }
     }
@@ -8119,13 +8159,13 @@ function check_310(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_309(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_312(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "map")) {
-      if (!check_310(v["map"], '', null)) {
+      if (!check_313(v["map"], '', null)) {
         if (e === null) return false
-        check_310(v["map"], p + "/map", e)
+        check_313(v["map"], p + "/map", e)
         ok = false
       }
     }
@@ -8133,13 +8173,13 @@ function check_309(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_308(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_311(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "definition")) {
-      if (!check_309(v["definition"], '', null)) {
+      if (!check_312(v["definition"], '', null)) {
         if (e === null) return false
-        check_309(v["definition"], p + "/definition", e)
+        check_312(v["definition"], p + "/definition", e)
         ok = false
       }
     }
@@ -8149,14 +8189,9 @@ function check_308(v: unknown, p: string, e: SchemaError[] | null): boolean {
 
 function ref__defs_steplessMapping_edgeLabelPosition(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
-  if (!check_133(v, '', null)) {
+  if (!check_136(v, '', null)) {
     if (e === null) return false
-    check_133(v, p, e)
-    ok = false
-  }
-  if (!check_213(v, '', null)) {
-    if (e === null) return false
-    check_213(v, p, e)
+    check_136(v, p, e)
     ok = false
   }
   if (!check_216(v, '', null)) {
@@ -8164,15 +8199,20 @@ function ref__defs_steplessMapping_edgeLabelPosition(v: unknown, p: string, e: S
     check_216(v, p, e)
     ok = false
   }
-  if (!check_308(v, '', null)) {
+  if (!check_219(v, '', null)) {
     if (e === null) return false
-    check_308(v, p, e)
+    check_219(v, p, e)
+    ok = false
+  }
+  if (!check_311(v, '', null)) {
+    if (e === null) return false
+    check_311(v, p, e)
     ok = false
   }
   return ok
 }
 
-function check_307(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_310(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_steplessMapping_edgeLabelPosition(v, '', null)) {
     if (e === null) return false
@@ -8182,7 +8222,7 @@ function check_307(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_318(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_321(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_edgeStacking(v, '', null)) {
     if (e === null) return false
@@ -8192,27 +8232,27 @@ function check_318(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_317(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_320(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "vp")) {
-      if (!check_318(v["vp"], '', null)) {
+      if (!check_321(v["vp"], '', null)) {
         if (e === null) return false
-        check_318(v["vp"], p + "/vp", e)
+        check_321(v["vp"], p + "/vp", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "minVPValue")) {
-      if (!check_318(v["minVPValue"], '', null)) {
+      if (!check_321(v["minVPValue"], '', null)) {
         if (e === null) return false
-        check_318(v["minVPValue"], p + "/minVPValue", e)
+        check_321(v["minVPValue"], p + "/minVPValue", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "maxVPValue")) {
-      if (!check_318(v["maxVPValue"], '', null)) {
+      if (!check_321(v["maxVPValue"], '', null)) {
         if (e === null) return false
-        check_318(v["maxVPValue"], p + "/maxVPValue", e)
+        check_321(v["maxVPValue"], p + "/maxVPValue", e)
         ok = false
       }
     }
@@ -8220,13 +8260,13 @@ function check_317(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_316(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_319(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (Array.isArray(v)) {
     for (let i = 0; i < v.length; i++) {
-      if (!check_317(v[i], '', null)) {
+      if (!check_320(v[i], '', null)) {
         if (e === null) return false
-        check_317(v[i], p + '/' + i, e)
+        check_320(v[i], p + '/' + i, e)
         ok = false
       }
     }
@@ -8234,13 +8274,13 @@ function check_316(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_315(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_318(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "map")) {
-      if (!check_316(v["map"], '', null)) {
+      if (!check_319(v["map"], '', null)) {
         if (e === null) return false
-        check_316(v["map"], p + "/map", e)
+        check_319(v["map"], p + "/map", e)
         ok = false
       }
     }
@@ -8248,13 +8288,13 @@ function check_315(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_314(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_317(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (isObject(v)) {
     if (Object.hasOwn(v, "definition")) {
-      if (!check_315(v["definition"], '', null)) {
+      if (!check_318(v["definition"], '', null)) {
         if (e === null) return false
-        check_315(v["definition"], p + "/definition", e)
+        check_318(v["definition"], p + "/definition", e)
         ok = false
       }
     }
@@ -8264,25 +8304,25 @@ function check_314(v: unknown, p: string, e: SchemaError[] | null): boolean {
 
 function ref__defs_mapping_edgeStacking(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
-  if (!check_133(v, '', null)) {
+  if (!check_136(v, '', null)) {
     if (e === null) return false
-    check_133(v, p, e)
+    check_136(v, p, e)
     ok = false
   }
-  if (!check_135(v, '', null)) {
+  if (!check_138(v, '', null)) {
     if (e === null) return false
-    check_135(v, p, e)
+    check_138(v, p, e)
     ok = false
   }
-  if (!check_314(v, '', null)) {
+  if (!check_317(v, '', null)) {
     if (e === null) return false
-    check_314(v, p, e)
+    check_317(v, p, e)
     ok = false
   }
   return ok
 }
 
-function check_313(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_316(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_mapping_edgeStacking(v, '', null)) {
     if (e === null) return false
@@ -8292,7 +8332,7 @@ function check_313(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_276(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_279(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(isObject(v))) {
     if (e === null) return false
@@ -8301,277 +8341,277 @@ function check_276(v: unknown, p: string, e: SchemaError[] | null): boolean {
   }
   if (isObject(v)) {
     if (Object.hasOwn(v, "EDGE_WIDTH")) {
-      if (!check_170(v["EDGE_WIDTH"], '', null)) {
+      if (!check_173(v["EDGE_WIDTH"], '', null)) {
         if (e === null) return false
-        check_170(v["EDGE_WIDTH"], p + "/EDGE_WIDTH", e)
+        check_173(v["EDGE_WIDTH"], p + "/EDGE_WIDTH", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_LINE_COLOR")) {
-      if (!check_164(v["EDGE_LINE_COLOR"], '', null)) {
+      if (!check_167(v["EDGE_LINE_COLOR"], '', null)) {
         if (e === null) return false
-        check_164(v["EDGE_LINE_COLOR"], p + "/EDGE_LINE_COLOR", e)
+        check_167(v["EDGE_LINE_COLOR"], p + "/EDGE_LINE_COLOR", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_SOURCE_ARROW_COLOR")) {
-      if (!check_164(v["EDGE_SOURCE_ARROW_COLOR"], '', null)) {
+      if (!check_167(v["EDGE_SOURCE_ARROW_COLOR"], '', null)) {
         if (e === null) return false
-        check_164(v["EDGE_SOURCE_ARROW_COLOR"], p + "/EDGE_SOURCE_ARROW_COLOR", e)
+        check_167(v["EDGE_SOURCE_ARROW_COLOR"], p + "/EDGE_SOURCE_ARROW_COLOR", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_TARGET_ARROW_COLOR")) {
-      if (!check_164(v["EDGE_TARGET_ARROW_COLOR"], '', null)) {
+      if (!check_167(v["EDGE_TARGET_ARROW_COLOR"], '', null)) {
         if (e === null) return false
-        check_164(v["EDGE_TARGET_ARROW_COLOR"], p + "/EDGE_TARGET_ARROW_COLOR", e)
+        check_167(v["EDGE_TARGET_ARROW_COLOR"], p + "/EDGE_TARGET_ARROW_COLOR", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_LABEL_COLOR")) {
-      if (!check_164(v["EDGE_LABEL_COLOR"], '', null)) {
+      if (!check_167(v["EDGE_LABEL_COLOR"], '', null)) {
         if (e === null) return false
-        check_164(v["EDGE_LABEL_COLOR"], p + "/EDGE_LABEL_COLOR", e)
+        check_167(v["EDGE_LABEL_COLOR"], p + "/EDGE_LABEL_COLOR", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_LABEL_BACKGROUND_COLOR")) {
-      if (!check_164(v["EDGE_LABEL_BACKGROUND_COLOR"], '', null)) {
+      if (!check_167(v["EDGE_LABEL_BACKGROUND_COLOR"], '', null)) {
         if (e === null) return false
-        check_164(v["EDGE_LABEL_BACKGROUND_COLOR"], p + "/EDGE_LABEL_BACKGROUND_COLOR", e)
+        check_167(v["EDGE_LABEL_BACKGROUND_COLOR"], p + "/EDGE_LABEL_BACKGROUND_COLOR", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_OPACITY")) {
-      if (!check_176(v["EDGE_OPACITY"], '', null)) {
+      if (!check_179(v["EDGE_OPACITY"], '', null)) {
         if (e === null) return false
-        check_176(v["EDGE_OPACITY"], p + "/EDGE_OPACITY", e)
+        check_179(v["EDGE_OPACITY"], p + "/EDGE_OPACITY", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_LABEL_OPACITY")) {
-      if (!check_176(v["EDGE_LABEL_OPACITY"], '', null)) {
+      if (!check_179(v["EDGE_LABEL_OPACITY"], '', null)) {
         if (e === null) return false
-        check_176(v["EDGE_LABEL_OPACITY"], p + "/EDGE_LABEL_OPACITY", e)
+        check_179(v["EDGE_LABEL_OPACITY"], p + "/EDGE_LABEL_OPACITY", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_CURVE_STYLE")) {
-      if (!check_277(v["EDGE_CURVE_STYLE"], '', null)) {
+      if (!check_280(v["EDGE_CURVE_STYLE"], '', null)) {
         if (e === null) return false
-        check_277(v["EDGE_CURVE_STYLE"], p + "/EDGE_CURVE_STYLE", e)
+        check_280(v["EDGE_CURVE_STYLE"], p + "/EDGE_CURVE_STYLE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_LINE_STYLE")) {
-      if (!check_283(v["EDGE_LINE_STYLE"], '', null)) {
+      if (!check_286(v["EDGE_LINE_STYLE"], '', null)) {
         if (e === null) return false
-        check_283(v["EDGE_LINE_STYLE"], p + "/EDGE_LINE_STYLE", e)
+        check_286(v["EDGE_LINE_STYLE"], p + "/EDGE_LINE_STYLE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_SOURCE_ARROW_SHAPE")) {
-      if (!check_289(v["EDGE_SOURCE_ARROW_SHAPE"], '', null)) {
+      if (!check_292(v["EDGE_SOURCE_ARROW_SHAPE"], '', null)) {
         if (e === null) return false
-        check_289(v["EDGE_SOURCE_ARROW_SHAPE"], p + "/EDGE_SOURCE_ARROW_SHAPE", e)
+        check_292(v["EDGE_SOURCE_ARROW_SHAPE"], p + "/EDGE_SOURCE_ARROW_SHAPE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_TARGET_ARROW_SHAPE")) {
-      if (!check_289(v["EDGE_TARGET_ARROW_SHAPE"], '', null)) {
+      if (!check_292(v["EDGE_TARGET_ARROW_SHAPE"], '', null)) {
         if (e === null) return false
-        check_289(v["EDGE_TARGET_ARROW_SHAPE"], p + "/EDGE_TARGET_ARROW_SHAPE", e)
+        check_292(v["EDGE_TARGET_ARROW_SHAPE"], p + "/EDGE_TARGET_ARROW_SHAPE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_SOURCE_ARROW_FILL")) {
-      if (!check_295(v["EDGE_SOURCE_ARROW_FILL"], '', null)) {
+      if (!check_298(v["EDGE_SOURCE_ARROW_FILL"], '', null)) {
         if (e === null) return false
-        check_295(v["EDGE_SOURCE_ARROW_FILL"], p + "/EDGE_SOURCE_ARROW_FILL", e)
+        check_298(v["EDGE_SOURCE_ARROW_FILL"], p + "/EDGE_SOURCE_ARROW_FILL", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_TARGET_ARROW_FILL")) {
-      if (!check_295(v["EDGE_TARGET_ARROW_FILL"], '', null)) {
+      if (!check_298(v["EDGE_TARGET_ARROW_FILL"], '', null)) {
         if (e === null) return false
-        check_295(v["EDGE_TARGET_ARROW_FILL"], p + "/EDGE_TARGET_ARROW_FILL", e)
+        check_298(v["EDGE_TARGET_ARROW_FILL"], p + "/EDGE_TARGET_ARROW_FILL", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_SOURCE_ARROW_SIZE")) {
-      if (!check_194(v["EDGE_SOURCE_ARROW_SIZE"], '', null)) {
+      if (!check_197(v["EDGE_SOURCE_ARROW_SIZE"], '', null)) {
         if (e === null) return false
-        check_194(v["EDGE_SOURCE_ARROW_SIZE"], p + "/EDGE_SOURCE_ARROW_SIZE", e)
+        check_197(v["EDGE_SOURCE_ARROW_SIZE"], p + "/EDGE_SOURCE_ARROW_SIZE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_TARGET_ARROW_SIZE")) {
-      if (!check_194(v["EDGE_TARGET_ARROW_SIZE"], '', null)) {
+      if (!check_197(v["EDGE_TARGET_ARROW_SIZE"], '', null)) {
         if (e === null) return false
-        check_194(v["EDGE_TARGET_ARROW_SIZE"], p + "/EDGE_TARGET_ARROW_SIZE", e)
+        check_197(v["EDGE_TARGET_ARROW_SIZE"], p + "/EDGE_TARGET_ARROW_SIZE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_VISIBILITY")) {
-      if (!check_182(v["EDGE_VISIBILITY"], '', null)) {
+      if (!check_185(v["EDGE_VISIBILITY"], '', null)) {
         if (e === null) return false
-        check_182(v["EDGE_VISIBILITY"], p + "/EDGE_VISIBILITY", e)
+        check_185(v["EDGE_VISIBILITY"], p + "/EDGE_VISIBILITY", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_LABEL")) {
-      if (!check_200(v["EDGE_LABEL"], '', null)) {
+      if (!check_203(v["EDGE_LABEL"], '', null)) {
         if (e === null) return false
-        check_200(v["EDGE_LABEL"], p + "/EDGE_LABEL", e)
+        check_203(v["EDGE_LABEL"], p + "/EDGE_LABEL", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_LABEL_FONT_SIZE")) {
-      if (!check_206(v["EDGE_LABEL_FONT_SIZE"], '', null)) {
+      if (!check_209(v["EDGE_LABEL_FONT_SIZE"], '', null)) {
         if (e === null) return false
-        check_206(v["EDGE_LABEL_FONT_SIZE"], p + "/EDGE_LABEL_FONT_SIZE", e)
+        check_209(v["EDGE_LABEL_FONT_SIZE"], p + "/EDGE_LABEL_FONT_SIZE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_LABEL_FONT_FACE")) {
-      if (!check_212(v["EDGE_LABEL_FONT_FACE"], '', null)) {
+      if (!check_215(v["EDGE_LABEL_FONT_FACE"], '', null)) {
         if (e === null) return false
-        check_212(v["EDGE_LABEL_FONT_FACE"], p + "/EDGE_LABEL_FONT_FACE", e)
+        check_215(v["EDGE_LABEL_FONT_FACE"], p + "/EDGE_LABEL_FONT_FACE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_LABEL_ROTATION")) {
-      if (!check_228(v["EDGE_LABEL_ROTATION"], '', null)) {
+      if (!check_231(v["EDGE_LABEL_ROTATION"], '', null)) {
         if (e === null) return false
-        check_228(v["EDGE_LABEL_ROTATION"], p + "/EDGE_LABEL_ROTATION", e)
+        check_231(v["EDGE_LABEL_ROTATION"], p + "/EDGE_LABEL_ROTATION", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_LABEL_MAX_WIDTH")) {
-      if (!check_170(v["EDGE_LABEL_MAX_WIDTH"], '', null)) {
+      if (!check_173(v["EDGE_LABEL_MAX_WIDTH"], '', null)) {
         if (e === null) return false
-        check_170(v["EDGE_LABEL_MAX_WIDTH"], p + "/EDGE_LABEL_MAX_WIDTH", e)
+        check_173(v["EDGE_LABEL_MAX_WIDTH"], p + "/EDGE_LABEL_MAX_WIDTH", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_Z_LOCATION")) {
-      if (!check_228(v["EDGE_Z_LOCATION"], '', null)) {
+      if (!check_231(v["EDGE_Z_LOCATION"], '', null)) {
         if (e === null) return false
-        check_228(v["EDGE_Z_LOCATION"], p + "/EDGE_Z_LOCATION", e)
+        check_231(v["EDGE_Z_LOCATION"], p + "/EDGE_Z_LOCATION", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_SELECTED_PAINT")) {
-      if (!check_164(v["EDGE_SELECTED_PAINT"], '', null)) {
+      if (!check_167(v["EDGE_SELECTED_PAINT"], '', null)) {
         if (e === null) return false
-        check_164(v["EDGE_SELECTED_PAINT"], p + "/EDGE_SELECTED_PAINT", e)
+        check_167(v["EDGE_SELECTED_PAINT"], p + "/EDGE_SELECTED_PAINT", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_CONTROL_POINTS")) {
-      if (!check_301(v["EDGE_CONTROL_POINTS"], '', null)) {
+      if (!check_304(v["EDGE_CONTROL_POINTS"], '', null)) {
         if (e === null) return false
-        check_301(v["EDGE_CONTROL_POINTS"], p + "/EDGE_CONTROL_POINTS", e)
+        check_304(v["EDGE_CONTROL_POINTS"], p + "/EDGE_CONTROL_POINTS", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_CURVED")) {
-      if (!check_258(v["EDGE_CURVED"], '', null)) {
+      if (!check_261(v["EDGE_CURVED"], '', null)) {
         if (e === null) return false
-        check_258(v["EDGE_CURVED"], p + "/EDGE_CURVED", e)
+        check_261(v["EDGE_CURVED"], p + "/EDGE_CURVED", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_LABEL_AUTOROTATE")) {
-      if (!check_258(v["EDGE_LABEL_AUTOROTATE"], '', null)) {
+      if (!check_261(v["EDGE_LABEL_AUTOROTATE"], '', null)) {
         if (e === null) return false
-        check_258(v["EDGE_LABEL_AUTOROTATE"], p + "/EDGE_LABEL_AUTOROTATE", e)
+        check_261(v["EDGE_LABEL_AUTOROTATE"], p + "/EDGE_LABEL_AUTOROTATE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_LABEL_BACKGROUND_OPACITY")) {
-      if (!check_176(v["EDGE_LABEL_BACKGROUND_OPACITY"], '', null)) {
+      if (!check_179(v["EDGE_LABEL_BACKGROUND_OPACITY"], '', null)) {
         if (e === null) return false
-        check_176(v["EDGE_LABEL_BACKGROUND_OPACITY"], p + "/EDGE_LABEL_BACKGROUND_OPACITY", e)
+        check_179(v["EDGE_LABEL_BACKGROUND_OPACITY"], p + "/EDGE_LABEL_BACKGROUND_OPACITY", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_LABEL_BACKGROUND_SHAPE")) {
-      if (!check_252(v["EDGE_LABEL_BACKGROUND_SHAPE"], '', null)) {
+      if (!check_255(v["EDGE_LABEL_BACKGROUND_SHAPE"], '', null)) {
         if (e === null) return false
-        check_252(v["EDGE_LABEL_BACKGROUND_SHAPE"], p + "/EDGE_LABEL_BACKGROUND_SHAPE", e)
+        check_255(v["EDGE_LABEL_BACKGROUND_SHAPE"], p + "/EDGE_LABEL_BACKGROUND_SHAPE", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_LABEL_POSITION")) {
-      if (!check_307(v["EDGE_LABEL_POSITION"], '', null)) {
+      if (!check_310(v["EDGE_LABEL_POSITION"], '', null)) {
         if (e === null) return false
-        check_307(v["EDGE_LABEL_POSITION"], p + "/EDGE_LABEL_POSITION", e)
+        check_310(v["EDGE_LABEL_POSITION"], p + "/EDGE_LABEL_POSITION", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_SELECTED")) {
-      if (!check_258(v["EDGE_SELECTED"], '', null)) {
+      if (!check_261(v["EDGE_SELECTED"], '', null)) {
         if (e === null) return false
-        check_258(v["EDGE_SELECTED"], p + "/EDGE_SELECTED", e)
+        check_261(v["EDGE_SELECTED"], p + "/EDGE_SELECTED", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_SOURCE_ARROW_SELECTED_PAINT")) {
-      if (!check_164(v["EDGE_SOURCE_ARROW_SELECTED_PAINT"], '', null)) {
+      if (!check_167(v["EDGE_SOURCE_ARROW_SELECTED_PAINT"], '', null)) {
         if (e === null) return false
-        check_164(v["EDGE_SOURCE_ARROW_SELECTED_PAINT"], p + "/EDGE_SOURCE_ARROW_SELECTED_PAINT", e)
+        check_167(v["EDGE_SOURCE_ARROW_SELECTED_PAINT"], p + "/EDGE_SOURCE_ARROW_SELECTED_PAINT", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_TARGET_ARROW_SELECTED_PAINT")) {
-      if (!check_164(v["EDGE_TARGET_ARROW_SELECTED_PAINT"], '', null)) {
+      if (!check_167(v["EDGE_TARGET_ARROW_SELECTED_PAINT"], '', null)) {
         if (e === null) return false
-        check_164(v["EDGE_TARGET_ARROW_SELECTED_PAINT"], p + "/EDGE_TARGET_ARROW_SELECTED_PAINT", e)
+        check_167(v["EDGE_TARGET_ARROW_SELECTED_PAINT"], p + "/EDGE_TARGET_ARROW_SELECTED_PAINT", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_STACKING")) {
-      if (!check_313(v["EDGE_STACKING"], '', null)) {
+      if (!check_316(v["EDGE_STACKING"], '', null)) {
         if (e === null) return false
-        check_313(v["EDGE_STACKING"], p + "/EDGE_STACKING", e)
+        check_316(v["EDGE_STACKING"], p + "/EDGE_STACKING", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_STACKING_DENSITY")) {
-      if (!check_228(v["EDGE_STACKING_DENSITY"], '', null)) {
+      if (!check_231(v["EDGE_STACKING_DENSITY"], '', null)) {
         if (e === null) return false
-        check_228(v["EDGE_STACKING_DENSITY"], p + "/EDGE_STACKING_DENSITY", e)
+        check_231(v["EDGE_STACKING_DENSITY"], p + "/EDGE_STACKING_DENSITY", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_STROKE_SELECTED_PAINT")) {
-      if (!check_164(v["EDGE_STROKE_SELECTED_PAINT"], '', null)) {
+      if (!check_167(v["EDGE_STROKE_SELECTED_PAINT"], '', null)) {
         if (e === null) return false
-        check_164(v["EDGE_STROKE_SELECTED_PAINT"], p + "/EDGE_STROKE_SELECTED_PAINT", e)
+        check_167(v["EDGE_STROKE_SELECTED_PAINT"], p + "/EDGE_STROKE_SELECTED_PAINT", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_TOOLTIP")) {
-      if (!check_200(v["EDGE_TOOLTIP"], '', null)) {
+      if (!check_203(v["EDGE_TOOLTIP"], '', null)) {
         if (e === null) return false
-        check_200(v["EDGE_TOOLTIP"], p + "/EDGE_TOOLTIP", e)
+        check_203(v["EDGE_TOOLTIP"], p + "/EDGE_TOOLTIP", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "EDGE_Z_ORDER")) {
-      if (!check_228(v["EDGE_Z_ORDER"], '', null)) {
+      if (!check_231(v["EDGE_Z_ORDER"], '', null)) {
         if (e === null) return false
-        check_228(v["EDGE_Z_ORDER"], p + "/EDGE_Z_ORDER", e)
+        check_231(v["EDGE_Z_ORDER"], p + "/EDGE_Z_ORDER", e)
         ok = false
       }
     }
   }
   if (isObject(v)) {
     for (const k of Object.keys(v)) {
-      if (!KEYS_19.has(k) && !check_90(v[k], '', null)) {
+      if (!KEYS_19.has(k) && !check_93(v[k], '', null)) {
         if (e === null) return false
-        check_90(v[k], p + pointer(k), e)
+        check_93(v[k], p + pointer(k), e)
         ok = false
       }
     }
@@ -8588,23 +8628,23 @@ function ref__defs_visualProperties(v: unknown, p: string, e: SchemaError[] | nu
   }
   if (isObject(v)) {
     if (Object.hasOwn(v, "default")) {
-      if (!check_87(v["default"], '', null)) {
+      if (!check_90(v["default"], '', null)) {
         if (e === null) return false
-        check_87(v["default"], p + "/default", e)
+        check_90(v["default"], p + "/default", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "nodeMapping")) {
-      if (!check_131(v["nodeMapping"], '', null)) {
+      if (!check_134(v["nodeMapping"], '', null)) {
         if (e === null) return false
-        check_131(v["nodeMapping"], p + "/nodeMapping", e)
+        check_134(v["nodeMapping"], p + "/nodeMapping", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "edgeMapping")) {
-      if (!check_276(v["edgeMapping"], '', null)) {
+      if (!check_279(v["edgeMapping"], '', null)) {
         if (e === null) return false
-        check_276(v["edgeMapping"], p + "/edgeMapping", e)
+        check_279(v["edgeMapping"], p + "/edgeMapping", e)
         ok = false
       }
     }
@@ -8621,7 +8661,7 @@ function ref__defs_visualProperties(v: unknown, p: string, e: SchemaError[] | nu
   return ok
 }
 
-function check_86(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_89(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_visualProperties(v, '', null)) {
     if (e === null) return false
@@ -8631,7 +8671,7 @@ function check_86(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_319(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_322(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (Array.isArray(v) && v.length < 1) {
     if (e === null) return false
@@ -8646,7 +8686,7 @@ function check_319(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_85(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_88(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(Array.isArray(v))) {
     if (e === null) return false
@@ -8655,16 +8695,16 @@ function check_85(v: unknown, p: string, e: SchemaError[] | null): boolean {
   }
   if (Array.isArray(v)) {
     for (let i = 0; i < v.length; i++) {
-      if (!check_86(v[i], '', null)) {
+      if (!check_89(v[i], '', null)) {
         if (e === null) return false
-        check_86(v[i], p + '/' + i, e)
+        check_89(v[i], p + '/' + i, e)
         ok = false
       }
     }
   }
-  if (!check_319(v, '', null)) {
+  if (!check_322(v, '', null)) {
     if (e === null) return false
-    check_319(v, p, e)
+    check_322(v, p, e)
     ok = false
   }
   return ok
@@ -8691,16 +8731,16 @@ function ref__defs_nodeBypass(v: unknown, p: string, e: SchemaError[] | null): b
   }
   if (isObject(v)) {
     if (Object.hasOwn(v, "id")) {
-      if (!check_80(v["id"], '', null)) {
+      if (!check_87(v["id"], '', null)) {
         if (e === null) return false
-        check_80(v["id"], p + "/id", e)
+        check_87(v["id"], p + "/id", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "v")) {
-      if (!check_91(v["v"], '', null)) {
+      if (!check_94(v["v"], '', null)) {
         if (e === null) return false
-        check_91(v["v"], p + "/v", e)
+        check_94(v["v"], p + "/v", e)
         ok = false
       }
     }
@@ -8717,7 +8757,7 @@ function ref__defs_nodeBypass(v: unknown, p: string, e: SchemaError[] | null): b
   return ok
 }
 
-function check_321(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_324(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_nodeBypass(v, '', null)) {
     if (e === null) return false
@@ -8727,7 +8767,7 @@ function check_321(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_320(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_323(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(Array.isArray(v))) {
     if (e === null) return false
@@ -8736,9 +8776,9 @@ function check_320(v: unknown, p: string, e: SchemaError[] | null): boolean {
   }
   if (Array.isArray(v)) {
     for (let i = 0; i < v.length; i++) {
-      if (!check_321(v[i], '', null)) {
+      if (!check_324(v[i], '', null)) {
         if (e === null) return false
-        check_321(v[i], p + '/' + i, e)
+        check_324(v[i], p + '/' + i, e)
         ok = false
       }
     }
@@ -8767,16 +8807,16 @@ function ref__defs_edgeBypass(v: unknown, p: string, e: SchemaError[] | null): b
   }
   if (isObject(v)) {
     if (Object.hasOwn(v, "id")) {
-      if (!check_80(v["id"], '', null)) {
+      if (!check_87(v["id"], '', null)) {
         if (e === null) return false
-        check_80(v["id"], p + "/id", e)
+        check_87(v["id"], p + "/id", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "v")) {
-      if (!check_121(v["v"], '', null)) {
+      if (!check_124(v["v"], '', null)) {
         if (e === null) return false
-        check_121(v["v"], p + "/v", e)
+        check_124(v["v"], p + "/v", e)
         ok = false
       }
     }
@@ -8793,7 +8833,7 @@ function ref__defs_edgeBypass(v: unknown, p: string, e: SchemaError[] | null): b
   return ok
 }
 
-function check_323(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_326(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_edgeBypass(v, '', null)) {
     if (e === null) return false
@@ -8803,7 +8843,7 @@ function check_323(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_322(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_325(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(Array.isArray(v))) {
     if (e === null) return false
@@ -8812,9 +8852,9 @@ function check_322(v: unknown, p: string, e: SchemaError[] | null): boolean {
   }
   if (Array.isArray(v)) {
     for (let i = 0; i < v.length; i++) {
-      if (!check_323(v[i], '', null)) {
+      if (!check_326(v[i], '', null)) {
         if (e === null) return false
-        check_323(v[i], p + '/' + i, e)
+        check_326(v[i], p + '/' + i, e)
         ok = false
       }
     }
@@ -8822,7 +8862,7 @@ function check_322(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_327(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_330(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(typeof v === 'boolean')) {
     if (e === null) return false
@@ -8832,7 +8872,7 @@ function check_327(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_328(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_331(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(typeof v === 'number')) {
     if (e === null) return false
@@ -8842,7 +8882,7 @@ function check_328(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_333(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_336(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(typeof v === 'string')) {
     if (e === null) return false
@@ -8873,23 +8913,23 @@ function ref__defs_tableColumn(v: unknown, p: string, e: SchemaError[] | null): 
   }
   if (isObject(v)) {
     if (Object.hasOwn(v, "attributeName")) {
-      if (!check_333(v["attributeName"], '', null)) {
+      if (!check_336(v["attributeName"], '', null)) {
         if (e === null) return false
-        check_333(v["attributeName"], p + "/attributeName", e)
+        check_336(v["attributeName"], p + "/attributeName", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "visible")) {
-      if (!check_327(v["visible"], '', null)) {
+      if (!check_330(v["visible"], '', null)) {
         if (e === null) return false
-        check_327(v["visible"], p + "/visible", e)
+        check_330(v["visible"], p + "/visible", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "columnWidth")) {
-      if (!check_328(v["columnWidth"], '', null)) {
+      if (!check_331(v["columnWidth"], '', null)) {
         if (e === null) return false
-        check_328(v["columnWidth"], p + "/columnWidth", e)
+        check_331(v["columnWidth"], p + "/columnWidth", e)
         ok = false
       }
     }
@@ -8906,7 +8946,7 @@ function ref__defs_tableColumn(v: unknown, p: string, e: SchemaError[] | null): 
   return ok
 }
 
-function check_332(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_335(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_tableColumn(v, '', null)) {
     if (e === null) return false
@@ -8916,7 +8956,7 @@ function check_332(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_331(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_334(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(Array.isArray(v))) {
     if (e === null) return false
@@ -8925,9 +8965,9 @@ function check_331(v: unknown, p: string, e: SchemaError[] | null): boolean {
   }
   if (Array.isArray(v)) {
     for (let i = 0; i < v.length; i++) {
-      if (!check_332(v[i], '', null)) {
+      if (!check_335(v[i], '', null)) {
         if (e === null) return false
-        check_332(v[i], p + '/' + i, e)
+        check_335(v[i], p + '/' + i, e)
         ok = false
       }
     }
@@ -8935,7 +8975,7 @@ function check_331(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_334(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_337(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(v === "ascending" || v === "descending")) {
     if (e === null) return false
@@ -8961,23 +9001,23 @@ function ref__defs_tableConfig(v: unknown, p: string, e: SchemaError[] | null): 
   }
   if (isObject(v)) {
     if (Object.hasOwn(v, "columnConfiguration")) {
-      if (!check_331(v["columnConfiguration"], '', null)) {
+      if (!check_334(v["columnConfiguration"], '', null)) {
         if (e === null) return false
-        check_331(v["columnConfiguration"], p + "/columnConfiguration", e)
+        check_334(v["columnConfiguration"], p + "/columnConfiguration", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "sortColumn")) {
-      if (!check_333(v["sortColumn"], '', null)) {
+      if (!check_336(v["sortColumn"], '', null)) {
         if (e === null) return false
-        check_333(v["sortColumn"], p + "/sortColumn", e)
+        check_336(v["sortColumn"], p + "/sortColumn", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "sortDirection")) {
-      if (!check_334(v["sortDirection"], '', null)) {
+      if (!check_337(v["sortDirection"], '', null)) {
         if (e === null) return false
-        check_334(v["sortDirection"], p + "/sortDirection", e)
+        check_337(v["sortDirection"], p + "/sortDirection", e)
         ok = false
       }
     }
@@ -8994,7 +9034,7 @@ function ref__defs_tableConfig(v: unknown, p: string, e: SchemaError[] | null): 
   return ok
 }
 
-function check_330(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_333(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_tableConfig(v, '', null)) {
     if (e === null) return false
@@ -9004,7 +9044,7 @@ function check_330(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_329(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_332(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(isObject(v))) {
     if (e === null) return false
@@ -9025,16 +9065,16 @@ function check_329(v: unknown, p: string, e: SchemaError[] | null): boolean {
   }
   if (isObject(v)) {
     if (Object.hasOwn(v, "nodeTable")) {
-      if (!check_330(v["nodeTable"], '', null)) {
+      if (!check_333(v["nodeTable"], '', null)) {
         if (e === null) return false
-        check_330(v["nodeTable"], p + "/nodeTable", e)
+        check_333(v["nodeTable"], p + "/nodeTable", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "edgeTable")) {
-      if (!check_330(v["edgeTable"], '', null)) {
+      if (!check_333(v["edgeTable"], '', null)) {
         if (e === null) return false
-        check_330(v["edgeTable"], p + "/edgeTable", e)
+        check_333(v["edgeTable"], p + "/edgeTable", e)
         ok = false
       }
     }
@@ -9051,7 +9091,7 @@ function check_329(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_326(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_329(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(isObject(v))) {
     if (e === null) return false
@@ -9060,58 +9100,58 @@ function check_326(v: unknown, p: string, e: SchemaError[] | null): boolean {
   }
   if (isObject(v)) {
     if (Object.hasOwn(v, "nodeSizeLocked")) {
-      if (!check_327(v["nodeSizeLocked"], '', null)) {
+      if (!check_330(v["nodeSizeLocked"], '', null)) {
         if (e === null) return false
-        check_327(v["nodeSizeLocked"], p + "/nodeSizeLocked", e)
+        check_330(v["nodeSizeLocked"], p + "/nodeSizeLocked", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "arrowColorMatchesEdge")) {
-      if (!check_327(v["arrowColorMatchesEdge"], '', null)) {
+      if (!check_330(v["arrowColorMatchesEdge"], '', null)) {
         if (e === null) return false
-        check_327(v["arrowColorMatchesEdge"], p + "/arrowColorMatchesEdge", e)
+        check_330(v["arrowColorMatchesEdge"], p + "/arrowColorMatchesEdge", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "nodeCustomGraphicsSizeSync")) {
-      if (!check_327(v["nodeCustomGraphicsSizeSync"], '', null)) {
+      if (!check_330(v["nodeCustomGraphicsSizeSync"], '', null)) {
         if (e === null) return false
-        check_327(v["nodeCustomGraphicsSizeSync"], p + "/nodeCustomGraphicsSizeSync", e)
+        check_330(v["nodeCustomGraphicsSizeSync"], p + "/nodeCustomGraphicsSizeSync", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "nodeImageFit")) {
-      if (!check_327(v["nodeImageFit"], '', null)) {
+      if (!check_330(v["nodeImageFit"], '', null)) {
         if (e === null) return false
-        check_327(v["nodeImageFit"], p + "/nodeImageFit", e)
+        check_330(v["nodeImageFit"], p + "/nodeImageFit", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NETWORK_CENTER_X_LOCATION")) {
-      if (!check_328(v["NETWORK_CENTER_X_LOCATION"], '', null)) {
+      if (!check_331(v["NETWORK_CENTER_X_LOCATION"], '', null)) {
         if (e === null) return false
-        check_328(v["NETWORK_CENTER_X_LOCATION"], p + "/NETWORK_CENTER_X_LOCATION", e)
+        check_331(v["NETWORK_CENTER_X_LOCATION"], p + "/NETWORK_CENTER_X_LOCATION", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NETWORK_CENTER_Y_LOCATION")) {
-      if (!check_328(v["NETWORK_CENTER_Y_LOCATION"], '', null)) {
+      if (!check_331(v["NETWORK_CENTER_Y_LOCATION"], '', null)) {
         if (e === null) return false
-        check_328(v["NETWORK_CENTER_Y_LOCATION"], p + "/NETWORK_CENTER_Y_LOCATION", e)
+        check_331(v["NETWORK_CENTER_Y_LOCATION"], p + "/NETWORK_CENTER_Y_LOCATION", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "NETWORK_SCALE_FACTOR")) {
-      if (!check_328(v["NETWORK_SCALE_FACTOR"], '', null)) {
+      if (!check_331(v["NETWORK_SCALE_FACTOR"], '', null)) {
         if (e === null) return false
-        check_328(v["NETWORK_SCALE_FACTOR"], p + "/NETWORK_SCALE_FACTOR", e)
+        check_331(v["NETWORK_SCALE_FACTOR"], p + "/NETWORK_SCALE_FACTOR", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "tableDisplayConfiguration")) {
-      if (!check_329(v["tableDisplayConfiguration"], '', null)) {
+      if (!check_332(v["tableDisplayConfiguration"], '', null)) {
         if (e === null) return false
-        check_329(v["tableDisplayConfiguration"], p + "/tableDisplayConfiguration", e)
+        check_332(v["tableDisplayConfiguration"], p + "/tableDisplayConfiguration", e)
         ok = false
       }
     }
@@ -9137,9 +9177,9 @@ function ref__defs_visualEditorProperties(v: unknown, p: string, e: SchemaError[
   }
   if (isObject(v)) {
     if (Object.hasOwn(v, "properties")) {
-      if (!check_326(v["properties"], '', null)) {
+      if (!check_329(v["properties"], '', null)) {
         if (e === null) return false
-        check_326(v["properties"], p + "/properties", e)
+        check_329(v["properties"], p + "/properties", e)
         ok = false
       }
     }
@@ -9163,7 +9203,7 @@ function ref__defs_visualEditorProperties(v: unknown, p: string, e: SchemaError[
   return ok
 }
 
-function check_325(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_328(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_visualEditorProperties(v, '', null)) {
     if (e === null) return false
@@ -9173,7 +9213,7 @@ function check_325(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_335(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_338(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (Array.isArray(v) && v.length > 1) {
     if (e === null) return false
@@ -9188,7 +9228,7 @@ function check_335(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_324(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_327(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(Array.isArray(v))) {
     if (e === null) return false
@@ -9197,22 +9237,22 @@ function check_324(v: unknown, p: string, e: SchemaError[] | null): boolean {
   }
   if (Array.isArray(v)) {
     for (let i = 0; i < v.length; i++) {
-      if (!check_325(v[i], '', null)) {
+      if (!check_328(v[i], '', null)) {
         if (e === null) return false
-        check_325(v[i], p + '/' + i, e)
+        check_328(v[i], p + '/' + i, e)
         ok = false
       }
     }
   }
-  if (!check_335(v, '', null)) {
+  if (!check_338(v, '', null)) {
     if (e === null) return false
-    check_335(v, p, e)
+    check_338(v, p, e)
     ok = false
   }
   return ok
 }
 
-function check_338(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_341(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(v === true)) {
     if (e === null) return false
@@ -9222,7 +9262,7 @@ function check_338(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function check_337(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_340(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!(isObject(v))) {
     if (e === null) return false
@@ -9238,41 +9278,12 @@ function check_337(v: unknown, p: string, e: SchemaError[] | null): boolean {
   }
   if (isObject(v)) {
     if (Object.hasOwn(v, "success")) {
-      if (!check_338(v["success"], '', null)) {
+      if (!check_341(v["success"], '', null)) {
         if (e === null) return false
-        check_338(v["success"], p + "/success", e)
+        check_341(v["success"], p + "/success", e)
         ok = false
       }
     }
-  }
-  return ok
-}
-
-function check_336(v: unknown, p: string, e: SchemaError[] | null): boolean {
-  let ok = true
-  if (!(Array.isArray(v))) {
-    if (e === null) return false
-    e.push({ path: p, keyword: "type", message: "not array", rule: "FL-2" })
-    ok = false
-  }
-  if (Array.isArray(v)) {
-    for (let i = 0; i < v.length; i++) {
-      if (!check_337(v[i], '', null)) {
-        if (e === null) return false
-        check_337(v[i], p + '/' + i, e)
-        ok = false
-      }
-    }
-  }
-  return ok
-}
-
-function check_340(v: unknown, p: string, e: SchemaError[] | null): boolean {
-  let ok = true
-  if (!(isObject(v))) {
-    if (e === null) return false
-    e.push({ path: p, keyword: "type", message: "not object", rule: "UA-1" })
-    ok = false
   }
   return ok
 }
@@ -9289,6 +9300,35 @@ function check_339(v: unknown, p: string, e: SchemaError[] | null): boolean {
       if (!check_340(v[i], '', null)) {
         if (e === null) return false
         check_340(v[i], p + '/' + i, e)
+        ok = false
+      }
+    }
+  }
+  return ok
+}
+
+function check_343(v: unknown, p: string, e: SchemaError[] | null): boolean {
+  let ok = true
+  if (!(isObject(v))) {
+    if (e === null) return false
+    e.push({ path: p, keyword: "type", message: "not object", rule: "UA-1" })
+    ok = false
+  }
+  return ok
+}
+
+function check_342(v: unknown, p: string, e: SchemaError[] | null): boolean {
+  let ok = true
+  if (!(Array.isArray(v))) {
+    if (e === null) return false
+    e.push({ path: p, keyword: "type", message: "not array", rule: "FL-2" })
+    ok = false
+  }
+  if (Array.isArray(v)) {
+    for (let i = 0; i < v.length; i++) {
+      if (!check_343(v[i], '', null)) {
+        if (e === null) return false
+        check_343(v[i], p + '/' + i, e)
         ok = false
       }
     }
@@ -9336,53 +9376,53 @@ function check_5(v: unknown, p: string, e: SchemaError[] | null): boolean {
       }
     }
     if (Object.hasOwn(v, "edges")) {
-      if (!check_83(v["edges"], '', null)) {
+      if (!check_85(v["edges"], '', null)) {
         if (e === null) return false
-        check_83(v["edges"], p + "/edges", e)
+        check_85(v["edges"], p + "/edges", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "visualProperties")) {
-      if (!check_85(v["visualProperties"], '', null)) {
+      if (!check_88(v["visualProperties"], '', null)) {
         if (e === null) return false
-        check_85(v["visualProperties"], p + "/visualProperties", e)
+        check_88(v["visualProperties"], p + "/visualProperties", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "nodeBypasses")) {
-      if (!check_320(v["nodeBypasses"], '', null)) {
+      if (!check_323(v["nodeBypasses"], '', null)) {
         if (e === null) return false
-        check_320(v["nodeBypasses"], p + "/nodeBypasses", e)
+        check_323(v["nodeBypasses"], p + "/nodeBypasses", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "edgeBypasses")) {
-      if (!check_322(v["edgeBypasses"], '', null)) {
+      if (!check_325(v["edgeBypasses"], '', null)) {
         if (e === null) return false
-        check_322(v["edgeBypasses"], p + "/edgeBypasses", e)
+        check_325(v["edgeBypasses"], p + "/edgeBypasses", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "visualEditorProperties")) {
-      if (!check_324(v["visualEditorProperties"], '', null)) {
+      if (!check_327(v["visualEditorProperties"], '', null)) {
         if (e === null) return false
-        check_324(v["visualEditorProperties"], p + "/visualEditorProperties", e)
+        check_327(v["visualEditorProperties"], p + "/visualEditorProperties", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "status")) {
-      if (!check_336(v["status"], '', null)) {
+      if (!check_339(v["status"], '', null)) {
         if (e === null) return false
-        check_336(v["status"], p + "/status", e)
+        check_339(v["status"], p + "/status", e)
         ok = false
       }
     }
   }
   if (isObject(v)) {
     for (const k of Object.keys(v)) {
-      if (!KEYS_32.has(k) && !check_339(v[k], '', null)) {
+      if (!KEYS_32.has(k) && !check_342(v[k], '', null)) {
         if (e === null) return false
-        check_339(v[k], p + pointer(k), e)
+        check_342(v[k], p + pointer(k), e)
         ok = false
       }
     }

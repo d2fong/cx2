@@ -136,6 +136,8 @@ const READ_FINDINGS: Readonly<Record<string, readonly string[]>> = {
   'cases/FL-1-NAN.cx2': ['FL-1'],
   'cases/FL-10-DEPTH-65.cx2': ['FL-10'],
   'cases/FL-8-LONE-SURROGATE.cx2': ['FL-8'],
+  'cases/FL-6-REPEATED-KEY-ESCAPED.cx2': ['FL-6'],
+  'cases/FL-6-REPEATED-KEY.cx2': ['FL-6'],
   'cases/FL-8-BOM.cx2': ['FL-8'],
   'cases/FL-8-UTF16.cx2': ['FL-8'],
   'cases/FL-8-LATIN1.cx2': ['FL-8'],
