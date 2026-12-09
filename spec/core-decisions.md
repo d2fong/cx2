@@ -8,6 +8,7 @@ who ruled what, which files the rules affect and what is not verified.
 
 | # | Question | Ruling (Dylan, 2026-12-03) |
 | --- | --- | --- |
+| Q28 | Which of the nine open "CX2 Visual Styles" rows (T234, cw/cx2 D-277) change the spec? (Dylan, 2026-12-09) | Items 1-8 as T234 proposed: no bezier or segment arrays, arrow shapes without `vee`, `COMPOUND_NODE_SHAPE` uppercase, label rotation and stacking density stay number, label background shape stays any (not read), custom graphics margins required, `NODE_BORDER_WIDTH` 0 or more. Item 9: Desktop's line styles, border styles and arrow shapes are valid, lowercased as ndex-object-model writes them (13, 12 and 9 values). Fallback to `solid` and `triangle` is agent advice, not ruled. |
 | Q27 | Do `COMPOUND_NODE_PADDING` and `EDGE_SELECTED` keep the Q25 types? (Dylan, 2026-12-08) | No. Both are any (not read) again. ndex-object-model lists them in `cx1CarryOverVPNames` and copies Desktop's string through: every Desktop 3.10.5 export in `evidence/desktop-custom-graphics-names/` writes `"10.0"` and `"false"`. `NODE_X/Y/Z_LOCATION` stay number: ndex-object-model 2.5.7 converts them; 2.5.2 copied them as strings. |
 | Q26 | Is a CSS named colour a valid colour? (Dylan, 2026-12-08) | Yes. Any of the 148 CSS Color 4 names. Lowercase only, `transparent` excluded, and custom graphics colours stay `#RRGGBB` (agent choices, not ruled). Cytoscape Web writes `"red"`; cytoscape.js reads names in any case. Desktop not run. |
 | Q25 | Which value types do the six "any (not read)" rows take that the "CX2 Visual Styles" page types? (Dylan, 2026-12-08) | `COMPOUND_NODE_PADDING` number, 0 or more. `NODE_X_LOCATION`, `NODE_Y_LOCATION`, `NODE_Z_LOCATION` number. `EDGE_SELECTED` boolean. `EDGE_SELECTED_PAINT` colour. `EDGE_STACKING` and `NODE_BORDER_WIDTH` keep the spec's types. `EDGE_SELECTED` takes P and D mappings, as `NODE_SELECTED` and every other boolean (agent choice, not ruled). |
@@ -94,14 +95,14 @@ takes the page's Desktop names, Desktop value conversions and `nodeImageFit`.
 | `NODE_X_LOCATION`, `NODE_Y_LOCATION`, `NODE_Z_LOCATION` | number | was any (not read) | Number (Q25). |
 | `EDGE_SELECTED` | boolean | any (not read) | Boolean (Q25); any (not read) again (Q27). |
 | `EDGE_SELECTED_PAINT` | colour | was any (not read) | Colour (Q25). |
-| `EDGE_BEZIER_POINT_DISTANCES`, `EDGE_BEZIER_POINT_WEIGHTS`, `EDGE_SEGMENT_DISTANCES`, `EDGE_SEGMENT_WEIGHTS` | properties, arrays of numbers, Desktop name `EDGE_BEND` | not in the table (ST-1) | Under verification. |
-| `EDGE_SOURCE_ARROW_SHAPE`, `EDGE_TARGET_ARROW_SHAPE` | text lists 13 values; schema lists 8, with `vee` | 13 values, no `vee` | Under verification. |
-| `COMPOUND_NODE_SHAPE` | text lists 9 lower-case shapes; schema lists `rectangle`, `round-rectangle` | 9 upper-case names | Under verification. |
-| `NODE_LABEL_ROTATION`, `EDGE_LABEL_ROTATION` | -360 to 360 | number | Under verification. |
-| `EDGE_STACKING_DENSITY` | 0 to 1 | number | Under verification. |
-| `NODE_LABEL_BACKGROUND_SHAPE`, `EDGE_LABEL_BACKGROUND_SHAPE` | `none`, `rectangle`, `round-rectangle` | any (not read) | Under verification. |
-| `NODE_CUSTOMGRAPHICS_POSITION_<i>` | `MARGIN_X`, `MARGIN_Y` optional | all 5 keys required | Under verification. |
-| `NODE_BORDER_STYLE`, `EDGE_LINE_STYLE` | Desktop-only values (`marquee_dash`, `zigzag` and others) | not listed | Under verification: what Desktop writes for them. |
+| `EDGE_BEZIER_POINT_DISTANCES`, `EDGE_BEZIER_POINT_WEIGHTS`, `EDGE_SEGMENT_DISTANCES`, `EDGE_SEGMENT_WEIGHTS` | properties, arrays of numbers, Desktop name `EDGE_BEND` | not in the table (ST-1) | Do not add (Q28). |
+| `EDGE_SOURCE_ARROW_SHAPE`, `EDGE_TARGET_ARROW_SHAPE` | text lists 13 values; schema lists 8, with `vee` | 13 values, no `vee` | Keep the 13 and add Desktop's 9 lowercased shapes; no `vee` (Q28). |
+| `COMPOUND_NODE_SHAPE` | text lists 9 lower-case shapes; schema lists `rectangle`, `round-rectangle` | 9 upper-case names | Keep (Q28). Desktop's full list not read. |
+| `NODE_LABEL_ROTATION`, `EDGE_LABEL_ROTATION` | -360 to 360 | number | Keep number (Q28). |
+| `EDGE_STACKING_DENSITY` | 0 to 1 | number | Keep number (Q28). |
+| `NODE_LABEL_BACKGROUND_SHAPE`, `EDGE_LABEL_BACKGROUND_SHAPE` | `none`, `rectangle`, `round-rectangle` | any (not read) | Keep any (not read) (Q28). |
+| `NODE_CUSTOMGRAPHICS_POSITION_<i>` | `MARGIN_X`, `MARGIN_Y` optional | all 5 keys required | Keep (Q28). |
+| `NODE_BORDER_STYLE`, `EDGE_LINE_STYLE` | Desktop-only values (`marquee_dash`, `zigzag` and others) | added | Desktop writes each name lowercased; added to the enums (Q28). |
 | `EDGE_CURVE_STYLE` | Desktop name `EDGE_BEND` | Desktop name column copies the page | Under verification. |
 | `NODE_LABEL_FONT_FACE` | `FONT_NAME` not listed | `FONT_NAME` optional | Keep the spec; the page lists it for `EDGE_LABEL_FONT_FACE`. |
 | `nodeImageFit` | an editor property | was not listed; the element was closed | Added as a switch (ST-12). Its default and Desktop's handling are not verified. |

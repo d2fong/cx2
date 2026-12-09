@@ -807,7 +807,20 @@
       "enum": [
         "solid",
         "dotted",
-        "dashed"
+        "dashed",
+        "equal_dash",
+        "dash_dot",
+        "zigzag",
+        "sinewave",
+        "vertical_slash",
+        "forward_slash",
+        "backward_slash",
+        "contiguous_arrow",
+        "separate_arrow",
+        "marquee_dash",
+        "marquee_equal",
+        "marquee_dash_dot",
+        "parallel_lines"
       ]
     },
     "value_borderStyle": {
@@ -816,7 +829,19 @@
         "solid",
         "dotted",
         "dashed",
-        "double"
+        "double",
+        "equal_dash",
+        "dash_dot",
+        "zigzag",
+        "sinewave",
+        "vertical_slash",
+        "forward_slash",
+        "backward_slash",
+        "contiguous_arrow",
+        "separate_arrow",
+        "marquee_dash",
+        "marquee_equal",
+        "marquee_dash_dot"
       ]
     },
     "value_arrowShape": {
@@ -834,7 +859,16 @@
         "open_square",
         "open_delta",
         "cross_open_delta",
-        "none"
+        "none",
+        "half_circle",
+        "open_half_circle",
+        "half_top",
+        "half_bottom",
+        "delta_short_1",
+        "delta_short_2",
+        "arrow_short",
+        "diamond_short_1",
+        "diamond_short_2"
       ]
     },
     "value_arrowFill": {

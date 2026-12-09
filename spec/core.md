@@ -357,9 +357,9 @@ The Desktop name column is informative. It gives the name Cytoscape Desktop uses
 | boolean | `true` or `false` (`"true"` is invalid). |
 | any (not read) | Any non-null JSON value (the core does not interpret it). |
 | node shape | `rectangle`, `diamond`, `ellipse`, `hexagon`, `octagon`, `parallelogram`, `round-rectangle`, `triangle`, `vee` |
-| line style | `solid`, `dotted`, `dashed` |
-| border style | `solid`, `dotted`, `dashed`, `double` |
-| arrow shape | `triangle`, `circle`, `diamond`, `square`, `tee`, `arrow`, `triangle-cross`, `open_circle`, `open_diamond`, `open_square`, `open_delta`, `cross_open_delta`, `none` |
+| line style | `solid`, `dotted`, `dashed`. Desktop styles (below): `equal_dash`, `dash_dot`, `zigzag`, `sinewave`, `vertical_slash`, `forward_slash`, `backward_slash`, `contiguous_arrow`, `separate_arrow`, `marquee_dash`, `marquee_equal`, `marquee_dash_dot`, `parallel_lines` |
+| border style | `solid`, `dotted`, `dashed`, `double`. Desktop styles (below): `equal_dash`, `dash_dot`, `zigzag`, `sinewave`, `vertical_slash`, `forward_slash`, `backward_slash`, `contiguous_arrow`, `separate_arrow`, `marquee_dash`, `marquee_equal`, `marquee_dash_dot` |
+| arrow shape | `triangle`, `circle`, `diamond`, `square`, `tee`, `arrow`, `triangle-cross`, `open_circle`, `open_diamond`, `open_square`, `open_delta`, `cross_open_delta`, `none`. Desktop shapes (below): `half_circle`, `open_half_circle`, `half_top`, `half_bottom`, `delta_short_1`, `delta_short_2`, `arrow_short`, `diamond_short_1`, `diamond_short_2` |
 | arrow fill | `filled`, `hollow` |
 | curve style | `straight`, `segments`, `bezier`, `unbundled-bezier` |
 | visibility | `element`, `none` |
@@ -367,6 +367,14 @@ The Desktop name column is informative. It gives the name Cytoscape Desktop uses
 | compound node shape | `RECTANGLE`, `ROUND_RECTANGLE`, `TRIANGLE`, `PARALLELOGRAM`, `DIAMOND`, `ELLIPSE`, `HEXAGON`, `OCTAGON`, `VEE` (uppercase with underscores; `round-rectangle` is invalid) |
 | control points | Array of control-point objects (below); `[]` is valid. |
 | object value types | Structured objects defined in the tables below (no unknown keys permitted). |
+
+**Desktop styles and shapes:**
+- The Desktop values in the line style, border style and arrow shape rows are valid. Cytoscape Desktop 3.10.5 writes them.
+- Each is the Desktop name lowercased, as ndex-object-model 2.5.7 writes it. `MARQUEE_DASH` becomes `marquee_dash`.
+- ndex-object-model renames six: `LONG_DASH` to `dashed`, `DOT` to `dotted`, border `PARALLEL_LINES` to `double`, `DELTA` to `triangle`, `CROSS_DELTA` to `triangle-cross`, `T` to `tee`.
+- The upper-case Desktop name (`MARQUEE_DASH`) is invalid.
+- **Importer advice:** a reader that cannot draw a Desktop style SHOULD draw `solid`; one that cannot draw a Desktop arrow shape SHOULD draw `triangle`. Cytoscape Web draws an unknown line style solid (`unsupported-line-type`).
+- Sources: `DVisualLexicon`, `LineTypeVisualProperty` and `ArrowShapeVisualProperty` in Desktop 3.10.5; ndex-object-model 2.5.7 `CXToCX2VisualPropertyConverter`. Read from bytecode, not run.
 
 **Named colours:**
 - A colour MAY be one of the 148 named colours of CSS Color Module Level 4, §6.1 (<https://www.w3.org/TR/css-color-4/#named-colors>), such as `red` or `rebeccapurple`.

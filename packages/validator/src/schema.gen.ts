@@ -2052,9 +2052,9 @@ function check_100(v: unknown, p: string, e: SchemaError[] | null): boolean {
 
 function ref__defs_value_borderStyle(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
-  if (!(v === "solid" || v === "dotted" || v === "dashed" || v === "double")) {
+  if (!(v === "solid" || v === "dotted" || v === "dashed" || v === "double" || v === "equal_dash" || v === "dash_dot" || v === "zigzag" || v === "sinewave" || v === "vertical_slash" || v === "forward_slash" || v === "backward_slash" || v === "contiguous_arrow" || v === "separate_arrow" || v === "marquee_dash" || v === "marquee_equal" || v === "marquee_dash_dot")) {
     if (e === null) return false
-    e.push({ path: p, keyword: "enum", message: "not one of \"solid\", \"dotted\", \"dashed\", \"double\"", rule: "ST-3" })
+    e.push({ path: p, keyword: "enum", message: "not one of \"solid\", \"dotted\", \"dashed\", \"double\", \"equal_dash\", \"dash_dot\", \"zigzag\", \"sinewave\", \"vertical_slash\", \"forward_slash\", \"backward_slash\", \"contiguous_arrow\", \"separate_arrow\", \"marquee_dash\", \"marquee_equal\", \"marquee_dash_dot\"", rule: "ST-3" })
     ok = false
   }
   return ok
@@ -3479,9 +3479,9 @@ function check_127(v: unknown, p: string, e: SchemaError[] | null): boolean {
 
 function ref__defs_value_lineStyle(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
-  if (!(v === "solid" || v === "dotted" || v === "dashed")) {
+  if (!(v === "solid" || v === "dotted" || v === "dashed" || v === "equal_dash" || v === "dash_dot" || v === "zigzag" || v === "sinewave" || v === "vertical_slash" || v === "forward_slash" || v === "backward_slash" || v === "contiguous_arrow" || v === "separate_arrow" || v === "marquee_dash" || v === "marquee_equal" || v === "marquee_dash_dot" || v === "parallel_lines")) {
     if (e === null) return false
-    e.push({ path: p, keyword: "enum", message: "not one of \"solid\", \"dotted\", \"dashed\"", rule: "ST-3" })
+    e.push({ path: p, keyword: "enum", message: "not one of \"solid\", \"dotted\", \"dashed\", \"equal_dash\", \"dash_dot\", \"zigzag\", \"sinewave\", \"vertical_slash\", \"forward_slash\", \"backward_slash\", \"contiguous_arrow\", \"separate_arrow\", \"marquee_dash\", \"marquee_equal\", \"marquee_dash_dot\", \"parallel_lines\"", rule: "ST-3" })
     ok = false
   }
   return ok
@@ -3499,9 +3499,9 @@ function check_128(v: unknown, p: string, e: SchemaError[] | null): boolean {
 
 function ref__defs_value_arrowShape(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
-  if (!(v === "triangle" || v === "circle" || v === "diamond" || v === "square" || v === "tee" || v === "arrow" || v === "triangle-cross" || v === "open_circle" || v === "open_diamond" || v === "open_square" || v === "open_delta" || v === "cross_open_delta" || v === "none")) {
+  if (!(v === "triangle" || v === "circle" || v === "diamond" || v === "square" || v === "tee" || v === "arrow" || v === "triangle-cross" || v === "open_circle" || v === "open_diamond" || v === "open_square" || v === "open_delta" || v === "cross_open_delta" || v === "none" || v === "half_circle" || v === "open_half_circle" || v === "half_top" || v === "half_bottom" || v === "delta_short_1" || v === "delta_short_2" || v === "arrow_short" || v === "diamond_short_1" || v === "diamond_short_2")) {
     if (e === null) return false
-    e.push({ path: p, keyword: "enum", message: "not one of \"triangle\", \"circle\", \"diamond\", \"square\", \"tee\", \"arrow\", \"triangle-cross\", \"open_circle\", \"open_diamond\", \"open_square\", \"open_delta\", \"cross_open_delta\", \"none\"", rule: "ST-3" })
+    e.push({ path: p, keyword: "enum", message: "not one of \"triangle\", \"circle\", \"diamond\", \"square\", \"tee\", \"arrow\", \"triangle-cross\", \"open_circle\", \"open_diamond\", \"open_square\", \"open_delta\", \"cross_open_delta\", \"none\", \"half_circle\", \"open_half_circle\", \"half_top\", \"half_bottom\", \"delta_short_1\", \"delta_short_2\", \"arrow_short\", \"diamond_short_1\", \"diamond_short_2\"", rule: "ST-3" })
     ok = false
   }
   return ok

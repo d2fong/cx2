@@ -884,6 +884,46 @@
       "note": "EDGE_SELECTED_PAINT #ff0000: lower-case hex digits are valid."
     },
     {
+      "file": "cases/ST-3-BORDER-STYLE-DESKTOP.cx2",
+      "expect": "valid",
+      "targets": [
+        "ST-3"
+      ],
+      "note": "NODE_BORDER_STYLE \"marquee_dash\": a Desktop style (Q28)."
+    },
+    {
+      "file": "cases/ST-3-BORDER-STYLE-DESKTOP-UPPER.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-3"
+      ],
+      "note": "NODE_BORDER_STYLE \"MARQUEE_DASH\": Desktop styles are lowercase."
+    },
+    {
+      "file": "cases/ST-3-LINE-STYLE-DESKTOP.cx2",
+      "expect": "valid",
+      "targets": [
+        "ST-3"
+      ],
+      "note": "EDGE_LINE_STYLE \"parallel_lines\": a Desktop style; edges keep the Desktop name (Q28)."
+    },
+    {
+      "file": "cases/ST-3-ARROW-SHAPE-DESKTOP.cx2",
+      "expect": "valid",
+      "targets": [
+        "ST-3"
+      ],
+      "note": "EDGE_TARGET_ARROW_SHAPE \"delta_short_1\": a Desktop shape (Q28)."
+    },
+    {
+      "file": "cases/ST-3-ARROW-SHAPE-VEE.cx2",
+      "expect": "invalid",
+      "rules": [
+        "ST-3"
+      ],
+      "note": "EDGE_TARGET_ARROW_SHAPE \"vee\": in the page schema, not in Web or Desktop (Q28)."
+    },
+    {
       "file": "cases/ST-3-COLOR-NAME-UPPERCASE.cx2",
       "expect": "invalid",
       "rules": [
