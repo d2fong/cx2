@@ -5,7 +5,7 @@
 //
 // Exit 0 and <out.cx2> written when the input is valid core CX2. Exit 1 and
 // no file when the importer refuses it; each error goes to stderr. Exit 2 on
-// bad usage. This is the `--command` contract of tools/import-run.mjs.
+// bad usage or an unreadable input file. This is the `--command` contract of tools/import-run.mjs.
 
 import { readFileSync, writeFileSync } from 'node:fs'
 
@@ -17,11 +17,21 @@ if (input === undefined || output === undefined || rest.length > 0) {
   process.exit(2)
 }
 
-const result = importCx2(readFileSync(input))
+let bytes: Uint8Array
+try {
+  bytes = readFileSync(input)
+} catch (e) {
+  process.stderr.write(`${input}: cannot read: ${(e as Error).message}\n`)
+  process.exit(2)
+}
+
+const result = importCx2(bytes)
 if (result.model === undefined) {
   for (const d of result.diagnostics) {
     if (d.severity === 'error') {
-      process.stderr.write(`${input}: ${d.rule} ${d.path || '/'}: ${d.message}\n`)
+      process.stderr.write(
+        `${input}: ${d.rule} ${d.path || '/'}: ${d.message}\n`,
+      )
     }
   }
   process.exit(1)

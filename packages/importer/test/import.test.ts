@@ -55,7 +55,7 @@ const declared = doc(
       },
     ],
   },
-  { networkAttributes: [{ title: 'net', }] },
+  { networkAttributes: [{ title: 'net' }] },
   {
     nodes: [
       { id: 1, v: { n: 'a', weight: null, score: 2.5 } },
@@ -63,7 +63,12 @@ const declared = doc(
       { id: 3, x: 0, y: 0, z: -1 },
     ],
   },
-  { edges: [{ id: 7, s: 1, t: 2, v: { i: 'pd' } }, { id: 8, s: 2, t: 3 }] },
+  {
+    edges: [
+      { id: 7, s: 1, t: 2, v: { i: 'pd' } },
+      { id: 8, s: 2, t: 3 },
+    ],
+  },
 )
 
 describe('importCx2 acceptance (EX-2)', () => {
@@ -126,7 +131,11 @@ describe('importCx2 absent values and defaults (EX-4)', () => {
     assert.equal(cellValue(nodeColumns.flag, cells, 'flag'), true)
     assert.equal(cellValue(nodeColumns.score, cells, 'score'), undefined)
     assert.equal(
-      cellValue(m.columns.edges.interaction, m.edges[1]?.cells ?? {}, 'interaction'),
+      cellValue(
+        m.columns.edges.interaction,
+        m.edges[1]?.cells ?? {},
+        'interaction',
+      ),
       'pp',
     )
   })
@@ -293,9 +302,7 @@ describe('exportCx2 (EX-1, EX-5)', () => {
   })
 
   it('round-trips an unknown aspect named __proto__ as data', () => {
-    const m = model(
-      JSON.parse('[{"CXVersion":"2.0"},{"__proto__":[{"k":1}]}]'),
-    )
+    const m = model(JSON.parse('[{"CXVersion":"2.0"},{"__proto__":[{"k":1}]}]'))
     assert.deepEqual(m.unknown, [{ name: '__proto__', elements: [{ k: 1 }] }])
     assert.deepEqual(again(m).unknown, m.unknown)
   })
