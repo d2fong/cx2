@@ -15,7 +15,7 @@
       "source": "NDEx network 2496d8c5-5c74-11ec-b3be-0ac135e8bacf, www.ndexbio.org, public. WikiPathways WP5049. Rights: CC0.",
       "core": "invalid",
       "streamable": "not-streamable",
-      "note": "COMPOUND_NODE_PADDING \"10.0\", EDGE_SELECTED \"false\" and NODE_X/Y/Z_LOCATION strings in the defaults and bypasses (ST-3). A core-invalid document is not streamable."
+      "note": "NODE_X/Y/Z_LOCATION strings in the defaults and bypasses (ST-3), from ndex-object-model 2.5.2, which copied them through as strings. A core-invalid document is not streamable."
     },
     {
       "file": "cfb7d52e-a2f2-11ed-9a1f-005056ae23aa.cx2",
@@ -25,15 +25,14 @@
       "streamableRules": [
         "SD-4"
       ],
-      "note": "COMPOUND_NODE_PADDING \"10.0\", EDGE_SELECTED \"false\" and NODE_X/Y/Z_LOCATION \"0.0\" in the defaults (ST-3). metaData declares 121 nodeBypasses elements; the file has no nodeBypasses aspect. NDEx served the same on 2026-12-03."
+      "note": "NODE_X/Y/Z_LOCATION \"0.0\" in the defaults (ST-3), from ndex-object-model 2.5.2. metaData declares 121 nodeBypasses elements; the file has no nodeBypasses aspect. NDEx served the same on 2026-12-03."
     },
     {
       "file": "Small_HCX_Example.cx2",
       "source": "cytoscape/cx, develop, examples/Small_HCX_Example.cx2",
-      "core": "invalid",
+      "core": "valid",
       "hcx": "valid",
-      "streamable": "not-streamable",
-      "note": "COMPOUND_NODE_PADDING \"30.0\" and EDGE_SELECTED \"false\" in the defaults (ST-3). A core-invalid document is not streamable."
+      "note": "COMPOUND_NODE_PADDING \"30.0\" and EDGE_SELECTED \"false\" are any (not read) (Q27)."
     },
     {
       "file": "gal-filtered-chart.cx2",

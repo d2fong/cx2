@@ -2615,26 +2615,6 @@ function check_118(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function ref__defs_value_compoundNodeShape(v: unknown, p: string, e: SchemaError[] | null): boolean {
-  let ok = true
-  if (!(v === "RECTANGLE" || v === "ROUND_RECTANGLE" || v === "TRIANGLE" || v === "PARALLELOGRAM" || v === "DIAMOND" || v === "ELLIPSE" || v === "HEXAGON" || v === "OCTAGON" || v === "VEE")) {
-    if (e === null) return false
-    e.push({ path: p, keyword: "enum", message: "not one of \"RECTANGLE\", \"ROUND_RECTANGLE\", \"TRIANGLE\", \"PARALLELOGRAM\", \"DIAMOND\", \"ELLIPSE\", \"HEXAGON\", \"OCTAGON\", \"VEE\"", rule: "ST-3" })
-    ok = false
-  }
-  return ok
-}
-
-function check_120(v: unknown, p: string, e: SchemaError[] | null): boolean {
-  let ok = true
-  if (!ref__defs_value_compoundNodeShape(v, '', null)) {
-    if (e === null) return false
-    ref__defs_value_compoundNodeShape(v, p, e)
-    ok = false
-  }
-  return ok
-}
-
 function ref__defs_value_unstated(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (check_11(v, '', null)) {
@@ -2645,11 +2625,31 @@ function ref__defs_value_unstated(v: unknown, p: string, e: SchemaError[] | null
   return ok
 }
 
-function check_121(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function check_120(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!ref__defs_value_unstated(v, '', null)) {
     if (e === null) return false
     ref__defs_value_unstated(v, p, e)
+    ok = false
+  }
+  return ok
+}
+
+function ref__defs_value_compoundNodeShape(v: unknown, p: string, e: SchemaError[] | null): boolean {
+  let ok = true
+  if (!(v === "RECTANGLE" || v === "ROUND_RECTANGLE" || v === "TRIANGLE" || v === "PARALLELOGRAM" || v === "DIAMOND" || v === "ELLIPSE" || v === "HEXAGON" || v === "OCTAGON" || v === "VEE")) {
+    if (e === null) return false
+    e.push({ path: p, keyword: "enum", message: "not one of \"RECTANGLE\", \"ROUND_RECTANGLE\", \"TRIANGLE\", \"PARALLELOGRAM\", \"DIAMOND\", \"ELLIPSE\", \"HEXAGON\", \"OCTAGON\", \"VEE\"", rule: "ST-3" })
+    ok = false
+  }
+  return ok
+}
+
+function check_121(v: unknown, p: string, e: SchemaError[] | null): boolean {
+  let ok = true
+  if (!ref__defs_value_compoundNodeShape(v, '', null)) {
+    if (e === null) return false
+    ref__defs_value_compoundNodeShape(v, p, e)
     ok = false
   }
   return ok
@@ -3197,16 +3197,16 @@ function ref__defs_nodeValues(v: unknown, p: string, e: SchemaError[] | null): b
       }
     }
     if (Object.hasOwn(v, "COMPOUND_NODE_PADDING")) {
-      if (!check_102(v["COMPOUND_NODE_PADDING"], '', null)) {
+      if (!check_120(v["COMPOUND_NODE_PADDING"], '', null)) {
         if (e === null) return false
-        check_102(v["COMPOUND_NODE_PADDING"], p + "/COMPOUND_NODE_PADDING", e)
+        check_120(v["COMPOUND_NODE_PADDING"], p + "/COMPOUND_NODE_PADDING", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "COMPOUND_NODE_SHAPE")) {
-      if (!check_120(v["COMPOUND_NODE_SHAPE"], '', null)) {
+      if (!check_121(v["COMPOUND_NODE_SHAPE"], '', null)) {
         if (e === null) return false
-        check_120(v["COMPOUND_NODE_SHAPE"], p + "/COMPOUND_NODE_SHAPE", e)
+        check_121(v["COMPOUND_NODE_SHAPE"], p + "/COMPOUND_NODE_SHAPE", e)
         ok = false
       }
     }
@@ -3218,9 +3218,9 @@ function ref__defs_nodeValues(v: unknown, p: string, e: SchemaError[] | null): b
       }
     }
     if (Object.hasOwn(v, "NODE_LABEL_BACKGROUND_SHAPE")) {
-      if (!check_121(v["NODE_LABEL_BACKGROUND_SHAPE"], '', null)) {
+      if (!check_120(v["NODE_LABEL_BACKGROUND_SHAPE"], '', null)) {
         if (e === null) return false
-        check_121(v["NODE_LABEL_BACKGROUND_SHAPE"], p + "/NODE_LABEL_BACKGROUND_SHAPE", e)
+        check_120(v["NODE_LABEL_BACKGROUND_SHAPE"], p + "/NODE_LABEL_BACKGROUND_SHAPE", e)
         ok = false
       }
     }
@@ -3943,9 +3943,9 @@ function ref__defs_edgeValues(v: unknown, p: string, e: SchemaError[] | null): b
       }
     }
     if (Object.hasOwn(v, "EDGE_LABEL_BACKGROUND_SHAPE")) {
-      if (!check_121(v["EDGE_LABEL_BACKGROUND_SHAPE"], '', null)) {
+      if (!check_120(v["EDGE_LABEL_BACKGROUND_SHAPE"], '', null)) {
         if (e === null) return false
-        check_121(v["EDGE_LABEL_BACKGROUND_SHAPE"], p + "/EDGE_LABEL_BACKGROUND_SHAPE", e)
+        check_120(v["EDGE_LABEL_BACKGROUND_SHAPE"], p + "/EDGE_LABEL_BACKGROUND_SHAPE", e)
         ok = false
       }
     }
@@ -3957,9 +3957,9 @@ function ref__defs_edgeValues(v: unknown, p: string, e: SchemaError[] | null): b
       }
     }
     if (Object.hasOwn(v, "EDGE_SELECTED")) {
-      if (!check_122(v["EDGE_SELECTED"], '', null)) {
+      if (!check_120(v["EDGE_SELECTED"], '', null)) {
         if (e === null) return false
-        check_122(v["EDGE_SELECTED"], p + "/EDGE_SELECTED", e)
+        check_120(v["EDGE_SELECTED"], p + "/EDGE_SELECTED", e)
         ok = false
       }
     }
@@ -6415,9 +6415,9 @@ function check_245(v: unknown, p: string, e: SchemaError[] | null): boolean {
 
 function check_256(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
-  if (!ref__defs_value_compoundNodeShape(v, '', null)) {
+  if (!ref__defs_value_unstated(v, '', null)) {
     if (e === null) return false
-    ref__defs_value_compoundNodeShape(v, p, e)
+    ref__defs_value_unstated(v, p, e)
     ok = false
   }
   return ok
@@ -6493,7 +6493,7 @@ function check_252(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function ref__defs_mapping_compoundNodeShape(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function ref__defs_mapping_unstated(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!check_138(v, '', null)) {
     if (e === null) return false
@@ -6515,9 +6515,9 @@ function ref__defs_mapping_compoundNodeShape(v: unknown, p: string, e: SchemaErr
 
 function check_251(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
-  if (!ref__defs_mapping_compoundNodeShape(v, '', null)) {
+  if (!ref__defs_mapping_unstated(v, '', null)) {
     if (e === null) return false
-    ref__defs_mapping_compoundNodeShape(v, p, e)
+    ref__defs_mapping_unstated(v, p, e)
     ok = false
   }
   return ok
@@ -6525,9 +6525,9 @@ function check_251(v: unknown, p: string, e: SchemaError[] | null): boolean {
 
 function check_262(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
-  if (!ref__defs_value_unstated(v, '', null)) {
+  if (!ref__defs_value_compoundNodeShape(v, '', null)) {
     if (e === null) return false
-    ref__defs_value_unstated(v, p, e)
+    ref__defs_value_compoundNodeShape(v, p, e)
     ok = false
   }
   return ok
@@ -6603,7 +6603,7 @@ function check_258(v: unknown, p: string, e: SchemaError[] | null): boolean {
   return ok
 }
 
-function ref__defs_mapping_unstated(v: unknown, p: string, e: SchemaError[] | null): boolean {
+function ref__defs_mapping_compoundNodeShape(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
   if (!check_138(v, '', null)) {
     if (e === null) return false
@@ -6625,9 +6625,9 @@ function ref__defs_mapping_unstated(v: unknown, p: string, e: SchemaError[] | nu
 
 function check_257(v: unknown, p: string, e: SchemaError[] | null): boolean {
   let ok = true
-  if (!ref__defs_mapping_unstated(v, '', null)) {
+  if (!ref__defs_mapping_compoundNodeShape(v, '', null)) {
     if (e === null) return false
-    ref__defs_mapping_unstated(v, p, e)
+    ref__defs_mapping_compoundNodeShape(v, p, e)
     ok = false
   }
   return ok
@@ -7323,16 +7323,16 @@ function check_136(v: unknown, p: string, e: SchemaError[] | null): boolean {
       }
     }
     if (Object.hasOwn(v, "COMPOUND_NODE_PADDING")) {
-      if (!check_199(v["COMPOUND_NODE_PADDING"], '', null)) {
+      if (!check_251(v["COMPOUND_NODE_PADDING"], '', null)) {
         if (e === null) return false
-        check_199(v["COMPOUND_NODE_PADDING"], p + "/COMPOUND_NODE_PADDING", e)
+        check_251(v["COMPOUND_NODE_PADDING"], p + "/COMPOUND_NODE_PADDING", e)
         ok = false
       }
     }
     if (Object.hasOwn(v, "COMPOUND_NODE_SHAPE")) {
-      if (!check_251(v["COMPOUND_NODE_SHAPE"], '', null)) {
+      if (!check_257(v["COMPOUND_NODE_SHAPE"], '', null)) {
         if (e === null) return false
-        check_251(v["COMPOUND_NODE_SHAPE"], p + "/COMPOUND_NODE_SHAPE", e)
+        check_257(v["COMPOUND_NODE_SHAPE"], p + "/COMPOUND_NODE_SHAPE", e)
         ok = false
       }
     }
@@ -7344,9 +7344,9 @@ function check_136(v: unknown, p: string, e: SchemaError[] | null): boolean {
       }
     }
     if (Object.hasOwn(v, "NODE_LABEL_BACKGROUND_SHAPE")) {
-      if (!check_257(v["NODE_LABEL_BACKGROUND_SHAPE"], '', null)) {
+      if (!check_251(v["NODE_LABEL_BACKGROUND_SHAPE"], '', null)) {
         if (e === null) return false
-        check_257(v["NODE_LABEL_BACKGROUND_SHAPE"], p + "/NODE_LABEL_BACKGROUND_SHAPE", e)
+        check_251(v["NODE_LABEL_BACKGROUND_SHAPE"], p + "/NODE_LABEL_BACKGROUND_SHAPE", e)
         ok = false
       }
     }
@@ -8558,9 +8558,9 @@ function check_281(v: unknown, p: string, e: SchemaError[] | null): boolean {
       }
     }
     if (Object.hasOwn(v, "EDGE_LABEL_BACKGROUND_SHAPE")) {
-      if (!check_257(v["EDGE_LABEL_BACKGROUND_SHAPE"], '', null)) {
+      if (!check_251(v["EDGE_LABEL_BACKGROUND_SHAPE"], '', null)) {
         if (e === null) return false
-        check_257(v["EDGE_LABEL_BACKGROUND_SHAPE"], p + "/EDGE_LABEL_BACKGROUND_SHAPE", e)
+        check_251(v["EDGE_LABEL_BACKGROUND_SHAPE"], p + "/EDGE_LABEL_BACKGROUND_SHAPE", e)
         ok = false
       }
     }
@@ -8572,9 +8572,9 @@ function check_281(v: unknown, p: string, e: SchemaError[] | null): boolean {
       }
     }
     if (Object.hasOwn(v, "EDGE_SELECTED")) {
-      if (!check_263(v["EDGE_SELECTED"], '', null)) {
+      if (!check_251(v["EDGE_SELECTED"], '', null)) {
         if (e === null) return false
-        check_263(v["EDGE_SELECTED"], p + "/EDGE_SELECTED", e)
+        check_251(v["EDGE_SELECTED"], p + "/EDGE_SELECTED", e)
         ok = false
       }
     }

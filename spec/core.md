@@ -284,7 +284,7 @@ The Desktop name column is informative. It gives the name Cytoscape Desktop uses
 | `NODE_CUSTOMGRAPHICS_<i>` | node | custom graphics | P, D | `NODE_CUSTOMGRAPHICS_<i>` |
 | `NODE_CUSTOMGRAPHICS_POSITION_<i>` | node | custom graphics position | P, D, C | `NODE_CUSTOMGRAPHICS_POSITION_<i>` |
 | `NODE_CUSTOMGRAPHICS_SIZE_<i>` | node | number, 0 or more | P, D, C | `NODE_CUSTOMGRAPHICS_SIZE_<i>` |
-| `COMPOUND_NODE_PADDING` | node | number, 0 or more | P, D, C | `COMPOUND_NODE_PADDING` |
+| `COMPOUND_NODE_PADDING` | node | any (not read) | P, D, C | `COMPOUND_NODE_PADDING` |
 | `COMPOUND_NODE_SHAPE` | node | compound node shape | P, D, C | `COMPOUND_NODE_SHAPE` |
 | `NODE_LABEL_BACKGROUND_OPACITY` | node | number, 0 to 1 | P, D, C | `NODE_LABEL_BACKGROUND_TRANSPARENCY` |
 | `NODE_LABEL_BACKGROUND_SHAPE` | node | any (not read) | P, D, C | `NODE_LABEL_BACKGROUND_SHAPE` |
@@ -324,7 +324,7 @@ The Desktop name column is informative. It gives the name Cytoscape Desktop uses
 | `EDGE_LABEL_BACKGROUND_OPACITY` | edge | number, 0 to 1 | P, D, C | `EDGE_LABEL_BACKGROUND_TRANSPARENCY` |
 | `EDGE_LABEL_BACKGROUND_SHAPE` | edge | any (not read) | P, D, C | `EDGE_LABEL_BACKGROUND_SHAPE` |
 | `EDGE_LABEL_POSITION` | edge | edge label position | P, D | `EDGE_LABEL_POSITION` |
-| `EDGE_SELECTED` | edge | boolean | P, D | `EDGE_SELECTED` |
+| `EDGE_SELECTED` | edge | any (not read) | P, D | `EDGE_SELECTED` |
 | `EDGE_SOURCE_ARROW_SELECTED_PAINT` | edge | colour | P, D, C | `EDGE_SOURCE_ARROW_SELECTED_PAINT` |
 | `EDGE_TARGET_ARROW_SELECTED_PAINT` | edge | colour | P, D, C | `EDGE_TARGET_ARROW_SELECTED_PAINT` |
 | `EDGE_STACKING` | edge | edge stacking | P, D, C | `EDGE_STACKING` |

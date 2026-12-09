@@ -789,11 +789,11 @@
     },
     {
       "file": "cases/ST-3-COMPOUND-NODE-PADDING.cx2",
-      "expect": "invalid",
-      "rules": [
+      "expect": "valid",
+      "targets": [
         "ST-3"
       ],
-      "note": "COMPOUND_NODE_PADDING -1: the type is number, 0 or more."
+      "note": "COMPOUND_NODE_PADDING -1: the property is any (not read), so any non-null value is valid (Q27)."
     },
     {
       "file": "cases/ST-3-COMPOUND-NODE-PADDING-ZERO.cx2",
@@ -801,7 +801,7 @@
       "targets": [
         "ST-3"
       ],
-      "note": "COMPOUND_NODE_PADDING 0, the lower bound."
+      "note": "COMPOUND_NODE_PADDING 0."
     },
     {
       "file": "cases/ST-3-NODE-X-LOCATION.cx2",
@@ -853,11 +853,11 @@
     },
     {
       "file": "cases/ST-3-EDGE-SELECTED.cx2",
-      "expect": "invalid",
-      "rules": [
+      "expect": "valid",
+      "targets": [
         "ST-3"
       ],
-      "note": "EDGE_SELECTED \"false\", as NDEx files write it: a string is not a boolean."
+      "note": "EDGE_SELECTED \"false\", as Desktop and NDEx files write it: any (not read), so valid (Q27)."
     },
     {
       "file": "cases/ST-3-EDGE-SELECTED-FALSE.cx2",

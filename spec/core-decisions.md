@@ -8,6 +8,7 @@ who ruled what, which files the rules affect and what is not verified.
 
 | # | Question | Ruling (Dylan, 2026-12-03) |
 | --- | --- | --- |
+| Q27 | Do `COMPOUND_NODE_PADDING` and `EDGE_SELECTED` keep the Q25 types? (Dylan, 2026-12-08) | No. Both are any (not read) again. ndex-object-model lists them in `cx1CarryOverVPNames` and copies Desktop's string through: every Desktop 3.10.5 export in `evidence/desktop-custom-graphics-names/` writes `"10.0"` and `"false"`. `NODE_X/Y/Z_LOCATION` stay number: ndex-object-model 2.5.7 converts them; 2.5.2 copied them as strings. |
 | Q26 | Is a CSS named colour a valid colour? (Dylan, 2026-12-08) | Yes. Any of the 148 CSS Color 4 names. Lowercase only, `transparent` excluded, and custom graphics colours stay `#RRGGBB` (agent choices, not ruled). Cytoscape Web writes `"red"`; cytoscape.js reads names in any case. Desktop not run. |
 | Q25 | Which value types do the six "any (not read)" rows take that the "CX2 Visual Styles" page types? (Dylan, 2026-12-08) | `COMPOUND_NODE_PADDING` number, 0 or more. `NODE_X_LOCATION`, `NODE_Y_LOCATION`, `NODE_Z_LOCATION` number. `EDGE_SELECTED` boolean. `EDGE_SELECTED_PAINT` colour. `EDGE_STACKING` and `NODE_BORDER_WIDTH` keep the spec's types. `EDGE_SELECTED` takes P and D mappings, as `NODE_SELECTED` and every other boolean (agent choice, not ruled). |
 | Q24 | Is a numeric string a valid default for a number column? | No. The published example `"v": "0.0"` on a `double` is invalid (NW-11). NDEx fails to cast it when an element uses the default (`AttributeDeclaredAspect.java:142-164`, from source, not run). |
@@ -20,7 +21,7 @@ who ruled what, which files the rules affect and what is not verified.
 | Q17 | May `attributeDeclarations` declare columns for another aspect? | Yes. The element takes any other key, with an object as its value. The core does not read inside it. This follows the published page. |
 | Q16 | Must an element use the alias when its column has one? | Yes. The column name is then invalid as a key in `v` (NW-10). This follows the published page. No tool read rejects the name. |
 | Q1 | Which `CXVersion` values are valid? | Any `2.x`. The schema pattern is `^2\.[0-9]+$`. |
-| Q8 | The value type of the properties with none. | 20 rows take the type every fixture value has. 8 rows were "any (not read)": real NDEx files hold off-type values there. Q25 typed 6 of them; 2 remain (`NODE_LABEL_BACKGROUND_SHAPE`, `EDGE_LABEL_BACKGROUND_SHAPE`). `EDGE_STACKING`, `COMPOUND_NODE_SHAPE`, `EDGE_CONTROL_POINTS` and the edge label anchors come from Desktop's source (cytoscape-api and cytoscape-impl 3.10.4, ndex-object-model 2.5.7), read 2026-12-03. |
+| Q8 | The value type of the properties with none. | 20 rows take the type every fixture value has. 8 rows were "any (not read)": real NDEx files hold off-type values there. Q25 typed 6 of them; Q27 returned 2; 4 remain (`NODE_LABEL_BACKGROUND_SHAPE`, `EDGE_LABEL_BACKGROUND_SHAPE`). `EDGE_STACKING`, `COMPOUND_NODE_SHAPE`, `EDGE_CONTROL_POINTS` and the edge label anchors come from Desktop's source (cytoscape-api and cytoscape-impl 3.10.4, ndex-object-model 2.5.7), read 2026-12-03. |
 | Q13 | Is there a range for node and edge ids? | -(2^53 - 1) to 2^53 - 1, as for `long` (NW-1). The schema enforces it. |
 | Q12 | Which column types does a passthrough mapping read? | The table under ST-9, by value type. Two entries differ from `checkMappingRules.ts:36-98` and need a Desktop check (Not verified). |
 | Q11 | Which other objects are closed? | Every object the document defines, including each nested visual property value. FL-6 lists the places left open and why. |
@@ -89,9 +90,9 @@ takes the page's Desktop names, Desktop value conversions and `nodeImageFit`.
 | --- | --- | --- | --- |
 | `EDGE_STACKING` | `none`, `AUTO_BEND` | `AUTO_BEND`, `HAYSTACK` | Keep the spec (Q25). |
 | `NODE_BORDER_WIDTH` | number above 0 | number, 0 or more | Keep the spec (Q25). |
-| `COMPOUND_NODE_PADDING` | number, 0 or more | was any (not read) | Number, 0 or more (Q25). |
+| `COMPOUND_NODE_PADDING` | number, 0 or more | any (not read) | Number, 0 or more (Q25); any (not read) again (Q27). |
 | `NODE_X_LOCATION`, `NODE_Y_LOCATION`, `NODE_Z_LOCATION` | number | was any (not read) | Number (Q25). |
-| `EDGE_SELECTED` | boolean | was any (not read) | Boolean (Q25). |
+| `EDGE_SELECTED` | boolean | any (not read) | Boolean (Q25); any (not read) again (Q27). |
 | `EDGE_SELECTED_PAINT` | colour | was any (not read) | Colour (Q25). |
 | `EDGE_BEZIER_POINT_DISTANCES`, `EDGE_BEZIER_POINT_WEIGHTS`, `EDGE_SEGMENT_DISTANCES`, `EDGE_SEGMENT_WEIGHTS` | properties, arrays of numbers, Desktop name `EDGE_BEND` | not in the table (ST-1) | Under verification. |
 | `EDGE_SOURCE_ARROW_SHAPE`, `EDGE_TARGET_ARROW_SHAPE` | text lists 13 values; schema lists 8, with `vee` | 13 values, no `vee` | Under verification. |
@@ -120,20 +121,15 @@ repo.
 - `evidence/fixtures/cx2/with-groups.valid.cx2` breaks NW-14: it declares network `version` as `integer`.
 - `large-network.valid.cx2`, `medium-network.valid.cx2` and `with-visual-style.valid.cx2` in `evidence/fixtures/cx2` break the closed `visualProperties` element: it holds `properties`, `mappings` and `dependencies`.
 
-The Q25 types (2026-12-08) make these files invalid (ST-3). Searched: every file under `conformance/`, and `test/fixtures` of the `cx2` TypeScript package. The git-ignored large fixtures there were not searched.
+The Q25 types (2026-12-08) make these files invalid (ST-3), after Q26 and Q27. Searched: every file under `conformance/`, and `test/fixtures` of the `cx2` TypeScript package. The git-ignored large fixtures there were not searched.
 
 | File | Values |
 | --- | --- |
-| `conformance/real/2496d8c5-5c74-11ec-b3be-0ac135e8bacf.cx2` | `COMPOUND_NODE_PADDING` `"10.0"`, `EDGE_SELECTED` `"false"`, `NODE_X_LOCATION`, `NODE_Y_LOCATION` `"0.0"`, `NODE_Z_LOCATION` `"0.0"` in the default, and 41 more `NODE_Z_LOCATION` strings (`"28672.0"`, `"32768.0"`) |
-| `conformance/real/cfb7d52e-a2f2-11ed-9a1f-005056ae23aa.cx2` | `COMPOUND_NODE_PADDING` `"10.0"`, `EDGE_SELECTED` `"false"`, `NODE_X_LOCATION`, `NODE_Y_LOCATION`, `NODE_Z_LOCATION` `"0.0"` |
-| `conformance/real/Small_HCX_Example.cx2` | `COMPOUND_NODE_PADDING` `"10.0"`, `EDGE_SELECTED` `"false"` |
-| `conformance/real/multi-style.cx2` (Cytoscape Web export) | `EDGE_SELECTED_PAINT` `"red"`, three times |
-| `evidence/fixtures/cx2/images.valid.cx2`, `svg-passthrough.valid.cx2` | `COMPOUND_NODE_PADDING` `"10.0"`, `EDGE_SELECTED` `"false"` |
-| `cx2` package `test/fixtures/ndex`: `1366ba85-…hcx.valid.cx2`, `88521140-….valid.cx2`, `a5bf5dc8-….valid.cx2`, `d3030388-….valid.filters.cx2` | `COMPOUND_NODE_PADDING` `"10.0"`, `EDGE_SELECTED` `"false"` |
-| `cx2` package `test/fixtures/ndex`: `a9763574-….valid.cx2`, `cfb7d52e-…hcx.valid.cx2`, `2496d8c5-….valid.cx2` | As the two NDEx files above |
-| `cx2` package `test/fixtures/cytoscape-web/multi-style.cx2` | `EDGE_SELECTED_PAINT` `"red"` |
+| `conformance/real/2496d8c5-5c74-11ec-b3be-0ac135e8bacf.cx2` | `NODE_X_LOCATION`, `NODE_Y_LOCATION`, `NODE_Z_LOCATION` `"0.0"` in the default, and 41 more `NODE_Z_LOCATION` strings (`"28672.0"`, `"32768.0"`) |
+| `conformance/real/cfb7d52e-a2f2-11ed-9a1f-005056ae23aa.cx2` | `NODE_X_LOCATION`, `NODE_Y_LOCATION`, `NODE_Z_LOCATION` `"0.0"` |
+| `cx2` package `test/fixtures/ndex`: `a9763574-….valid.cx2`, `cfb7d52e-…hcx.valid.cx2`, `2496d8c5-….valid.cx2` | As the two NDEx files above (not re-checked after Q27) |
 
-The four `conformance/real` files now expect core `invalid`, and so not streamable. `conformance/core/cases/ST-3-*` hold one invalid and one boundary-valid case per typed property.
+The two NDEx files in `conformance/real` expect core `invalid`, and so not streamable. `multi-style.cx2` (Q26) and `Small_HCX_Example.cx2` (Q27) are valid. `conformance/core/cases/ST-3-*` hold one invalid and one boundary-valid case per typed property; the `COMPOUND_NODE_PADDING` and `EDGE_SELECTED` cases are valid since Q27.
 
 ## Not verified
 

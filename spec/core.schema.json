@@ -1183,7 +1183,7 @@
           "$ref": "#/$defs/value_nonNegative"
         },
         "COMPOUND_NODE_PADDING": {
-          "$ref": "#/$defs/value_nonNegative"
+          "$ref": "#/$defs/value_unstated"
         },
         "COMPOUND_NODE_SHAPE": {
           "$ref": "#/$defs/value_compoundNodeShape"
@@ -1385,7 +1385,7 @@
           "$ref": "#/$defs/value_edgeLabelPosition"
         },
         "EDGE_SELECTED": {
-          "$ref": "#/$defs/value_boolean"
+          "$ref": "#/$defs/value_unstated"
         },
         "EDGE_SOURCE_ARROW_SELECTED_PAINT": {
           "$ref": "#/$defs/value_color"
@@ -3052,7 +3052,7 @@
               "$ref": "#/$defs/mapping_nonNegative"
             },
             "COMPOUND_NODE_PADDING": {
-              "$ref": "#/$defs/mapping_nonNegative"
+              "$ref": "#/$defs/mapping_unstated"
             },
             "COMPOUND_NODE_SHAPE": {
               "$ref": "#/$defs/mapping_compoundNodeShape"
@@ -3253,7 +3253,7 @@
               "$ref": "#/$defs/steplessMapping_edgeLabelPosition"
             },
             "EDGE_SELECTED": {
-              "$ref": "#/$defs/mapping_boolean"
+              "$ref": "#/$defs/mapping_unstated"
             },
             "EDGE_SOURCE_ARROW_SELECTED_PAINT": {
               "$ref": "#/$defs/mapping_color"
