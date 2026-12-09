@@ -1,0 +1,21 @@
+{
+  "name": "cx2-importer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Example CX2 importer and exporter built from spec/core.md section 6 in this repo. TypeScript, no runtime dependencies.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "bin": {
+    "cx2-import": "./bin/cx2-import.ts"
+  },
+  "scripts": {
+    "test": "node --test 'test/*.test.ts'",
+    "import": "node bin/cx2-import.ts"
+  }
+}

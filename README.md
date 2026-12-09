@@ -31,6 +31,7 @@ Unofficial draft specification (`0.1.0-draft`) of the **CX2 network file format*
   - `schema.mjs`: a second JSON Schema 2020-12 evaluator with no dependencies. `run.mjs` runs `core.schema.json` under both `ajv` and `schema.mjs` on every case, and fails when the two verdicts differ.
 - `packages/`
   - `validator/`: example validator in TypeScript: every rule, no runtime dependencies, passes all 253 cases
+  - `importer/`: example importer and exporter in TypeScript: the section 6 import model as plain JSON, a `cx2-import <in> <out>` CLI, passes the importer conformance run
 - `VERSION`: specification version (distinct from a document's `CXVersion`)
 
 ---
@@ -42,7 +43,7 @@ npm install
 npm test
 ```
 
-CI: `.github/workflows/test.yml` runs `npm ci` and `npm test` at the root, then `npm test` in `packages/validator`, on Node 22 and 24, on every push and pull request to `main`.
+CI: `.github/workflows/test.yml` runs `npm ci` and `npm test` at the root, then `npm test` in `packages/validator` and `packages/importer`, on Node 22 and 24, on every push and pull request to `main`.
 
 Check a single file:
 
@@ -125,11 +126,11 @@ A validator that reports rule IDs MUST NOT report a rule a case lists in `target
 2. Build a command that imports a CX2 file and exports it again: `<cmd> <in.cx2> <out.cx2>`, exit `0` on success.
 3. Run `node tools/import-run.mjs --command '<cmd> {in} {out}'`.
 
-The run takes every case whose core result is `valid`, from every manifest. A case fails when the importer refuses it (`EX-2`), when the export is invalid (`EX-1`), or when the export's model differs from the case's (`EX-5`). `tools/model.mjs` reads both models. The run cannot see drop reports, so a case with a reported drop (`EX-3`) fails; list those yourself. `npm test` runs it with the reference round trip in `tools/roundtrip.mjs`, plus self-checks that the model comparison catches each loss `EX-3` and `EX-4` forbid.
+The run takes every case whose core result is `valid`, from every manifest. A case fails when the importer refuses it (`EX-2`), when the export is invalid (`EX-1`), or when the export's model differs from the case's (`EX-5`). `tools/model.mjs` reads both models. The run cannot see drop reports, so a case with a reported drop (`EX-3`) fails; list those yourself. `npm test` runs it twice with [`packages/importer`](packages/importer/): in process, plus self-checks that the model comparison catches each loss `EX-3` and `EX-4` forbid, then through the package's CLI with `--command`. That CLI is a worked example of step 2.
 
 ---
 
 ## Not in this draft
 
 - Extension specifications for `cyWebVisualStyles`, `tableVisualProperties`, and `cySubNetworks`.
-- Reference implementations (`packages/` is reserved for them).
+- Reference implementations. `packages/validator` and `packages/importer` are examples, not references.

@@ -5,7 +5,7 @@ Example validator for the CX2 spec in this repository. It shows one way to imple
 - TypeScript, no runtime dependencies. Node 22.18 or later runs the `.ts` files directly.
 - Passes all 253 cases in `conformance/` (159 core, 33 streamable, 21 HCX, 40 custom graphics).
 - Not normative. Where it and `spec/` disagree, `spec/` wins.
-- Copied from `src/spec/` of cw/cx2, a private TypeScript package for CX2 documents. Its importer (`importSpec`) stays there, because it builds that package's document model.
+- Copied from `src/spec/` of cw/cx2, a private TypeScript package for CX2 documents. Its importer (`importSpec`) stays there, because it builds that package's document model. [`packages/importer`](../importer/) is this repo's example importer.
 
 ## Use
 

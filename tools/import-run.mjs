@@ -1,9 +1,10 @@
 // Importer conformance run (core.md section 6, EX-2 to EX-5). Every case
 // whose core result is valid goes through an importer and its exporter; the
 // output must be valid and hold the same model (tools/model.mjs).
-// Usage: node tools/import-run.mjs                      the reference round trip (tools/roundtrip.mjs)
+// Usage: node tools/import-run.mjs                      packages/importer in process, plus self-checks
 //        node tools/import-run.mjs --command '<cmd>'    any importer: {in} and {out} name the files
 // With --command, a non-zero exit or no output file counts as a refusal (EX-2).
+// npm test runs both: in process, and --command with packages/importer's CLI.
 // The run cannot see an importer's drop reports: a case with a reported drop
 // (EX-3) fails here, and the implementer lists it.
 
@@ -14,7 +15,7 @@ import { fileURLToPath } from 'node:url'
 import { dirname, join, resolve } from 'node:path'
 import { checkCore } from './core.mjs'
 import { compareModels } from './model.mjs'
-import { roundTrip } from './roundtrip.mjs'
+import { exportCx2, importCx2 } from '../packages/importer/src/index.ts'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'conformance')
 const load = (dir) => JSON.parse(readFileSync(join(root, dir, 'manifest.json'), 'utf8'))
@@ -36,8 +37,11 @@ const command = flag === -1 ? undefined : process.argv[flag + 1]
 const work = command === undefined ? undefined : mkdtempSync(join(tmpdir(), 'cx2-import-'))
 
 /** The exported text for one case, or undefined when the importer refuses it. */
-function importAndExport(path, doc, i) {
-  if (command === undefined) return JSON.stringify(roundTrip(doc))
+function importAndExport(path, i) {
+  if (command === undefined) {
+    const result = importCx2(readFileSync(path))
+    return result.model === undefined ? undefined : exportCx2(result.model)
+  }
   const out = join(work, `${i}.cx2`)
   const cmd = command.replaceAll('{in}', JSON.stringify(path)).replaceAll('{out}', JSON.stringify(out))
   const run = spawnSync(cmd, { shell: true, stdio: ['ignore', 'ignore', 'inherit'] })
@@ -62,7 +66,7 @@ cases.forEach((path, i) => {
     failures.push(`${name}: listed as core-valid, got ${core.problems.slice(0, 3).join('; ')}`)
     return
   }
-  const reason = check(core.doc, importAndExport(path, core.doc, i))
+  const reason = check(core.doc, importAndExport(path, i))
   if (reason !== undefined) failures.push(`${name}: ${reason}`)
 })
 

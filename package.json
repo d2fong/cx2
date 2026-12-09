@@ -4,7 +4,7 @@
   "type": "module",
   "description": "CX2 spec, schema and conformance cases. The code in tools/ is a test tool.",
   "scripts": {
-    "test": "node tools/schema-rules.mjs && node tools/run.mjs && node tools/import-run.mjs"
+    "test": "node tools/schema-rules.mjs && node tools/run.mjs && node tools/import-run.mjs && node tools/import-run.mjs --command 'node packages/importer/bin/cx2-import.ts {in} {out}'"
   },
   "devDependencies": {
     "ajv": "^8.20.0"
